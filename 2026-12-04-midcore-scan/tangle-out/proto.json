@@ -1,0 +1,85 @@
+{
+  "name": "Tangle Out",
+  "concept": "Chạm sợi len có đường thoát để kéo ra; mỗi sợi tô thêm bức tranh len.",
+  "run": "2026-12-04-midcore-scan",
+  "key": "tangle-out",
+  "built_at": "2026-12-04T18:29:19+00:00",
+  "files": {
+    "app.js": {
+      "size": 1619292,
+      "sha256": "3cc499116a2c44c5c5ea3a615c4db7be591de16b0cdd75fcc5d9b8e0a1179195"
+    },
+    "assets/backdrop.jpg": {
+      "size": 112417,
+      "sha256": "81d0e15f8fe4a5cd2ab477992b1302567c951067d3389ebe8398c50a4c69d19b"
+    },
+    "assets/com/badlogic/gdx/graphics/g3d/particles/particles.fragment.glsl": {
+      "size": 820,
+      "sha256": "d2cee985fb2e6996f013fa1612f3e619aa5b5828078d3975e19ba1ce5c808ee5"
+    },
+    "assets/com/badlogic/gdx/graphics/g3d/particles/particles.vertex.glsl": {
+      "size": 2886,
+      "sha256": "151a1a28ab44b73b4541699c00d0850877ff8c23ee51e1a9e86b6481989ef980"
+    },
+    "assets/com/badlogic/gdx/graphics/g3d/shaders/default.fragment.glsl": {
+      "size": 5874,
+      "sha256": "8c0f0a026c17ea7b47000863c1a76be1fd8c765a9d56d952e47e7cf562082025"
+    },
+    "assets/com/badlogic/gdx/graphics/g3d/shaders/default.vertex.glsl": {
+      "size": 9096,
+      "sha256": "56a055469602324040e3e5080892226fd82fe486037b3fcc4108f14e372c1713"
+    },
+    "assets/com/badlogic/gdx/graphics/g3d/shaders/depth.fragment.glsl": {
+      "size": 869,
+      "sha256": "92a88f6073bc1cb0d0ad2018bb6debc06e5f8ca0e1347ac92490305b9aa67d62"
+    },
+    "assets/com/badlogic/gdx/graphics/g3d/shaders/depth.vertex.glsl": {
+      "size": 2931,
+      "sha256": "7e178df48debf85e31ce83f83225708912c6bf551381123f8f08aa5a2104a238"
+    },
+    "assets/com/badlogic/gdx/utils/lsans-15.fnt": {
+      "size": 17711,
+      "sha256": "c605dfc1115786ef4a7ff779f719d2a3bac08c30a2153addc00fd3821207c535"
+    },
+    "assets/com/badlogic/gdx/utils/lsans-15.png": {
+      "size": 10270,
+      "sha256": "de786e458bffb8e519f432d87c3f8e2e2c94ff2ac75773afff8fbc374653e729"
+    },
+    "assets/fonts/OFL.txt": {
+      "size": 4388,
+      "sha256": "5c9e7eee5c6b25f4b05b8d53b2e470ea4962f9ced742d044a98f7d95d1375bab"
+    },
+    "assets/fonts/fredoka-32.fnt": {
+      "size": 8721,
+      "sha256": "8a7ab1e35f9771800b3ca461a9ab585a6393e06b8632602b6c726fcaed013c73"
+    },
+    "assets/fonts/fredoka-32.png": {
+      "size": 60468,
+      "sha256": "6d58132a0b6b97679380f712ca48e0088d7aa608948208e3dec8b4094b33cc70"
+    },
+    "assets/fonts/fredoka-64.fnt": {
+      "size": 8803,
+      "sha256": "af90c08d30d02bc4975861f6e5517400b559066e95654425326e573afbe4a3aa"
+    },
+    "assets/fonts/fredoka-64.png": {
+      "size": 124003,
+      "sha256": "35af02c0ec87a95ede8850089e30c24e456872879615e9eb5ac2f24503564101"
+    },
+    "assets/startup-logo.png": {
+      "size": 12214,
+      "sha256": "6523950491956b68a05855d31730ca0799f4d5755fb9a81e2944d96cdc31a730"
+    },
+    "index.html": {
+      "size": 1078,
+      "sha256": "d6f5f9fe0daf01f0b0d1afa3960303d190bf0ccdbb80c2b8e27438d06e41f8ea"
+    },
+    "scripts/gdx.wasm.js": {
+      "size": 190549,
+      "sha256": "f29a667163de9932e8ad61afeb686f4392d627067315a300cc2bb0a9fe99a02b"
+    },
+    "scripts/howler.js": {
+      "size": 36173,
+      "sha256": "736c339444c88baad593e24afdf1d6e8f574019b4e37a110ecb453ff745ffd41"
+    }
+  }
+}
