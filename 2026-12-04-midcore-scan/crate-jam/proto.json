@@ -1,0 +1,89 @@
+{
+  "name": "Crate Jam",
+  "concept": "Chạm crate dưới cùng mỗi cột, gom 3 cùng loại trong khay 7 ô.",
+  "run": "2026-12-04-midcore-scan",
+  "key": "crate-jam",
+  "built_at": "2026-12-04T18:27:41+00:00",
+  "files": {
+    "app.js": {
+      "size": 1608654,
+      "sha256": "824a170081bbf23832cdffa4bc6ba46f56c9a455d4d94c6340e89d82a3be0b64"
+    },
+    "assets/background.jpg": {
+      "size": 275163,
+      "sha256": "990b1a05e81a14dc6dd1b8cb79b44958ec152e3d1d8bd36cde9d7ecf9cd84a93"
+    },
+    "assets/com/badlogic/gdx/graphics/g3d/particles/particles.fragment.glsl": {
+      "size": 820,
+      "sha256": "d2cee985fb2e6996f013fa1612f3e619aa5b5828078d3975e19ba1ce5c808ee5"
+    },
+    "assets/com/badlogic/gdx/graphics/g3d/particles/particles.vertex.glsl": {
+      "size": 2886,
+      "sha256": "151a1a28ab44b73b4541699c00d0850877ff8c23ee51e1a9e86b6481989ef980"
+    },
+    "assets/com/badlogic/gdx/graphics/g3d/shaders/default.fragment.glsl": {
+      "size": 5874,
+      "sha256": "8c0f0a026c17ea7b47000863c1a76be1fd8c765a9d56d952e47e7cf562082025"
+    },
+    "assets/com/badlogic/gdx/graphics/g3d/shaders/default.vertex.glsl": {
+      "size": 9096,
+      "sha256": "56a055469602324040e3e5080892226fd82fe486037b3fcc4108f14e372c1713"
+    },
+    "assets/com/badlogic/gdx/graphics/g3d/shaders/depth.fragment.glsl": {
+      "size": 869,
+      "sha256": "92a88f6073bc1cb0d0ad2018bb6debc06e5f8ca0e1347ac92490305b9aa67d62"
+    },
+    "assets/com/badlogic/gdx/graphics/g3d/shaders/depth.vertex.glsl": {
+      "size": 2931,
+      "sha256": "7e178df48debf85e31ce83f83225708912c6bf551381123f8f08aa5a2104a238"
+    },
+    "assets/com/badlogic/gdx/utils/lsans-15.fnt": {
+      "size": 17711,
+      "sha256": "c605dfc1115786ef4a7ff779f719d2a3bac08c30a2153addc00fd3821207c535"
+    },
+    "assets/com/badlogic/gdx/utils/lsans-15.png": {
+      "size": 10270,
+      "sha256": "de786e458bffb8e519f432d87c3f8e2e2c94ff2ac75773afff8fbc374653e729"
+    },
+    "assets/sprites/crate_apple.png": {
+      "size": 62375,
+      "sha256": "e90b97f70d3d7e0344362ecdacd99cbc28c04c5fb6ac9e1425a4515577c3e6b2"
+    },
+    "assets/sprites/crate_grape.png": {
+      "size": 67467,
+      "sha256": "dc474100590b0d76139c42c9ea0fea8a2f7acf37af17ec946b085a3249bf12c4"
+    },
+    "assets/sprites/crate_lemon.png": {
+      "size": 59520,
+      "sha256": "d693e21451d92e02eff25ff17e739b7d3f42d6c1a7f89c422a7bf3f1a3f8d4b2"
+    },
+    "assets/sprites/crate_orange.png": {
+      "size": 65302,
+      "sha256": "f9f04301108387005f8dcccb529ab5de1777064748caebab611b3bda837fabd7"
+    },
+    "assets/sprites/crate_peach.png": {
+      "size": 63049,
+      "sha256": "42acedd2e2cbb79ff04bf0cc93a92fe7953679239996de211e70715ac62fd703"
+    },
+    "assets/sprites/crate_pear.png": {
+      "size": 62803,
+      "sha256": "256ee1bf763c85f49d2a2f9b186ccb14c2804973cdf91f52f8314e34ea57b518"
+    },
+    "assets/startup-logo.png": {
+      "size": 12214,
+      "sha256": "6523950491956b68a05855d31730ca0799f4d5755fb9a81e2944d96cdc31a730"
+    },
+    "index.html": {
+      "size": 1089,
+      "sha256": "4fe32204e3ee96eb239789d520ebd421e3f85e1315364077d4bc59d3a596328a"
+    },
+    "scripts/gdx.wasm.js": {
+      "size": 190549,
+      "sha256": "f29a667163de9932e8ad61afeb686f4392d627067315a300cc2bb0a9fe99a02b"
+    },
+    "scripts/howler.js": {
+      "size": 36173,
+      "sha256": "736c339444c88baad593e24afdf1d6e8f574019b4e37a110ecb453ff745ffd41"
+    }
+  }
+}

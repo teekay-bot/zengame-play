@@ -5012,7 +5012,32 @@ function cbgu_IntMap() {
     a.$shift0 = 0;
     a.$mask1 = 0;
 }
-let cbgu_IntMap_place = ($this, $item) => {
+let cbgu_IntMap__init_ = ($this, $initialCapacity, $loadFactor) => {
+    let $tableSize, var$4, var$5;
+    if (!($loadFactor <= 0.0) && !($loadFactor >= 1.0)) {
+        $this.$loadFactor0 = $loadFactor;
+        $tableSize = cbgu_ObjectSet_tableSize($initialCapacity, $loadFactor);
+        $this.$threshold1 = $tableSize * $loadFactor | 0;
+        $initialCapacity = $tableSize - 1 | 0;
+        $this.$mask1 = $initialCapacity;
+        $this.$shift0 = jl_Long_numberOfLeadingZeros(Long_fromInt($initialCapacity));
+        $this.$keyTable0 = $rt_createIntArray($tableSize);
+        $this.$valueTable0 = $rt_createArray(jl_Object, $tableSize);
+        return;
+    }
+    var$4 = new jl_IllegalArgumentException;
+    var$5 = new jl_StringBuilder;
+    jl_AbstractStringBuilder__init_(var$5);
+    jl_AbstractStringBuilder_append(var$5, $rt_s(44));
+    jl_RuntimeException__init_(var$4, jl_AbstractStringBuilder_toString(jl_StringBuilder_append3(var$5, $loadFactor)));
+    $rt_throw(var$4);
+},
+cbgu_IntMap__init_0 = (var_0, var_1) => {
+    let var_2 = new cbgu_IntMap();
+    cbgu_IntMap__init_(var_2, var_0, var_1);
+    return var_2;
+},
+cbgu_IntMap_place = ($this, $item) => {
     return Long_lo(Long_shru(Long_mul(Long_fromInt($item), Long_create(2135587861, 2654435769)), $this.$shift0));
 },
 cbgu_IntMap_locateKey = ($this, $key) => {
@@ -5207,9 +5232,9 @@ cbgu_Array_get = ($this, $index) => {
     var$2 = new jl_IndexOutOfBoundsException;
     var$3 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$3);
-    jl_AbstractStringBuilder_append(var$3, $rt_s(44));
-    var$3 = jl_StringBuilder_append0(var$3, $index);
     jl_AbstractStringBuilder_append(var$3, $rt_s(45));
+    var$3 = jl_StringBuilder_append0(var$3, $index);
+    jl_AbstractStringBuilder_append(var$3, $rt_s(46));
     jl_RuntimeException__init_(var$2, jl_AbstractStringBuilder_toString(jl_StringBuilder_append0(var$3, $this.$size0)));
     $rt_throw(var$2);
 },
@@ -5279,9 +5304,9 @@ cbgu_Array_removeIndex = ($this, $index) => {
         var$3 = new jl_IndexOutOfBoundsException;
         $value = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_($value);
-        jl_AbstractStringBuilder_append($value, $rt_s(44));
-        $value = jl_StringBuilder_append0($value, $index);
         jl_AbstractStringBuilder_append($value, $rt_s(45));
+        $value = jl_StringBuilder_append0($value, $index);
+        jl_AbstractStringBuilder_append($value, $rt_s(46));
         jl_RuntimeException__init_(var$3, jl_AbstractStringBuilder_toString(jl_StringBuilder_append0($value, $this.$size0)));
         $rt_throw(var$3);
     }
@@ -5302,7 +5327,7 @@ cbgu_Array_pop = $this => {
     var$1 = $this.$size0;
     if (!var$1) {
         $item = new jl_IllegalStateException;
-        jl_RuntimeException__init_($item, $rt_s(46));
+        jl_RuntimeException__init_($item, $rt_s(47));
         $rt_throw($item);
     }
     var$3 = var$1 - 1 | 0;
@@ -5317,7 +5342,7 @@ cbgu_Array_peek = $this => {
     var$1 = $this.$size0;
     if (!var$1) {
         var$2 = new jl_IllegalStateException;
-        jl_RuntimeException__init_(var$2, $rt_s(46));
+        jl_RuntimeException__init_(var$2, $rt_s(47));
         $rt_throw(var$2);
     }
     return $this.$items.data[var$1 - 1 | 0];
@@ -5327,7 +5352,7 @@ cbgu_Array_first = $this => {
     if ($this.$size0)
         return $this.$items.data[0];
     var$1 = new jl_IllegalStateException;
-    jl_RuntimeException__init_(var$1, $rt_s(46));
+    jl_RuntimeException__init_(var$1, $rt_s(47));
     $rt_throw(var$1);
 },
 cbgu_Array_clear = $this => {
@@ -5380,7 +5405,7 @@ cbgu_Array_truncate = ($this, $newSize) => {
         var$2 = new jl_IllegalArgumentException;
         var$3 = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_(var$3);
-        jl_AbstractStringBuilder_append(var$3, $rt_s(47));
+        jl_AbstractStringBuilder_append(var$3, $rt_s(48));
         jl_RuntimeException__init_(var$2, jl_AbstractStringBuilder_toString(jl_StringBuilder_append0(var$3, $newSize)));
         $rt_throw(var$2);
     }
@@ -5453,7 +5478,7 @@ cbgu_Array_equals = ($this, $object) => {
 cbgu_Array_toString = $this => {
     let $items, $buffer, $i;
     if (!$this.$size0)
-        return $rt_s(48);
+        return $rt_s(49);
     $items = $this.$items.data;
     $buffer = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_0($buffer, 32);
@@ -5461,7 +5486,7 @@ cbgu_Array_toString = $this => {
     jl_StringBuilder_append($buffer, $items[0]);
     $i = 1;
     while ($i < $this.$size0) {
-        jl_AbstractStringBuilder_append($buffer, $rt_s(49));
+        jl_AbstractStringBuilder_append($buffer, $rt_s(50));
         jl_StringBuilder_append($buffer, $items[$i]);
         $i = $i + 1 | 0;
     }
@@ -5507,7 +5532,7 @@ cbgu_ObjectIntMap_locateKey = ($this, $key) => {
     let $other, $keyTable, $i;
     if ($key === null) {
         $other = new jl_IllegalArgumentException;
-        jl_RuntimeException__init_($other, $rt_s(50));
+        jl_RuntimeException__init_($other, $rt_s(51));
         $rt_throw($other);
     }
     $keyTable = $this.$keyTable2;
@@ -5747,7 +5772,7 @@ cbgu_Array$ArrayIterator_hasNext = $this => {
     let var$1;
     if (!$this.$valid) {
         var$1 = new cbgu_GdxRuntimeException;
-        jl_RuntimeException__init_(var$1, $rt_s(51));
+        jl_RuntimeException__init_(var$1, $rt_s(52));
         $rt_throw(var$1);
     }
     return $this.$index1 >= $this.$array4.$size0 ? 0 : 1;
@@ -5763,7 +5788,7 @@ cbgu_Array$ArrayIterator_next = $this => {
     }
     if (!$this.$valid) {
         var$2 = new cbgu_GdxRuntimeException;
-        jl_RuntimeException__init_(var$2, $rt_s(51));
+        jl_RuntimeException__init_(var$2, $rt_s(52));
         $rt_throw(var$2);
     }
     var$3 = var$2.$items.data;
@@ -5784,7 +5809,7 @@ cbgu_ObjectSet_tableSize = ($capacity, $loadFactor) => {
         var$3 = new jl_IllegalArgumentException;
         var$4 = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_(var$4);
-        jl_AbstractStringBuilder_append(var$4, $rt_s(52));
+        jl_AbstractStringBuilder_append(var$4, $rt_s(53));
         jl_RuntimeException__init_(var$3, jl_AbstractStringBuilder_toString(jl_StringBuilder_append0(var$4, $capacity)));
         $rt_throw(var$3);
     }
@@ -5794,7 +5819,7 @@ cbgu_ObjectSet_tableSize = ($capacity, $loadFactor) => {
     var$3 = new jl_IllegalArgumentException;
     var$4 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$4);
-    jl_AbstractStringBuilder_append(var$4, $rt_s(53));
+    jl_AbstractStringBuilder_append(var$4, $rt_s(54));
     jl_RuntimeException__init_(var$3, jl_AbstractStringBuilder_toString(jl_StringBuilder_append0(var$4, $capacity)));
     $rt_throw(var$3);
 };
@@ -5837,7 +5862,7 @@ cbgu_ObjectMap_locateKey = ($this, $key) => {
     let $other, $keyTable, $i;
     if ($key === null) {
         $other = new jl_IllegalArgumentException;
-        jl_RuntimeException__init_($other, $rt_s(50));
+        jl_RuntimeException__init_($other, $rt_s(51));
         $rt_throw($other);
     }
     $keyTable = $this.$keyTable;
@@ -6274,7 +6299,7 @@ jl_String_toCharArray = $this => {
 },
 jl_String_valueOf = $obj => {
     jl_String_$callClinit();
-    return $obj === null ? $rt_s(54) : $obj.$toString();
+    return $obj === null ? $rt_s(55) : $obj.$toString();
 },
 jl_String_valueOf0 = $i => {
     let var$2;
@@ -6354,7 +6379,7 @@ let jl_Class_createClass = $classInfo => {
 },
 jl_Class_toString = $this => {
     let var$1, var$2, var$3;
-    var$1 = (!($this.$classInfo[$rt_meta].modifiers & 512) ? 0 : 1) ? $rt_s(55) : !jl_Class_isPrimitive($this) ? $rt_s(56) : $rt_s(16);
+    var$1 = (!($this.$classInfo[$rt_meta].modifiers & 512) ? 0 : 1) ? $rt_s(56) : !jl_Class_isPrimitive($this) ? $rt_s(57) : $rt_s(16);
     var$2 = jl_Class_getName($this);
     var$3 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$3);
@@ -6396,7 +6421,7 @@ jl_Class_getName = $this => {
                     } else {
                         $metadataName = new jl_StringBuilder;
                         jl_AbstractStringBuilder__init_($metadataName);
-                        jl_AbstractStringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append($metadataName, $rt_s(57)), $itemName), 59);
+                        jl_AbstractStringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append($metadataName, $rt_s(58)), $itemName), 59);
                         $result = jl_AbstractStringBuilder_toString($metadataName);
                     }
                 }
@@ -6418,7 +6443,7 @@ jl_Class_getSimpleName = $this => {
                 $metadataName = jl_Class_getSimpleName($rt_cls($this.$classInfo[$rt_meta].itemType));
                 $result = new jl_StringBuilder;
                 jl_AbstractStringBuilder__init_($result);
-                jl_StringBuilder_append(jl_StringBuilder_append($result, $metadataName), $rt_s(48));
+                jl_StringBuilder_append(jl_StringBuilder_append($result, $metadataName), $rt_s(49));
                 $result = jl_AbstractStringBuilder_toString($result);
             } else {
                 $metadataName = $this.$classInfo[$rt_meta].enclosingClass;
@@ -6481,7 +6506,7 @@ jl_Integer_toHexString = $i => {
     let var$2, var$3, var$4, var$5, var$6, var$7;
     jl_Integer_$callClinit();
     if (!$i)
-        var$2 = $rt_s(58);
+        var$2 = $rt_s(59);
     else {
         var$3 = (((32 - jl_Integer_numberOfLeadingZeros($i) | 0) + 4 | 0) - 1 | 0) / 4 | 0;
         var$4 = $rt_createCharArray(var$3);
@@ -6507,7 +6532,7 @@ jl_Integer_parseInt0 = ($s, $radix) => {
     if ($s !== null)
         return jl_Integer_parseIntImpl($s, 0, $s.$nativeString.length, $radix);
     $s = new jl_NumberFormatException;
-    jl_RuntimeException__init_($s, $rt_s(59));
+    jl_RuntimeException__init_($s, $rt_s(60));
     $rt_throw($s);
 },
 jl_Integer_parseIntImpl = ($s, $beginIndex, $endIndex, $radix) => {
@@ -6515,7 +6540,7 @@ jl_Integer_parseIntImpl = ($s, $beginIndex, $endIndex, $radix) => {
     jl_Integer_$callClinit();
     if ($beginIndex == $endIndex) {
         $s = new jl_NumberFormatException;
-        jl_RuntimeException__init_($s, $rt_s(60));
+        jl_RuntimeException__init_($s, $rt_s(61));
         $rt_throw($s);
     }
     if ($radix >= 2 && $radix <= 36) {
@@ -6550,7 +6575,7 @@ jl_Integer_parseIntImpl = ($s, $beginIndex, $endIndex, $radix) => {
                 $s = jl_String_valueOf(jl_String_substring($s, $beginIndex, $endIndex));
                 var$12 = new jl_StringBuilder;
                 jl_AbstractStringBuilder__init_(var$12);
-                jl_StringBuilder_append(jl_StringBuilder_append(var$12, $rt_s(61)), $s);
+                jl_StringBuilder_append(jl_StringBuilder_append(var$12, $rt_s(62)), $s);
                 jl_RuntimeException__init_(var$11, jl_AbstractStringBuilder_toString(var$12));
                 $rt_throw(var$11);
             }
@@ -6559,13 +6584,13 @@ jl_Integer_parseIntImpl = ($s, $beginIndex, $endIndex, $radix) => {
                 $s = jl_String_valueOf(jl_String_substring($s, $beginIndex, $endIndex));
                 var$12 = new jl_StringBuilder;
                 jl_AbstractStringBuilder__init_(var$12);
-                jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$12, $rt_s(62)), $radix), $rt_s(18)), $s);
+                jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$12, $rt_s(63)), $radix), $rt_s(18)), $s);
                 jl_RuntimeException__init_(var$11, jl_AbstractStringBuilder_toString(var$12));
                 $rt_throw(var$11);
             }
             if ($value > $maxValue) {
                 $s = new jl_NumberFormatException;
-                jl_RuntimeException__init_($s, $rt_s(63));
+                jl_RuntimeException__init_($s, $rt_s(64));
                 $rt_throw($s);
             }
             $value = $rt_imul($radix, $value) + $digit | 0;
@@ -6576,7 +6601,7 @@ jl_Integer_parseIntImpl = ($s, $beginIndex, $endIndex, $radix) => {
                 $s = jl_String_valueOf(jl_String_substring($s, $beginIndex, $endIndex));
                 var$12 = new jl_StringBuilder;
                 jl_AbstractStringBuilder__init_(var$12);
-                jl_StringBuilder_append(jl_StringBuilder_append(var$12, $rt_s(64)), $s);
+                jl_StringBuilder_append(jl_StringBuilder_append(var$12, $rt_s(65)), $s);
                 jl_RuntimeException__init_(var$11, jl_AbstractStringBuilder_toString(var$12));
                 $rt_throw(var$11);
             }
@@ -6589,7 +6614,7 @@ jl_Integer_parseIntImpl = ($s, $beginIndex, $endIndex, $radix) => {
     $s = new jl_NumberFormatException;
     var$11 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$11);
-    jl_StringBuilder_append0(jl_StringBuilder_append(var$11, $rt_s(65)), $radix);
+    jl_StringBuilder_append0(jl_StringBuilder_append(var$11, $rt_s(66)), $radix);
     jl_RuntimeException__init_($s, jl_AbstractStringBuilder_toString(var$11));
     $rt_throw($s);
 },
@@ -6717,7 +6742,7 @@ jl_AbstractStringBuilder_insert = ($this, $index, $string) => {
     let $i, $i_0, var$5, var$6;
     if ($index >= 0 && $index <= $this.$length1) {
         if ($string === null)
-            $string = $rt_s(54);
+            $string = $rt_s(55);
         else if (jl_String_isEmpty($string))
             return $this;
         $this.$ensureCapacity($this.$length1 + $string.$nativeString.length | 0);
@@ -7266,7 +7291,7 @@ jl_StringBuilder_append = ($this, $obj) => {
     let var$2, var$3;
     var$2 = $this.$length1;
     var$3 = $this;
-    $obj = $obj === null ? $rt_s(54) : $obj.$toString();
+    $obj = $obj === null ? $rt_s(55) : $obj.$toString();
     jl_AbstractStringBuilder_insert(var$3, var$2, $obj);
     return $this;
 },
@@ -7292,7 +7317,7 @@ jl_StringBuilder_append2 = ($this, $b) => {
     let var$2, var$3, var$4;
     var$2 = $this.$length1;
     var$3 = $this;
-    var$4 = !$b ? $rt_s(66) : $rt_s(67);
+    var$4 = !$b ? $rt_s(67) : $rt_s(68);
     jl_AbstractStringBuilder_insert(var$3, var$2, var$4);
     return $this;
 },
@@ -7488,11 +7513,11 @@ czct_WebLauncher_main = var$1 => {
     czct_WebLauncher_$callClinit();
     $configuration = new cgxgtbw_WebApplicationConfiguration;
     $configuration.$useGL30 = 0;
-    $configuration.$storagePrefix = $rt_s(68);
-    $configuration.$localStoragePrefix = $rt_s(69);
+    $configuration.$storagePrefix = $rt_s(69);
+    $configuration.$localStoragePrefix = $rt_s(70);
     $configuration.$shouldEncodePreference = 0;
     $configuration.$showDownloadLogs = 0;
-    $configuration.$canvasID = $rt_s(70);
+    $configuration.$canvasID = $rt_s(71);
     $configuration.$width6 = (-1);
     $configuration.$height3 = (-1);
     $configuration.$padHorizontal = 0;
@@ -7504,13 +7529,11 @@ czct_WebLauncher_main = var$1 => {
     $configuration.$preserveDrawingBuffer = 0;
     $configuration.$useDebugGL = 0;
     $configuration.$usePhysicalPixels = 0;
-    $configuration.$powerPreference = $rt_s(71);
+    $configuration.$powerPreference = $rt_s(72);
     $configuration.$baseUrlProvider = new cgxgtbwu_WebDefaultBaseUrlProvider;
-    $configuration.$canvasID = $rt_s(70);
+    $configuration.$canvasID = $rt_s(71);
     $configuration.$width6 = 0;
     $configuration.$height3 = 0;
-    $configuration.$usePhysicalPixels = 1;
-    $configuration.$baseUrlProvider = new czct_WebLauncher$main$lambda$_1_0;
     var$3 = new cgxgtbw_WebApplication;
     var$4 = new czc_CrateJamGame;
     czc_CrateJamGame_$callClinit();
@@ -7520,21 +7543,21 @@ czct_WebLauncher_main = var$1 => {
     var$5 = new ju_EnumMap;
     var$5.$keyType = $rt_cls(czcm_Fruit);
     if (!(!($rt_cls(czcm_Fruit).$classInfo[$rt_meta].modifiers & 65536) ? 0 : 1))
-        var$1 = null;
+        var$6 = null;
     else {
         $rt_cls(czcm_Fruit).$classInfo[$rt_meta].clinit();
-        var$6 = $rt_enumConstants($rt_cls(czcm_Fruit).$classInfo).length;
-        var$1 = otrr_ClassInfo_newArrayInstance($rt_cls(czcm_Fruit).$classInfo, var$6);
-        var$7 = 0;
-        while (var$7 < var$6) {
-            var$1.data[var$7] = $rt_enumConstants($rt_cls(czcm_Fruit).$classInfo)[var$7];
-            var$7 = var$7 + 1 | 0;
+        var$7 = $rt_enumConstants($rt_cls(czcm_Fruit).$classInfo).length;
+        var$6 = otrr_ClassInfo_newArrayInstance($rt_cls(czcm_Fruit).$classInfo, var$7);
+        var$8 = 0;
+        while (var$8 < var$7) {
+            var$6.data[var$8] = $rt_enumConstants($rt_cls(czcm_Fruit).$classInfo)[var$8];
+            var$8 = var$8 + 1 | 0;
         }
     }
-    var$1 = $rt_createArray(jl_Object, var$1.data.length);
-    var$8 = var$1.data;
+    var$1 = $rt_createArray(jl_Object, var$6.data.length);
+    var$6 = var$1.data;
     var$5.$data6 = var$1;
-    var$5.$provided = $rt_createBooleanArray(var$8.length);
+    var$5.$provided = $rt_createBooleanArray(var$6.length);
     var$4.$crateTextures = var$5;
     var$4.$boardViews = ju_ArrayList__init_();
     var$4.$trayViews = ju_ArrayList__init_();
@@ -7555,7 +7578,7 @@ czct_WebLauncher_main = var$1 => {
     var$3.$config = $configuration;
     var$3.$appListener = var$4;
     $configuration = new cgxgtbw_WebPreloadApplicationListener;
-    $configuration.$startupLogo = $rt_s(72);
+    $configuration.$startupLogo = $rt_s(73);
     $configuration.$animationSpeed = 0.8999999761581421;
     $configuration.$initQueue = 0;
     cgxgtbw_WebPreloadApplicationListener$Step_$callClinit();
@@ -7862,7 +7885,7 @@ cbgg_Color_toString = $this => {
     while ($value.$nativeString.length < 8) {
         var$2 = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_(var$2);
-        jl_AbstractStringBuilder_append(var$2, $rt_s(58));
+        jl_AbstractStringBuilder_append(var$2, $rt_s(59));
         jl_AbstractStringBuilder_append(var$2, $value);
         $value = jl_AbstractStringBuilder_toString(var$2);
     }
@@ -8344,11 +8367,11 @@ cbggg_GlyphLayout_wrap = ($this, $fontData, $first, $secondStart) => {
             $fontData = new jl_IllegalArgumentException;
             $first = new jl_StringBuilder;
             jl_AbstractStringBuilder__init_($first);
-            jl_AbstractStringBuilder_append($first, $rt_s(73));
-            $first = jl_StringBuilder_append0($first, 0);
             jl_AbstractStringBuilder_append($first, $rt_s(74));
-            $first = jl_StringBuilder_append0($first, $firstEnd);
+            $first = jl_StringBuilder_append0($first, 0);
             jl_AbstractStringBuilder_append($first, $rt_s(75));
+            $first = jl_StringBuilder_append0($first, $firstEnd);
+            jl_AbstractStringBuilder_append($first, $rt_s(76));
             jl_RuntimeException__init_($fontData, jl_AbstractStringBuilder_toString(jl_StringBuilder_append0($first, $glyphs2.$size0)));
             $rt_throw($fontData);
         }
@@ -8359,9 +8382,9 @@ cbggg_GlyphLayout_wrap = ($this, $fontData, $first, $secondStart) => {
             $fontData = new jl_IndexOutOfBoundsException;
             $first = new jl_StringBuilder;
             jl_AbstractStringBuilder__init_($first);
-            jl_AbstractStringBuilder_append($first, $rt_s(76));
+            jl_AbstractStringBuilder_append($first, $rt_s(77));
             $first = jl_StringBuilder_append0($first, $reductionThreshold);
-            jl_AbstractStringBuilder_append($first, $rt_s(45));
+            jl_AbstractStringBuilder_append($first, $rt_s(46));
             jl_RuntimeException__init_($fontData, jl_AbstractStringBuilder_toString(jl_StringBuilder_append0($first, $glyphs2.$size0)));
             $rt_throw($fontData);
         }
@@ -8369,9 +8392,9 @@ cbggg_GlyphLayout_wrap = ($this, $fontData, $first, $secondStart) => {
             $fontData = new jl_IndexOutOfBoundsException;
             $first = new jl_StringBuilder;
             jl_AbstractStringBuilder__init_($first);
-            jl_AbstractStringBuilder_append($first, $rt_s(77));
-            $first = jl_StringBuilder_append0($first, 0);
             jl_AbstractStringBuilder_append($first, $rt_s(78));
+            $first = jl_StringBuilder_append0($first, 0);
+            jl_AbstractStringBuilder_append($first, $rt_s(79));
             jl_RuntimeException__init_($fontData, jl_AbstractStringBuilder_toString(jl_StringBuilder_append0($first, $reductionThreshold)));
             $rt_throw($fontData);
         }
@@ -8629,9 +8652,9 @@ jl_Float_parseFloat = $string => {
                             $start = $start + 1 | 0;
                         }
                     } else {
-                        if ($c == 73 && ($end - $start | 0) == 8 && jl_String_regionMatches($string, 0, $start, $rt_s(79), 0, 8))
+                        if ($c == 73 && ($end - $start | 0) == 8 && jl_String_regionMatches($string, 0, $start, $rt_s(80), 0, 8))
                             return !$negative ? Infinity : (-Infinity);
-                        if ($c == 78 && ($end - $start | 0) == 3 && jl_String_regionMatches($string, 0, $start, $rt_s(80), 0, 3))
+                        if ($c == 78 && ($end - $start | 0) == 3 && jl_String_regionMatches($string, 0, $start, $rt_s(81), 0, 3))
                             return NaN;
                         $string = new jl_NumberFormatException;
                         jl_Exception__init_($string);
@@ -8750,13 +8773,13 @@ cbgu_PoolManager_addPool = ($this, $poolClass, $poolSupplier) => {
     $poolSupplier = new cbgu_GdxRuntimeException;
     var$3 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$3);
-    jl_AbstractStringBuilder_append(var$3, $rt_s(81));
-    var$3 = jl_StringBuilder_append(var$3, $poolClass);
     jl_AbstractStringBuilder_append(var$3, $rt_s(82));
-    jl_AbstractStringBuilder_append(var$3, jl_Class_getSimpleName($poolClass));
-    jl_AbstractStringBuilder_append(var$3, $rt_s(49));
-    jl_AbstractStringBuilder_append(var$3, jl_Class_getSimpleName($poolClass));
+    var$3 = jl_StringBuilder_append(var$3, $poolClass);
     jl_AbstractStringBuilder_append(var$3, $rt_s(83));
+    jl_AbstractStringBuilder_append(var$3, jl_Class_getSimpleName($poolClass));
+    jl_AbstractStringBuilder_append(var$3, $rt_s(50));
+    jl_AbstractStringBuilder_append(var$3, jl_Class_getSimpleName($poolClass));
+    jl_AbstractStringBuilder_append(var$3, $rt_s(84));
     jl_RuntimeException__init_($poolSupplier, jl_AbstractStringBuilder_toString(var$3));
     $rt_throw($poolSupplier);
 },
@@ -8768,11 +8791,11 @@ cbgu_PoolManager_obtain = ($this, $clazz) => {
     var$3 = new cbgu_GdxRuntimeException;
     $pool = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_($pool);
-    jl_AbstractStringBuilder_append($pool, $rt_s(84));
+    jl_AbstractStringBuilder_append($pool, $rt_s(85));
     $pool = jl_StringBuilder_append($pool, $clazz);
-    jl_AbstractStringBuilder_append($pool, $rt_s(82));
-    jl_AbstractStringBuilder_append($pool, jl_Class_getSimpleName($clazz));
     jl_AbstractStringBuilder_append($pool, $rt_s(83));
+    jl_AbstractStringBuilder_append($pool, jl_Class_getSimpleName($clazz));
+    jl_AbstractStringBuilder_append($pool, $rt_s(84));
     jl_RuntimeException__init_(var$3, jl_AbstractStringBuilder_toString($pool));
     $rt_throw(var$3);
 },
@@ -8786,11 +8809,11 @@ cbgu_PoolManager_free = ($this, $object) => {
     var$3 = new cbgu_GdxRuntimeException;
     $pool = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_($pool);
-    jl_AbstractStringBuilder_append($pool, $rt_s(85));
+    jl_AbstractStringBuilder_append($pool, $rt_s(86));
     $pool = jl_StringBuilder_append($pool, jl_Object_getClass($object));
-    jl_AbstractStringBuilder_append($pool, $rt_s(82));
-    jl_AbstractStringBuilder_append($pool, jl_Class_getSimpleName(jl_Object_getClass($object)));
     jl_AbstractStringBuilder_append($pool, $rt_s(83));
+    jl_AbstractStringBuilder_append($pool, jl_Class_getSimpleName(jl_Object_getClass($object)));
+    jl_AbstractStringBuilder_append($pool, $rt_s(84));
     jl_RuntimeException__init_(var$3, jl_AbstractStringBuilder_toString($pool));
     $rt_throw(var$3);
 },
@@ -9070,21 +9093,6 @@ function cgxgtbw_WebApplicationConfiguration() {
 let cgxgtbw_WebApplicationConfiguration_isAutoSizeApplication = $this => {
     return !$this.$width6 && !$this.$height3 ? 1 : 0;
 },
-cgxgtbwu_WebBaseUrlProvider = $rt_classWithoutFields(0),
-czct_WebLauncher$main$lambda$_1_0 = $rt_classWithoutFields(),
-czct_WebLauncher$main$lambda$_1_0_getBaseUrl = var$0 => {
-    let var$1, var$2, var$3, var$4;
-    czct_WebLauncher_$callClinit();
-    var$1 = $rt_str(window.location.href);
-    var$2 = var$1.$nativeString.length;
-    var$3 = jl_String_indexOf0(var$1, 63);
-    var$4 = jl_String_indexOf0(var$1, 35);
-    if (var$3 >= 0)
-        var$2 = jl_Math_min(var$2, var$3);
-    if (var$4 >= 0)
-        var$2 = jl_Math_min(var$2, var$4);
-    return jl_String_substring(var$1, 0, jl_String_lastIndexOf(jl_String_substring(var$1, 0, var$2), 47) + 1 | 0);
-},
 cbg_Application = $rt_classWithoutFields(0);
 function cgxgtbw_WebApplication() {
     let a = this; jl_Object.call(a);
@@ -9119,28 +9127,33 @@ cgxgtbw_WebApplication_$callClinit = () => {
     cgxgtbw_WebApplication__clinit_();
 },
 cgxgtbw_WebApplication_init = $this => {
-    let $assetDownload, var$2, $hostPageBaseURL, $appLoop, $map, var$6, $initialization;
+    let $assetDownload, var$2, $appLoop, $hostPageBaseURL, $initialization, $map;
     cgxgtbw_WebApplication_updateBrowserErrorStack$js_body$_10();
     cgxgtbw_WebApplication_agentInfo = cgxgtbwa_WebWebAgent_createAgent$js_body$_1();
-    jl_System_setProperty($rt_s(86), $rt_s(16));
-    jl_System_setProperty($rt_s(87), $rt_str(cgxgtbw_WebApplication_agentInfo.userAgent));
+    jl_System_setProperty($rt_s(87), $rt_s(16));
+    jl_System_setProperty($rt_s(88), $rt_str(cgxgtbw_WebApplication_agentInfo.userAgent));
     if (cgxgtbw_WebApplication_agentInfo.windows ? 1 : 0)
-        jl_System_setProperty($rt_s(88), $rt_s(89));
+        jl_System_setProperty($rt_s(89), $rt_s(90));
     else if (cgxgtbw_WebApplication_agentInfo.macOS ? 1 : 0)
-        jl_System_setProperty($rt_s(88), $rt_s(90));
+        jl_System_setProperty($rt_s(89), $rt_s(91));
     else if (!(cgxgtbw_WebApplication_agentInfo.linux ? 1 : 0))
-        jl_System_setProperty($rt_s(88), $rt_s(91));
+        jl_System_setProperty($rt_s(89), $rt_s(92));
     else
-        jl_System_setProperty($rt_s(88), $rt_s(36));
+        jl_System_setProperty($rt_s(89), $rt_s(36));
     $assetDownload = new cgxgtbwa_AssetDownloadImpl;
     var$2 = $this.$config.$showDownloadLogs;
     $assetDownload.$showLogs = var$2;
-    $hostPageBaseURL = new jl_StringBuilder;
-    jl_AbstractStringBuilder__init_($hostPageBaseURL);
-    jl_StringBuilder_append2(jl_StringBuilder_append($hostPageBaseURL, $rt_s(92)), var$2);
-    jl_AbstractStringBuilder_toString($hostPageBaseURL);
+    $appLoop = new jl_StringBuilder;
+    jl_AbstractStringBuilder__init_($appLoop);
+    jl_StringBuilder_append2(jl_StringBuilder_append($appLoop, $rt_s(93)), var$2);
+    jl_AbstractStringBuilder_toString($appLoop);
     cgxgtbwa_AssetInstance_downloaderInstance = $assetDownload;
-    $hostPageBaseURL = $this.$config.$baseUrlProvider.$getBaseUrl();
+    $hostPageBaseURL = $rt_str((cgxgtbwdi_WebWindow_get()).$window0.location.href);
+    if (jl_String_contains($hostPageBaseURL, $rt_s(94)))
+        $hostPageBaseURL = jl_String_replace(jl_String_replace(jl_String_replace($hostPageBaseURL, $rt_s(95), $rt_s(16)), $rt_s(96), $rt_s(16)), $rt_s(97), $rt_s(16));
+    var$2 = jl_String_indexOf0($hostPageBaseURL, 63);
+    if (var$2 >= 0)
+        $hostPageBaseURL = jl_String_substring($hostPageBaseURL, 0, var$2);
     $appLoop = new cgxgtbwa_AssetLoadImpl;
     $appLoop.$assetTotal = (-1);
     $appLoop.$maxMultiDownloadCount = 5;
@@ -9151,54 +9164,53 @@ cgxgtbw_WebApplication_init = $this => {
     $appLoop.$assetFailed = ju_HashSet__init_();
     $assetDownload = $appLoop.$baseUrl;
     var$2 = $appLoop.$maxMultiDownloadCount;
-    $hostPageBaseURL = new jl_StringBuilder;
-    jl_AbstractStringBuilder__init_($hostPageBaseURL);
-    jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append($hostPageBaseURL, $rt_s(93)), $assetDownload), $rt_s(94)), var$2);
-    jl_AbstractStringBuilder_toString($hostPageBaseURL);
+    $initialization = new jl_StringBuilder;
+    jl_AbstractStringBuilder__init_($initialization);
+    jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append($initialization, $rt_s(98)), $assetDownload), $rt_s(99)), var$2);
+    jl_AbstractStringBuilder_toString($initialization);
     $this.$assetLoader0 = $appLoop;
     cgxgtbwa_AssetInstance_instance = $appLoop;
     if (cgxjc_JMultiplatform_platformMap === null) {
         $assetDownload = new cgxjc_JMultiplatform;
-        $hostPageBaseURL = new cgxjc_JPlatformMap;
-        $hostPageBaseURL.$map = ju_HashMap__init_();
-        $assetDownload.$map0 = $hostPageBaseURL;
+        $appLoop = new cgxjc_JPlatformMap;
+        $appLoop.$map = ju_HashMap__init_();
+        $assetDownload.$map0 = $appLoop;
         cgxjc_JMultiplatform_platformMap = $assetDownload;
     }
     $map = cgxjc_JMultiplatform_platformMap.$map0;
     cgxjc_JPlatformMap_put($map, cgxgtbw_WebApplication_WEB_SCRIPT_PATH, cgxgtbwa_AssetLoadImpl_getScriptUrl($this.$assetLoader0));
     cgxjc_JPlatformMap_put($map, cgxgtbw_WebApplication_WEB_ASSET_PATH, cgxgtbwa_AssetLoadImpl_getAssetUrl($this.$assetLoader0));
-    $hostPageBaseURL = cgxgtbw_WebGLGraphics__init_0($this.$config);
-    $this.$graphics = $hostPageBaseURL;
-    $assetDownload = $this.$assetLoader0;
-    $hostPageBaseURL = $hostPageBaseURL.$canvas0;
-    var$2 = $this.$config.$windowListener === null ? 0 : 1;
-    $appLoop = new jl_StringBuilder;
-    jl_AbstractStringBuilder__init_($appLoop);
-    jl_StringBuilder_append2(jl_StringBuilder_append($appLoop, $rt_s(95)), var$2);
-    jl_AbstractStringBuilder_toString($appLoop);
-    var$6 = $this.$config;
-    if (var$6.$windowListener !== null) {
-        $initialization = $hostPageBaseURL.ownerDocument;
-        $appLoop = new cgxgtbwa_AssetLoadImpl$1;
-        $appLoop.$this$040 = $assetDownload;
-        $initialization.addEventListener("dragenter", otji_JS_function(otji_JSWrapper_unwrap($appLoop), "handleEvent"), !!0);
-        $appLoop = new cgxgtbwa_AssetLoadImpl$2;
-        $appLoop.$this$025 = $assetDownload;
-        $initialization.addEventListener("dragover", otji_JS_function(otji_JSWrapper_unwrap($appLoop), "handleEvent"), !!0);
-        $appLoop = new cgxgtbwa_AssetLoadImpl$3;
-        $appLoop.$this$014 = $assetDownload;
-        $appLoop.$val$config = var$6;
-        $initialization.addEventListener("drop", otji_JS_function(otji_JSWrapper_unwrap($appLoop), "handleEvent"));
-    }
-    $this.$input = cgxgtbw_WebInput__init_($this, $this.$graphics.$canvas0);
+    $appLoop = cgxgtbw_WebGLGraphics__init_0($this.$config);
+    $this.$graphics = $appLoop;
+    cgxgtbwa_AssetLoadImpl_setupFileDrop($this.$assetLoader0, $appLoop.$canvas0, $this);
+    $assetDownload = new cgxgtbw_WebInput;
+    $appLoop = $this.$graphics.$canvas0;
+    cbg_AbstractInput__init_($assetDownload);
+    $assetDownload.$justTouched = 0;
+    $assetDownload.$touchMap = cbgu_IntMap__init_0(20, 0.800000011920929);
+    $assetDownload.$touched = $rt_createBooleanArray(20);
+    $assetDownload.$touchX = $rt_createIntArray(20);
+    $assetDownload.$touchY = $rt_createIntArray(20);
+    $assetDownload.$deltaX = $rt_createIntArray(20);
+    $assetDownload.$deltaY = $rt_createIntArray(20);
+    $assetDownload.$pressedButtons = cbgu_IntSet__init_();
+    $assetDownload.$pressedKeyCount = 0;
+    $assetDownload.$keyJustPressed = 0;
+    $assetDownload.$justPressedButtons = $rt_createBooleanArray(5);
+    $assetDownload.$hasFocus = 1;
+    $assetDownload.$application = $this;
+    $assetDownload.$canvas = $appLoop;
+    cgxgtbw_WebInput_hookEvents($assetDownload);
+    cgxgtbwu_KeyCodes_$callClinit();
+    cgxgtbwu_KeyCodes_jsInitLayoutLabels$js_body$_9();
+    $this.$input = $assetDownload;
     $this.$files = cgxgtbw_WebFiles__init_($this.$config, $this);
     $assetDownload = new cgxgtbw_WebNet;
     $assetDownload.$httpResponseListeners = ju_HashMap__init_2(16);
     $this.$net = $assetDownload;
-    $this.$logger = new cgxgtbs_SharedApplicationLogger;
+    $this.$logger = cgxgtbs_SharedApplicationLogger__init_();
     $this.$clipboard = cgxgtbw_WebClipboard__init_();
-    cgxgtbw_WebApplication_initGdxLibrary($this);
-    cgxgtbw_WebApplication_initAudio($this);
+    cgxgtbw_WebApplication_initNativeLibraries($this);
     $assetDownload = $this.$config.$preloadListener;
     if ($assetDownload !== null)
         $assetDownload.$onPreload($this.$assetLoader0);
@@ -9211,12 +9223,12 @@ cgxgtbw_WebApplication_init = $this => {
     cbg_Gdx_input = $this.$input;
     cbg_Gdx_files = $this.$files;
     cbg_Gdx_net = $this.$net;
-    cgxgtbwdi_WebWindow_addEventListener($this.$window, $rt_s(96), otji_JSWrapper_unwrap(cgxgtbw_WebApplication$1__init_0($this)));
+    cgxgtbwdi_WebWindow_addEventListener($this.$window, $rt_s(100), otji_JSWrapper_unwrap(cgxgtbw_WebApplication$1__init_0($this)));
     $assetDownload = cgxgtbwdi_WebWindow_getDocument($this.$window);
-    $appLoop = cgxgtbw_WebApplication$2__init_0($this);
-    $assetDownload.addEventListener("visibilitychange", otji_JS_function(otji_JSWrapper_unwrap($appLoop), "handleEvent"));
+    $initialization = cgxgtbw_WebApplication$2__init_0($this);
+    $assetDownload.addEventListener("visibilitychange", otji_JS_function(otji_JSWrapper_unwrap($initialization), "handleEvent"));
     if (cgxgtbw_WebApplicationConfiguration_isAutoSizeApplication($this.$config))
-        cgxgtbwdi_WebWindow_addEventListener($this.$window, $rt_s(97), otji_JSWrapper_unwrap(cgxgtbw_WebApplication$3__init_0($this)));
+        cgxgtbwdi_WebWindow_addEventListener($this.$window, $rt_s(101), otji_JSWrapper_unwrap(cgxgtbw_WebApplication$3__init_0($this)));
     $appLoop = cgxgtbw_WebApplication$4__init_($this);
     $initialization = cgxgtbw_WebApplication$5__init_0($this, $appLoop);
     cgxgtbwdi_WebWindow_requestAnimationFrame($this.$window, $initialization);
@@ -9322,7 +9334,7 @@ cgxgtbw_WebApplication_onError = ($this, $error) => {
     var$3 = var$11[0];
     $error = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_($error);
-    jl_StringBuilder_append(jl_StringBuilder_append($error, $rt_s(98)), var$3);
+    jl_StringBuilder_append(jl_StringBuilder_append($error, $rt_s(102)), var$3);
     console.groupCollapsed($rt_ustr(jl_AbstractStringBuilder_toString($error)), "color: #FF0000");
     var$7 = 0;
     var$12 = var$9.length;
@@ -9333,7 +9345,7 @@ cgxgtbw_WebApplication_onError = ($this, $error) => {
             var$2 = var$11[var$7];
             var$3 = new jl_StringBuilder;
             jl_AbstractStringBuilder__init_(var$3);
-            jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$3, $rt_s(99)), var$13), $rt_s(18)), var$2);
+            jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$3, $rt_s(103)), var$13), $rt_s(18)), var$2);
             console.log($rt_ustr(jl_AbstractStringBuilder_toString(var$3)), "color: #FF0000");
         }
         console.log($error);
@@ -9357,25 +9369,22 @@ cgxgtbw_WebApplication_addInitQueue = $this => {
 cgxgtbw_WebApplication_subtractInitQueue = $this => {
     $this.$initQueue0 = $this.$initQueue0 - 1 | 0;
 },
-cgxgtbw_WebApplication_initGdxLibrary = $this => {
+cgxgtbw_WebApplication_initNativeLibraries = $this => {
     let var$1, var$2;
     cgxgtbw_WebApplication_addInitQueue($this);
     var$1 = $this.$assetLoader0;
     var$2 = new cgxgtbw_WebApplication$6;
     var$2.$this$020 = $this;
-    cgxgtbwa_AssetLoadImpl_loadScript(var$1, $rt_s(100), var$2);
-},
-cgxgtbw_WebApplication_initAudio = $this => {
-    let var$1, var$2;
+    cgxgtbwa_AssetLoadImpl_loadScript(var$1, $rt_s(104), var$2);
     cgxgtbw_WebApplication_addInitQueue($this);
     var$1 = $this.$assetLoader0;
     var$2 = new cgxgtbw_WebApplication$7;
     var$2.$this$019 = $this;
-    cgxgtbwa_AssetLoadImpl_loadScript(var$1, $rt_s(101), var$2);
+    cgxgtbwa_AssetLoadImpl_loadScript(var$1, $rt_s(105), var$2);
 },
 cgxgtbw_WebApplication__clinit_ = () => {
-    cgxgtbw_WebApplication_WEB_SCRIPT_PATH = $rt_s(102);
-    cgxgtbw_WebApplication_WEB_ASSET_PATH = $rt_s(103);
+    cgxgtbw_WebApplication_WEB_SCRIPT_PATH = $rt_s(106);
+    cgxgtbw_WebApplication_WEB_ASSET_PATH = $rt_s(107);
 },
 cgxgtbw_WebApplication_updateBrowserErrorStack$js_body$_10 = () => {
     if (typeof Error.stackTraceLimit !== 'undefined') {
@@ -9427,8 +9436,8 @@ czc_CrateJamGame_create = $this => {
     cbguv_ScalingViewport__init_($fruit, cbgu_Scaling_fit, 1080.0, 1920.0, cbgg_OrthographicCamera__init_());
     $this.$viewport0 = $fruit;
     $fruit = new cbggg_BitmapFont;
-    var$2 = cgxgtbw_WebFiles_classpath(cbg_Gdx_files, $rt_s(104));
-    var$3 = cgxgtbw_WebFiles_classpath(cbg_Gdx_files, $rt_s(105));
+    var$2 = cgxgtbw_WebFiles_classpath(cbg_Gdx_files, $rt_s(108));
+    var$3 = cgxgtbw_WebFiles_classpath(cbg_Gdx_files, $rt_s(109));
     var$4 = cbggg_BitmapFont$BitmapFontData__init_(var$2, 0);
     var$2 = cbggg_TextureRegion__init_0(cbgg_Texture__init_4(var$3, 0));
     var$5 = $rt_createArray(cbggg_TextureRegion, 1);
@@ -9456,7 +9465,7 @@ czc_CrateJamGame_create = $this => {
         var$5 = var$4.$imagePaths;
         if (var$5 === null) {
             $fruit = new jl_IllegalArgumentException;
-            jl_RuntimeException__init_($fruit, $rt_s(106));
+            jl_RuntimeException__init_($fruit, $rt_s(110));
             $rt_throw($fruit);
         }
         var$10 = var$5.data.length;
@@ -9493,7 +9502,7 @@ czc_CrateJamGame_create = $this => {
     var$10 = $fruit.$regions.$size0;
     if (!var$10) {
         $fruit = new jl_IllegalArgumentException;
-        jl_RuntimeException__init_($fruit, $rt_s(107));
+        jl_RuntimeException__init_($fruit, $rt_s(111));
         $rt_throw($fruit);
     }
     a: {
@@ -9546,7 +9555,7 @@ czc_CrateJamGame_create = $this => {
     cbgg_Texture$TextureFilter_$callClinit();
     $fruit = cbgg_Texture$TextureFilter_Linear;
     cbgg_GLTexture_setFilter(var$3, $fruit, $fruit);
-    $this.$background0 = czc_CrateJamGame_linear(cbgg_Texture__init_3(cgxgtbw_WebFiles_internal(cbg_Gdx_files, $rt_s(108))));
+    $this.$background0 = czc_CrateJamGame_linear(cbgg_Texture__init_3(cgxgtbw_WebFiles_internal(cbg_Gdx_files, $rt_s(112))));
     var$5 = (czcm_Fruit_values()).data;
     var$14 = var$5.length;
     var$10 = 0;
@@ -9558,7 +9567,7 @@ czc_CrateJamGame_create = $this => {
         var$12 = jl_String_toLowerCase($fruit.$name);
         var$13 = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_(var$13);
-        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$13, $rt_s(109)), var$12), $rt_s(110));
+        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$13, $rt_s(113)), var$12), $rt_s(114));
         var$12 = jl_AbstractStringBuilder_toString(var$13);
         cbgg_Texture__init_2(var$2, cgxgtbw_WebFiles_internal(var$4, var$12));
         ju_EnumMap_put(var$3, $fruit, czc_CrateJamGame_linear(var$2));
@@ -9735,7 +9744,7 @@ czc_CrateJamGame_render = $this => {
         var$2 = $this.$levelIndex + 1 | 0;
         var$3 = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_(var$3);
-        jl_StringBuilder_append0(jl_StringBuilder_append(var$3, $rt_s(111)), var$2);
+        jl_StringBuilder_append0(jl_StringBuilder_append(var$3, $rt_s(115)), var$2);
         var$5 = jl_AbstractStringBuilder_toString(var$3);
         czc_Look_$callClinit();
         czc_CrateJamGame_drawText($this, var$5, 145.0, 1854.0, 3.0, czc_Look_CREAM);
@@ -9810,8 +9819,8 @@ czc_CrateJamGame_drawCrate = ($this, $view, $tint, $offsetX) => {
     cbggg_SpriteBatch_setColor($view, cbgg_Color_WHITE);
 },
 czc_CrateJamGame_drawBoosters = $this => {
-    czc_CrateJamGame_drawBooster($this, 400.0, $rt_s(112), cbgg_Color__init_(0.25, 0.550000011920929, 0.949999988079071, 1.0), czcm_GameState_canShuffle($this.$state), !$this.$state.$shuffleUsed ? 1 : 0);
-    czc_CrateJamGame_drawBooster($this, 680.0, $rt_s(113), cbgg_Color__init_(0.6800000071525574, 0.41999998688697815, 0.8799999952316284, 1.0), czcm_GameState_canUndo($this.$state), !$this.$state.$undoUsed ? 1 : 0);
+    czc_CrateJamGame_drawBooster($this, 400.0, $rt_s(116), cbgg_Color__init_(0.25, 0.550000011920929, 0.949999988079071, 1.0), czcm_GameState_canShuffle($this.$state), !$this.$state.$shuffleUsed ? 1 : 0);
+    czc_CrateJamGame_drawBooster($this, 680.0, $rt_s(117), cbgg_Color__init_(0.6800000071525574, 0.41999998688697815, 0.8799999952316284, 1.0), czcm_GameState_canUndo($this.$state), !$this.$state.$undoUsed ? 1 : 0);
 },
 czc_CrateJamGame_drawBooster = ($this, $x, $label, $color, $enabled, $uses) => {
     let var$6;
@@ -9841,12 +9850,12 @@ czc_CrateJamGame_drawPopup = $this => {
     cbggg_NinePatch_setColor($dim, cbgg_Color_WHITE);
     cbggg_SpriteBatch_setColor($this.$batch, cbgg_Color_WHITE);
     cbggg_NinePatch_draw($this.$look.$popupPanel, $this.$batch, 150.0, 560.0, 780.0, 620.0);
-    czc_CrateJamGame_drawText($this, !$won ? $rt_s(114) : $rt_s(115), 540.0, 1060.0, 3.4000000953674316, cbgg_Color__init_(0.44999998807907104, 0.27000001072883606, 0.10000000149011612, 1.0));
+    czc_CrateJamGame_drawText($this, !$won ? $rt_s(118) : $rt_s(119), 540.0, 1060.0, 3.4000000953674316, cbgg_Color__init_(0.44999998807907104, 0.27000001072883606, 0.10000000149011612, 1.0));
     $button = $this.$look.$button;
     cbggg_NinePatch_setColor($button, !$won ? cbgg_Color__init_(0.949999988079071, 0.550000011920929, 0.20000000298023224, 1.0) : cbgg_Color__init_(0.3499999940395355, 0.75, 0.30000001192092896, 1.0));
     cbggg_NinePatch_draw($button, $this.$batch, 320.0, 690.0, 440.0, 140.0);
     cbggg_NinePatch_setColor($button, cbgg_Color_WHITE);
-    czc_CrateJamGame_drawText($this, !$won ? $rt_s(116) : $rt_s(117), 540.0, 760.0, 3.5999999046325684, cbgg_Color_WHITE);
+    czc_CrateJamGame_drawText($this, !$won ? $rt_s(120) : $rt_s(121), 540.0, 760.0, 3.5999999046325684, cbgg_Color_WHITE);
 },
 czc_CrateJamGame_drawText = ($this, $text, $centerX, $centerY, $scale, $color) => {
     let var$6, var$7, var$8, var$9, var$10, var$11, var$12, var$13, var$14, var$15, var$16, var$17, var$18, var$19, var$20, var$21, var$22, var$23, var$24, var$25, var$26;
@@ -9855,12 +9864,12 @@ czc_CrateJamGame_drawText = ($this, $text, $centerX, $centerY, $scale, $color) =
     var$8 = $rt_compare_less($scale, 0.0);
     if (!var$8) {
         $text = new jl_IllegalArgumentException;
-        jl_RuntimeException__init_($text, $rt_s(118));
+        jl_RuntimeException__init_($text, $rt_s(122));
         $rt_throw($text);
     }
     if (!var$8) {
         $text = new jl_IllegalArgumentException;
-        jl_RuntimeException__init_($text, $rt_s(119));
+        jl_RuntimeException__init_($text, $rt_s(123));
         $rt_throw($text);
     }
     var$9 = $scale / var$7.$scaleX;
@@ -10462,9 +10471,9 @@ cbgu_IntArray_get = ($this, $index) => {
     var$2 = new jl_IndexOutOfBoundsException;
     var$3 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$3);
-    jl_AbstractStringBuilder_append(var$3, $rt_s(44));
-    var$3 = jl_StringBuilder_append0(var$3, $index);
     jl_AbstractStringBuilder_append(var$3, $rt_s(45));
+    var$3 = jl_StringBuilder_append0(var$3, $index);
+    jl_AbstractStringBuilder_append(var$3, $rt_s(46));
     jl_RuntimeException__init_(var$2, jl_AbstractStringBuilder_toString(jl_StringBuilder_append0(var$3, $this.$size1)));
     $rt_throw(var$2);
 },
@@ -10477,9 +10486,9 @@ cbgu_IntArray_set = ($this, $index, $value) => {
     var$3 = new jl_IndexOutOfBoundsException;
     var$4 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$4);
-    jl_AbstractStringBuilder_append(var$4, $rt_s(44));
-    var$4 = jl_StringBuilder_append0(var$4, $index);
     jl_AbstractStringBuilder_append(var$4, $rt_s(45));
+    var$4 = jl_StringBuilder_append0(var$4, $index);
+    jl_AbstractStringBuilder_append(var$4, $rt_s(46));
     jl_RuntimeException__init_(var$3, jl_AbstractStringBuilder_toString(jl_StringBuilder_append0(var$4, $this.$size1)));
     $rt_throw(var$3);
 },
@@ -10547,7 +10556,7 @@ cbgu_IntArray_equals = ($this, $object) => {
 cbgu_IntArray_toString = $this => {
     let $items, $buffer, $i;
     if (!$this.$size1)
-        return $rt_s(48);
+        return $rt_s(49);
     $items = $this.$items1.data;
     $buffer = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_0($buffer, 32);
@@ -10555,7 +10564,7 @@ cbgu_IntArray_toString = $this => {
     jl_StringBuilder_append0($buffer, $items[0]);
     $i = 1;
     while ($i < $this.$size1) {
-        jl_AbstractStringBuilder_append($buffer, $rt_s(49));
+        jl_AbstractStringBuilder_append($buffer, $rt_s(50));
         jl_StringBuilder_append0($buffer, $items[$i]);
         $i = $i + 1 | 0;
     }
@@ -10571,17 +10580,8 @@ cbgu_ArraySupplier_$callClinit = () => {
 cbgu_ArraySupplier__clinit_ = () => {
     cbgu_ArraySupplier_ANY = new cbgu_ArraySupplier$_clinit_$lambda$_3_0;
 },
+cgxgtbwu_WebBaseUrlProvider = $rt_classWithoutFields(0),
 cgxgtbwu_WebDefaultBaseUrlProvider = $rt_classWithoutFields(),
-cgxgtbwu_WebDefaultBaseUrlProvider_getBaseUrl = $this => {
-    let $hostPageBaseURL, $indexQM;
-    $hostPageBaseURL = $rt_str((cgxgtbwdi_WebWindow_get()).$window0.location.href);
-    if (jl_String_contains($hostPageBaseURL, $rt_s(120)))
-        $hostPageBaseURL = jl_String_replace(jl_String_replace(jl_String_replace($hostPageBaseURL, $rt_s(121), $rt_s(16)), $rt_s(122), $rt_s(16)), $rt_s(123), $rt_s(16));
-    $indexQM = jl_String_indexOf0($hostPageBaseURL, 63);
-    if ($indexQM >= 0)
-        $hostPageBaseURL = jl_String_substring($hostPageBaseURL, 0, $indexQM);
-    return $hostPageBaseURL;
-},
 jur_RandomGenerator = $rt_classWithoutFields(0);
 function ju_Random() {
     jl_Object.call(this);
@@ -10923,7 +10923,7 @@ ju_ArrayList_toString = $this => {
     let $i, $length, $buffer, var$4;
     $i = $this.$size2;
     if (!$i)
-        return $rt_s(48);
+        return $rt_s(49);
     $length = $i - 1 | 0;
     $buffer = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_0($buffer, $i * 16 | 0);
@@ -10931,7 +10931,7 @@ ju_ArrayList_toString = $this => {
     $i = 0;
     while ($i < $length) {
         var$4 = $this.$array0.data;
-        jl_AbstractStringBuilder_append(jl_StringBuilder_append($buffer, var$4[$i] !== $this ? var$4[$i] : $rt_s(130)), $rt_s(49));
+        jl_AbstractStringBuilder_append(jl_StringBuilder_append($buffer, var$4[$i] !== $this ? var$4[$i] : $rt_s(130)), $rt_s(50));
         $i = $i + 1 | 0;
     }
     var$4 = $this.$array0.data;
@@ -11789,7 +11789,7 @@ jl_System_setProperty = (var$1, var$2) => {
         ju_Hashtable__init_(var$3);
         var$4 = var$3;
         ju_Hashtable_put(var$4, $rt_s(142), $rt_s(143));
-        ju_Hashtable_put(var$4, $rt_s(88), $rt_s(144));
+        ju_Hashtable_put(var$4, $rt_s(89), $rt_s(144));
         otrf_VirtualFileSystemProvider_getInstance();
         ju_Hashtable_put(var$4, $rt_s(145), $rt_s(146));
         otrf_VirtualFileSystemProvider_getInstance();
@@ -12122,17 +12122,39 @@ function cgxgtbwa_AssetLoadImpl() {
     a.$assetDownloader = null;
     a.$maxMultiDownloadCount = 0;
 }
-let cgxgtbwa_AssetLoadImpl_getAssetUrl = $this => {
+let cgxgtbwa_AssetLoadImpl_setupFileDrop = ($this, $canvas, $teaApplication) => {
+    let var$3, $config, $document, var$6;
+    var$3 = $teaApplication.$config.$windowListener === null ? 0 : 1;
+    $config = new jl_StringBuilder;
+    jl_AbstractStringBuilder__init_($config);
+    jl_StringBuilder_append2(jl_StringBuilder_append($config, $rt_s(193)), var$3);
+    jl_AbstractStringBuilder_toString($config);
+    $config = $teaApplication.$config;
+    if ($config.$windowListener !== null) {
+        $document = $canvas.ownerDocument;
+        $teaApplication = new cgxgtbwa_AssetLoadImpl$1;
+        $teaApplication.$this$040 = $this;
+        $document.addEventListener("dragenter", otji_JS_function(otji_JSWrapper_unwrap($teaApplication), "handleEvent"), !!0);
+        $teaApplication = new cgxgtbwa_AssetLoadImpl$2;
+        $teaApplication.$this$025 = $this;
+        $document.addEventListener("dragover", otji_JS_function(otji_JSWrapper_unwrap($teaApplication), "handleEvent"), !!0);
+        var$6 = new cgxgtbwa_AssetLoadImpl$3;
+        var$6.$this$014 = $this;
+        var$6.$val$config = $config;
+        $document.addEventListener("drop", otji_JS_function(otji_JSWrapper_unwrap(var$6), "handleEvent"));
+    }
+},
+cgxgtbwa_AssetLoadImpl_getAssetUrl = $this => {
     let var$1, var$2;
     var$1 = $this.$baseUrl;
     var$2 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$2);
-    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(193)), var$1), $rt_s(194));
+    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(194)), var$1), $rt_s(195));
     jl_AbstractStringBuilder_toString(var$2);
     var$1 = $this.$baseUrl;
     var$2 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$2);
-    jl_StringBuilder_append(jl_StringBuilder_append(var$2, var$1), $rt_s(194));
+    jl_StringBuilder_append(jl_StringBuilder_append(var$2, var$1), $rt_s(195));
     return jl_AbstractStringBuilder_toString(var$2);
 },
 cgxgtbwa_AssetLoadImpl_getScriptUrl = $this => {
@@ -12140,12 +12162,12 @@ cgxgtbwa_AssetLoadImpl_getScriptUrl = $this => {
     var$1 = $this.$baseUrl;
     var$2 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$2);
-    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(193)), var$1), $rt_s(195));
+    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(194)), var$1), $rt_s(196));
     jl_AbstractStringBuilder_toString(var$2);
     var$1 = $this.$baseUrl;
     var$2 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$2);
-    jl_StringBuilder_append(jl_StringBuilder_append(var$2, var$1), $rt_s(195));
+    jl_StringBuilder_append(jl_StringBuilder_append(var$2, var$1), $rt_s(196));
     return jl_AbstractStringBuilder_toString(var$2);
 },
 cgxgtbwa_AssetLoadImpl_preloadManifest = ($this, $name, $lines, $preloadListener) => {
@@ -12158,7 +12180,7 @@ cgxgtbwa_AssetLoadImpl_preloadManifest = ($this, $name, $lines, $preloadListener
         $line = $lines[var$5];
         $name = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_($name);
-        jl_StringBuilder_append(jl_StringBuilder_append($name, $rt_s(196)), $line);
+        jl_StringBuilder_append(jl_StringBuilder_append($name, $rt_s(197)), $line);
         jl_AbstractStringBuilder_toString($name);
         $tokens = (jl_String_split($line, $rt_s(148))).data;
         $shouldOverwriteLocalData = $tokens.length;
@@ -12166,7 +12188,7 @@ cgxgtbwa_AssetLoadImpl_preloadManifest = ($this, $name, $lines, $preloadListener
             $name = new cbgu_GdxRuntimeException;
             $preloadListener = new jl_StringBuilder;
             jl_AbstractStringBuilder__init_($preloadListener);
-            $assetUrl = jl_StringBuilder_append0(jl_StringBuilder_append($preloadListener, $rt_s(197)), $shouldOverwriteLocalData);
+            $assetUrl = jl_StringBuilder_append0(jl_StringBuilder_append($preloadListener, $rt_s(198)), $shouldOverwriteLocalData);
             jl_AbstractStringBuilder_append0($assetUrl, 32);
             jl_StringBuilder_append($assetUrl, $line);
             jl_RuntimeException__init_($name, jl_AbstractStringBuilder_toString($preloadListener));
@@ -12175,18 +12197,18 @@ cgxgtbwa_AssetLoadImpl_preloadManifest = ($this, $name, $lines, $preloadListener
         $fileTypeStr = $tokens[0];
         $assetTypeStr = $tokens[1];
         $assetUrl = jl_String_trim($tokens[2]);
-        $shouldOverwriteLocalData = jl_String_equals($tokens[4], $rt_s(198));
+        $shouldOverwriteLocalData = jl_String_equals($tokens[4], $rt_s(199));
         $assetUrl = jl_String_trim($assetUrl);
         if (!jl_String_isEmpty($assetUrl)) {
             cbg_Files$FileType_$callClinit();
             $fileType = cbg_Files$FileType_Internal;
-            if (jl_String_equals($fileTypeStr, $rt_s(199)))
+            if (jl_String_equals($fileTypeStr, $rt_s(200)))
                 $fileType = cbg_Files$FileType_Classpath;
-            else if (jl_String_equals($fileTypeStr, $rt_s(200)))
+            else if (jl_String_equals($fileTypeStr, $rt_s(201)))
                 $fileType = cbg_Files$FileType_Local;
             cgxgtbwa_AssetType_$callClinit();
             $assetType = cgxgtbwa_AssetType_Binary;
-            if (jl_String_equals($assetTypeStr, $rt_s(201)))
+            if (jl_String_equals($assetTypeStr, $rt_s(202)))
                 $assetType = cgxgtbwa_AssetType_Directory;
             cgxgtbwa_AssetLoadImpl_addAssetToQueue($this, $assetUrl, $assetType, $fileType, null, $shouldOverwriteLocalData);
         }
@@ -12203,7 +12225,7 @@ cgxgtbwa_AssetLoadImpl_loadScript = ($this, $path, $listener) => {
     var$3 = $listener === null ? 0 : 1;
     var$4 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$4);
-    jl_StringBuilder_append2(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(202)), $path), $rt_s(158)), var$3);
+    jl_StringBuilder_append2(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(203)), $path), $rt_s(158)), var$3);
     jl_AbstractStringBuilder_toString(var$4);
     var$4 = $this.$assetDownloader;
     var$5 = cgxgtbwa_AssetLoadImpl_getScriptUrl($this);
@@ -12221,7 +12243,7 @@ cgxgtbwa_AssetLoadImpl_loadScript = ($this, $path, $listener) => {
         var$4 = jl_System_out();
         var$5 = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_(var$5);
-        jl_StringBuilder_append(jl_StringBuilder_append(var$5, $rt_s(203)), var$7);
+        jl_StringBuilder_append(jl_StringBuilder_append(var$5, $rt_s(204)), var$7);
         var$5 = jl_AbstractStringBuilder_toString(var$5);
         otcic_JsConsolePrintStream_println(var$4, var$5);
     }
@@ -12242,7 +12264,7 @@ cgxgtbwa_AssetLoadImpl_loadScript = ($this, $path, $listener) => {
     var$6.body.appendChild(var$9);
     $path = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_($path);
-    jl_StringBuilder_append(jl_StringBuilder_append($path, $rt_s(204)), var$7);
+    jl_StringBuilder_append(jl_StringBuilder_append($path, $rt_s(205)), var$7);
     jl_AbstractStringBuilder_toString($path);
 },
 cgxgtbwa_AssetLoadImpl_getQueue = $this => {
@@ -12250,7 +12272,7 @@ cgxgtbwa_AssetLoadImpl_getQueue = $this => {
     $size = $this.$assetInQueue.$size0;
     var$2 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$2);
-    jl_StringBuilder_append0(jl_StringBuilder_append(var$2, $rt_s(205)), $size);
+    jl_StringBuilder_append0(jl_StringBuilder_append(var$2, $rt_s(206)), $size);
     jl_AbstractStringBuilder_toString(var$2);
     return $size;
 },
@@ -12261,7 +12283,7 @@ cgxgtbwa_AssetLoadImpl_isDownloading = $this => {
             $result = ju_HashSet_size($this.$assetDownloading);
             var$2 = new jl_StringBuilder;
             jl_AbstractStringBuilder__init_(var$2);
-            jl_StringBuilder_append0(jl_StringBuilder_append(var$2, $rt_s(205)), $result);
+            jl_StringBuilder_append0(jl_StringBuilder_append(var$2, $rt_s(206)), $result);
             jl_AbstractStringBuilder_toString(var$2);
             if ($result <= 0) {
                 $result = 0;
@@ -12272,32 +12294,32 @@ cgxgtbwa_AssetLoadImpl_isDownloading = $this => {
     }
     var$2 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$2);
-    jl_StringBuilder_append2(jl_StringBuilder_append(var$2, $rt_s(193)), $result);
+    jl_StringBuilder_append2(jl_StringBuilder_append(var$2, $rt_s(194)), $result);
     jl_AbstractStringBuilder_toString(var$2);
     return $result;
 },
 cgxgtbwa_AssetLoadImpl_addAssetToQueue = ($this, $path, $assetType, $fileType, $listener, $overwrite) => {
     let $path1, $queueAsset, var$8, var$9, $exists, var$11, $fileHandle;
-    $path1 = jl_String_replace(jl_String_trim($path), $rt_s(206), $rt_s(146));
+    $path1 = jl_String_replace(jl_String_trim($path), $rt_s(207), $rt_s(146));
     if (jl_String_startsWith($path1, $rt_s(146)))
         $path1 = jl_String_substring0($path1, 1);
     $queueAsset = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_($queueAsset);
-    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append($queueAsset, $rt_s(207)), $path), $rt_s(208)), $path1);
+    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append($queueAsset, $rt_s(208)), $path), $rt_s(209)), $path1);
     jl_AbstractStringBuilder_toString($queueAsset);
     var$8 = jl_String_valueOf($assetType);
     var$9 = jl_String_valueOf($fileType);
     $exists = $listener === null ? 0 : 1;
     $queueAsset = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_($queueAsset);
-    jl_StringBuilder_append2(jl_StringBuilder_append(jl_StringBuilder_append2(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append($queueAsset, $rt_s(202)), $path), $rt_s(208)), $path1), $rt_s(209)), var$8), $rt_s(210)), var$9), $rt_s(158)), $exists), $rt_s(211)), $overwrite);
+    jl_StringBuilder_append2(jl_StringBuilder_append(jl_StringBuilder_append2(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append($queueAsset, $rt_s(203)), $path), $rt_s(209)), $path1), $rt_s(210)), var$8), $rt_s(211)), var$9), $rt_s(158)), $exists), $rt_s(212)), $overwrite);
     jl_AbstractStringBuilder_toString($queueAsset);
     if (jl_String_isEmpty($path1))
         return;
     $exists = $this.$assetInQueue.$size0;
     $path = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_($path);
-    jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append($path, $rt_s(202)), $path1), $rt_s(212)), $exists);
+    jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append($path, $rt_s(203)), $path1), $rt_s(213)), $exists);
     jl_AbstractStringBuilder_toString($path);
     var$11 = 0;
     a: {
@@ -12308,7 +12330,7 @@ cgxgtbwa_AssetLoadImpl_addAssetToQueue = ($this, $path, $assetType, $fileType, $
             if (jl_String_equals((cbgu_Array_get($path, var$11)).$assetUrl, $path1)) {
                 $path = new jl_StringBuilder;
                 jl_AbstractStringBuilder__init_($path);
-                jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append($path, $rt_s(213)), $path1), $rt_s(214)), var$11);
+                jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append($path, $rt_s(214)), $path1), $rt_s(215)), var$11);
                 jl_AbstractStringBuilder_toString($path);
                 $exists = 1;
                 break a;
@@ -12317,21 +12339,21 @@ cgxgtbwa_AssetLoadImpl_addAssetToQueue = ($this, $path, $assetType, $fileType, $
         }
         $path = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_($path);
-        jl_StringBuilder_append(jl_StringBuilder_append($path, $rt_s(215)), $path1);
+        jl_StringBuilder_append(jl_StringBuilder_append($path, $rt_s(216)), $path1);
         jl_AbstractStringBuilder_toString($path);
         $exists = 0;
     }
     if ($exists) {
         $path = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_($path);
-        jl_StringBuilder_append(jl_StringBuilder_append($path, $rt_s(216)), $path1);
+        jl_StringBuilder_append(jl_StringBuilder_append($path, $rt_s(217)), $path1);
         jl_AbstractStringBuilder_toString($path);
         return;
     }
     if (ju_HashSet_contains($this.$assetDownloading, $path1)) {
         $path = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_($path);
-        jl_StringBuilder_append(jl_StringBuilder_append($path, $rt_s(217)), $path1);
+        jl_StringBuilder_append(jl_StringBuilder_append($path, $rt_s(218)), $path1);
         jl_AbstractStringBuilder_toString($path);
         return;
     }
@@ -12340,7 +12362,7 @@ cgxgtbwa_AssetLoadImpl_addAssetToQueue = ($this, $path, $assetType, $fileType, $
     if (!$overwrite && $exists) {
         $path = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_($path);
-        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append($path, $rt_s(218)), $path1), $rt_s(219));
+        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append($path, $rt_s(219)), $path1), $rt_s(220));
         jl_AbstractStringBuilder_toString($path);
         return;
     }
@@ -12354,7 +12376,7 @@ cgxgtbwa_AssetLoadImpl_addAssetToQueue = ($this, $path, $assetType, $fileType, $
         ju_HashSet_remove($this.$assetFailed, $path1);
         $path = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_($path);
-        jl_StringBuilder_append(jl_StringBuilder_append($path, $rt_s(220)), $path1);
+        jl_StringBuilder_append(jl_StringBuilder_append($path, $rt_s(221)), $path1);
         jl_AbstractStringBuilder_toString($path);
         return;
     }
@@ -12362,12 +12384,12 @@ cgxgtbwa_AssetLoadImpl_addAssetToQueue = ($this, $path, $assetType, $fileType, $
         cgxgtbwf_MemoryFileStorage_mkdirs(cgxgtbw_WebFiles_getFileDB($fileHandle.$teaFiles, $fileHandle.$type0), $fileHandle);
         $path = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_($path);
-        jl_StringBuilder_append(jl_StringBuilder_append($path, $rt_s(221)), $path1);
+        jl_StringBuilder_append(jl_StringBuilder_append($path, $rt_s(222)), $path1);
         jl_AbstractStringBuilder_toString($path);
     }
     $path = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_($path);
-    jl_StringBuilder_append(jl_StringBuilder_append($path, $rt_s(222)), $path1);
+    jl_StringBuilder_append(jl_StringBuilder_append($path, $rt_s(223)), $path1);
     jl_AbstractStringBuilder_toString($path);
 },
 cgxgtbwa_AssetLoadImpl_downloadMultiAssets = $this => {
@@ -12375,13 +12397,13 @@ cgxgtbwa_AssetLoadImpl_downloadMultiAssets = $this => {
     $i = $this.$maxMultiDownloadCount;
     var$2 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$2);
-    jl_StringBuilder_append0(jl_StringBuilder_append(var$2, $rt_s(223)), $i);
+    jl_StringBuilder_append0(jl_StringBuilder_append(var$2, $rt_s(224)), $i);
     jl_AbstractStringBuilder_toString(var$2);
     $i = 0;
     while ($i < $this.$maxMultiDownloadCount) {
         var$2 = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_(var$2);
-        jl_StringBuilder_append0(jl_StringBuilder_append(var$2, $rt_s(224)), $i);
+        jl_StringBuilder_append0(jl_StringBuilder_append(var$2, $rt_s(225)), $i);
         jl_AbstractStringBuilder_toString(var$2);
         cgxgtbwa_AssetLoadImpl_downloadQueueAssets($this);
         $i = $i + 1 | 0;
@@ -12398,24 +12420,24 @@ cgxgtbwa_AssetLoadImpl_downloadQueueAssets = $this => {
             var$5 = $listener === null ? 0 : 1;
             $queueAsset = new jl_StringBuilder;
             jl_AbstractStringBuilder__init_($queueAsset);
-            jl_StringBuilder_append2(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append($queueAsset, $rt_s(225)), $assetPath), $rt_s(158)), var$5);
+            jl_StringBuilder_append2(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append($queueAsset, $rt_s(226)), $assetPath), $rt_s(158)), var$5);
             jl_AbstractStringBuilder_toString($queueAsset);
             if (!ju_HashSet_contains($this.$assetDownloading, $assetPath)) {
                 ju_HashSet_add($this.$assetDownloading, $assetPath);
                 $queueAsset = new jl_StringBuilder;
                 jl_AbstractStringBuilder__init_($queueAsset);
-                jl_StringBuilder_append(jl_StringBuilder_append($queueAsset, $rt_s(226)), $assetPath);
+                jl_StringBuilder_append(jl_StringBuilder_append($queueAsset, $rt_s(227)), $assetPath);
                 jl_AbstractStringBuilder_toString($queueAsset);
                 var$6 = jl_String_valueOf($fileHandle.$type0);
                 var$5 = $listener === null ? 0 : 1;
                 $queueAsset = new jl_StringBuilder;
                 jl_AbstractStringBuilder__init_($queueAsset);
-                jl_StringBuilder_append2(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append($queueAsset, $rt_s(227)), $assetPath), $rt_s(210)), var$6), $rt_s(158)), var$5);
+                jl_StringBuilder_append2(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append($queueAsset, $rt_s(228)), $assetPath), $rt_s(211)), var$6), $rt_s(158)), var$5);
                 jl_AbstractStringBuilder_toString($queueAsset);
                 var$5 = $listener === null ? 0 : 1;
                 $queueAsset = new jl_StringBuilder;
                 jl_AbstractStringBuilder__init_($queueAsset);
-                jl_StringBuilder_append2(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append($queueAsset, $rt_s(227)), $assetPath), $rt_s(158)), var$5);
+                jl_StringBuilder_append2(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append($queueAsset, $rt_s(228)), $assetPath), $rt_s(158)), var$5);
                 jl_AbstractStringBuilder_toString($queueAsset);
                 var$7 = new cgxgtbwa_AssetLoadImpl$6;
                 var$7.$this$0 = $this;
@@ -12433,8 +12455,8 @@ cgxgtbwa_AssetLoadImpl_downloadQueueAssets = $this => {
                         $queueAsset = cgxgtbwa_AssetType_Binary;
                         cgxgtbwa_AssetDownloadImpl_load(var$8, 1, $fileHandle, $queueAsset, var$7);
                         $fileHandle = jl_StringBuilder__init_();
-                        jl_StringBuilder_append(jl_StringBuilder_append($fileHandle, $rt_s(228)), $assetPath);
-                        cgxgtbwa_AssetLoadImpl_log($this, $rt_s(229), jl_StringBuilder_toString($fileHandle));
+                        jl_StringBuilder_append(jl_StringBuilder_append($fileHandle, $rt_s(229)), $assetPath);
+                        cgxgtbwa_AssetLoadImpl_log($this, $rt_s(230), jl_StringBuilder_toString($fileHandle));
                         break a;
                     } catch ($$e) {
                         $$je = $rt_wrapException($$e);
@@ -12445,11 +12467,11 @@ cgxgtbwa_AssetLoadImpl_downloadQueueAssets = $this => {
                             $queueAsset = jl_String_valueOf($queueAsset);
                             $fileHandle = new jl_StringBuilder;
                             jl_AbstractStringBuilder__init_($fileHandle);
-                            jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append($fileHandle, $rt_s(230)), $assetPath), $rt_s(176)), $queueAsset);
+                            jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append($fileHandle, $rt_s(231)), $assetPath), $rt_s(176)), $queueAsset);
                             jl_AbstractStringBuilder_toString($fileHandle);
                             $queueAsset = new jl_StringBuilder;
                             jl_AbstractStringBuilder__init_($queueAsset);
-                            jl_StringBuilder_append(jl_StringBuilder_append($queueAsset, $rt_s(231)), $assetPath);
+                            jl_StringBuilder_append(jl_StringBuilder_append($queueAsset, $rt_s(232)), $assetPath);
                             jl_AbstractStringBuilder_toString($queueAsset);
                             cgxgtbwa_AssetLoadImpl_downloadMultiAssets($this);
                             break a;
@@ -12462,7 +12484,7 @@ cgxgtbwa_AssetLoadImpl_downloadQueueAssets = $this => {
             }
             $queueAsset = new jl_StringBuilder;
             jl_AbstractStringBuilder__init_($queueAsset);
-            jl_StringBuilder_append(jl_StringBuilder_append($queueAsset, $rt_s(232)), $assetPath);
+            jl_StringBuilder_append(jl_StringBuilder_append($queueAsset, $rt_s(233)), $assetPath);
             jl_AbstractStringBuilder_toString($queueAsset);
         }
         return;
@@ -12471,7 +12493,7 @@ cgxgtbwa_AssetLoadImpl_downloadQueueAssets = $this => {
     var$9 = ju_HashSet_size($this.$assetDownloading) < $this.$maxMultiDownloadCount ? 0 : 1;
     $queueAsset = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_($queueAsset);
-    jl_StringBuilder_append2(jl_StringBuilder_append(jl_StringBuilder_append2(jl_StringBuilder_append($queueAsset, $rt_s(233)), var$5), $rt_s(234)), var$9);
+    jl_StringBuilder_append2(jl_StringBuilder_append(jl_StringBuilder_append2(jl_StringBuilder_append($queueAsset, $rt_s(234)), var$5), $rt_s(235)), var$9);
     jl_AbstractStringBuilder_toString($queueAsset);
 },
 cgxgtbwa_AssetLoadImpl_log = ($this, $method, $message) => {
@@ -12556,11 +12578,11 @@ cgxgtbw_WebGraphics_setCanvasSize = ($this, $width, $height, $usePhysicalPixels)
         $style = $this.$canvas0.style;
         var$8 = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_(var$8);
-        jl_StringBuilder_append(jl_StringBuilder_append0(var$8, $width), $rt_s(235));
+        jl_StringBuilder_append(jl_StringBuilder_append0(var$8, $width), $rt_s(236));
         $style.setProperty("width", $rt_ustr(jl_AbstractStringBuilder_toString(var$8)));
         var$8 = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_(var$8);
-        jl_StringBuilder_append(jl_StringBuilder_append0(var$8, $height), $rt_s(235));
+        jl_StringBuilder_append(jl_StringBuilder_append0(var$8, $height), $rt_s(236));
         $style.setProperty("height", $rt_ustr(jl_AbstractStringBuilder_toString(var$8)));
     }
 },
@@ -12627,41 +12649,6 @@ let cgxgtbw_WebInput_getMouseWheelVelocity = $event => {
         $delta = 1.0;
     return $delta;
 },
-cgxgtbw_WebInput__init_0 = ($this, $application, $canvas) => {
-    let var$3, var$4, var$5;
-    cbg_AbstractInput__init_($this);
-    $this.$justTouched = 0;
-    var$3 = new cbgu_IntMap;
-    var$3.$loadFactor0 = 0.800000011920929;
-    var$4 = cbgu_ObjectSet_tableSize(20, 0.800000011920929);
-    var$3.$threshold1 = var$4 * 0.800000011920929 | 0;
-    var$5 = var$4 - 1 | 0;
-    var$3.$mask1 = var$5;
-    var$3.$shift0 = jl_Long_numberOfLeadingZeros(Long_fromInt(var$5));
-    var$3.$keyTable0 = $rt_createIntArray(var$4);
-    var$3.$valueTable0 = $rt_createArray(jl_Object, var$4);
-    $this.$touchMap = var$3;
-    $this.$touched = $rt_createBooleanArray(20);
-    $this.$touchX = $rt_createIntArray(20);
-    $this.$touchY = $rt_createIntArray(20);
-    $this.$deltaX = $rt_createIntArray(20);
-    $this.$deltaY = $rt_createIntArray(20);
-    $this.$pressedButtons = cbgu_IntSet__init_();
-    $this.$pressedKeyCount = 0;
-    $this.$keyJustPressed = 0;
-    $this.$justPressedButtons = $rt_createBooleanArray(5);
-    $this.$hasFocus = 1;
-    $this.$application = $application;
-    $this.$canvas = $canvas;
-    cgxgtbw_WebInput_hookEvents($this);
-    cgxgtbwu_KeyCodes_$callClinit();
-    cgxgtbwu_KeyCodes_jsInitLayoutLabels$js_body$_9();
-},
-cgxgtbw_WebInput__init_ = (var_0, var_1) => {
-    let var_2 = new cgxgtbw_WebInput();
-    cgxgtbw_WebInput__init_0(var_2, var_0, var_1);
-    return var_2;
-},
 cgxgtbw_WebInput_hookEvents = $this => {
     let $document;
     $document = $this.$canvas.ownerDocument;
@@ -12681,7 +12668,7 @@ cgxgtbw_WebInput_handleMouseEvents = ($this, $touchEvent) => {
     let $type, $target, $touch, var$5, $button, $relativeX, $relativeY, $i, $real, $mouseX, $mouseY, $wheelDelta, $touches, $j, $touch_0, $equals, $touchId, $j_0, var$20;
     a: {
         $type = $rt_str($touchEvent.type);
-        if (jl_String_equals($type, $rt_s(236))) {
+        if (jl_String_equals($type, $rt_s(237))) {
             window.focus();
             $target = $touchEvent.target;
             $touch = $this.$canvas;
@@ -12726,7 +12713,7 @@ cgxgtbw_WebInput_handleMouseEvents = ($this, $touchEvent) => {
                 $this.$hasFocus = 0;
             return;
         }
-        if (jl_String_equals($type, $rt_s(237))) {
+        if (jl_String_equals($type, $rt_s(238))) {
             if (!$this.$touched.data[0])
                 return;
             cbgu_IntSet_remove($this.$pressedButtons, cgxgtbwu_KeyCodes_getButton($touchEvent.button));
@@ -12752,8 +12739,8 @@ cgxgtbw_WebInput_handleMouseEvents = ($this, $touchEvent) => {
                 $relativeY = cgxgtbwu_KeyCodes_getButton($touchEvent.button);
                 cbg_InputAdapter_touchUp($touch, $i, $real, 0, $relativeY);
             }
-        } else if (!jl_String_equals($type, $rt_s(238))) {
-            if (jl_String_equals($type, $rt_s(239))) {
+        } else if (!jl_String_equals($type, $rt_s(239))) {
+            if (jl_String_equals($type, $rt_s(240))) {
                 if ($this.$processor !== null) {
                     $wheelDelta = cgxgtbw_WebInput_getMouseWheelVelocity($touchEvent);
                     $touch = $this.$processor;
@@ -12761,7 +12748,7 @@ cgxgtbw_WebInput_handleMouseEvents = ($this, $touchEvent) => {
                     cbg_InputAdapter_scrolled($touch, 0.0, $wheelDelta);
                 }
                 $this.$currentEventTimeStamp = cbgu_TimeUtils_nanoTime();
-            } else if (jl_String_equals($type, $rt_s(240))) {
+            } else if (jl_String_equals($type, $rt_s(241))) {
                 $this.$justTouched = 1;
                 $touches = $touchEvent.changedTouches;
                 $i = 0;
@@ -12817,7 +12804,7 @@ cgxgtbw_WebInput_handleMouseEvents = ($this, $touchEvent) => {
             }
         }
     }
-    if (jl_String_equals($type, $rt_s(241))) {
+    if (jl_String_equals($type, $rt_s(242))) {
         $touches = $touchEvent.changedTouches;
         $i = 0;
         $j = $touches.length;
@@ -12839,7 +12826,7 @@ cgxgtbw_WebInput_handleMouseEvents = ($this, $touchEvent) => {
         $this.$currentEventTimeStamp = cbgu_TimeUtils_nanoTime();
         $touchEvent.preventDefault();
     }
-    if (jl_String_equals($type, $rt_s(242))) {
+    if (jl_String_equals($type, $rt_s(243))) {
         $touches = $touchEvent.changedTouches;
         $i = 0;
         $j_0 = $touches.length;
@@ -12867,7 +12854,7 @@ cgxgtbw_WebInput_handleMouseEvents = ($this, $touchEvent) => {
         $this.$currentEventTimeStamp = cbgu_TimeUtils_nanoTime();
         $touchEvent.preventDefault();
     }
-    if (jl_String_equals($type, $rt_s(243))) {
+    if (jl_String_equals($type, $rt_s(244))) {
         $touches = $touchEvent.changedTouches;
         $i = 0;
         $j_0 = $touches.length;
@@ -12909,13 +12896,13 @@ cgxgtbw_WebInput_resolveKeyCode = $keyboardEvent => {
 cgxgtbw_WebInput_handleKeyboardEvents = ($this, $keyboardEvent) => {
     let $type, $code, var$4, $key;
     $type = $rt_str($keyboardEvent.type);
-    if (!(jl_String_equals($type, $rt_s(244)) && $this.$hasFocus)) {
-        if (jl_String_equals($type, $rt_s(245)) && $this.$hasFocus) {
+    if (!(jl_String_equals($type, $rt_s(245)) && $this.$hasFocus)) {
+        if (jl_String_equals($type, $rt_s(246)) && $this.$hasFocus) {
             if (($keyboardEvent.charCode & 65535) == 9) {
                 $keyboardEvent.preventDefault();
                 $keyboardEvent.stopPropagation();
             }
-        } else if (jl_String_equals($type, $rt_s(246)) && $this.$hasFocus) {
+        } else if (jl_String_equals($type, $rt_s(247)) && $this.$hasFocus) {
             $code = cgxgtbw_WebInput_resolveKeyCode($keyboardEvent);
             if (cbg_AbstractInput_isCatchKey($this, $code))
                 $keyboardEvent.preventDefault();
@@ -13069,7 +13056,7 @@ cgxgtbw_WebInput_setDelta = ($this, $touchId, $x, $y) => {
     $this.$deltaY.data[$touchId] = $y;
 },
 cgxgtbw_WebInput_getCompatMode = ($this, $element) => {
-    if (jl_String_equals($rt_str($element.compatMode), $rt_s(247)))
+    if (jl_String_equals($rt_str($element.compatMode), $rt_s(248)))
         $element = $element.documentElement;
     return $element;
 },
@@ -13193,7 +13180,7 @@ let cgxgtbw_WebFiles__init_0 = ($this, $config, $teaApplication) => {
         var$6 = indexedDB || mozIndexedDB || webkitIndexedDB || msIndexedDB;
         if (typeof var$6 === 'undefined' ? 1 : 0) {
             $teaApplication = new jl_IllegalStateException;
-            jl_RuntimeException__init_($teaApplication, $rt_s(248));
+            jl_RuntimeException__init_($teaApplication, $rt_s(249));
             $rt_throw($teaApplication);
         }
         var$7 = var$5.$localStoragePrefix;
@@ -13243,7 +13230,7 @@ cgxgtbw_WebFiles_getFileHandle = ($this, $path, $type) => {
     $type = jl_String_valueOf($type);
     var$3 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$3);
-    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(249)), $type), $rt_s(250));
+    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(250)), $type), $rt_s(251));
     jl_RuntimeException__init_($path, jl_AbstractStringBuilder_toString(var$3));
     $rt_throw($path);
 },
@@ -13268,6 +13255,14 @@ function cgxgtbw_WebNet() {
 }
 let cbg_ApplicationLogger = $rt_classWithoutFields(0),
 cgxgtbs_SharedApplicationLogger = $rt_classWithoutFields(),
+cgxgtbs_SharedApplicationLogger__init_0 = $this => {
+    return;
+},
+cgxgtbs_SharedApplicationLogger__init_ = () => {
+    let var_0 = new cgxgtbs_SharedApplicationLogger();
+    cgxgtbs_SharedApplicationLogger__init_0(var_0);
+    return var_0;
+},
 cbgu_Clipboard = $rt_classWithoutFields(0);
 function cgxgtbw_WebClipboard() {
     let a = this; jl_Object.call(a);
@@ -13357,7 +13352,7 @@ cgxgtbw_WebApplication$2_handleEvent$exported$0 = (var$1, var$2) => {
     cgxgtbw_WebApplication$AppState_$callClinit();
     if (var$4 === cgxgtbw_WebApplication$AppState_APP_LOOP) {
         var$3 = $rt_str((cgxgtbwdi_WebWindow_getDocument(var$3.$window)).visibilityState);
-        if (jl_String_equals(var$3, $rt_s(251))) {
+        if (jl_String_equals(var$3, $rt_s(252))) {
             var$1 = var$1.$this$03.$lifecycleListeners;
             jl_Object_monitorEnterSync(var$1);
             a: {
@@ -13397,7 +13392,7 @@ cgxgtbw_WebApplication$2_handleEvent$exported$0 = (var$1, var$2) => {
                 jl_Object_monitorExitSync(var$1);
                 $rt_throw(var$2);
             }
-        } else if (jl_String_equals(var$3, $rt_s(252))) {
+        } else if (jl_String_equals(var$3, $rt_s(253))) {
             var$1 = var$1.$this$03.$lifecycleListeners;
             jl_Object_monitorEnterSync(var$1);
             c: {
@@ -13580,13 +13575,13 @@ let cgxgtbw_WebPreloadApplicationListener_create = $this => {
     var$8 = jl_String_valueOf(var$1);
     var$2 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$2);
-    jl_StringBuilder_append(jl_StringBuilder_append2(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(202)), var$3), $rt_s(209)), var$7), $rt_s(210)), var$8), $rt_s(158)), 1), $rt_s(219));
+    jl_StringBuilder_append(jl_StringBuilder_append2(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(203)), var$3), $rt_s(210)), var$7), $rt_s(211)), var$8), $rt_s(158)), 1), $rt_s(220));
     jl_AbstractStringBuilder_toString(var$2);
     var$2 = jl_String_valueOf(var$4);
     var$8 = jl_String_valueOf(var$1);
     var$9 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$9);
-    jl_StringBuilder_append2(jl_StringBuilder_append(jl_StringBuilder_append2(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$9, $rt_s(202)), var$3), $rt_s(209)), var$2), $rt_s(210)), var$8), $rt_s(158)), 1), $rt_s(211)), 0);
+    jl_StringBuilder_append2(jl_StringBuilder_append(jl_StringBuilder_append2(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$9, $rt_s(203)), var$3), $rt_s(210)), var$2), $rt_s(211)), var$8), $rt_s(158)), 1), $rt_s(212)), 0);
     jl_AbstractStringBuilder_toString(var$9);
     cgxgtbwa_AssetLoadImpl_addAssetToQueue(var$6, var$3, var$4, var$1, var$5, 0);
     cgxgtbwa_AssetLoadImpl_downloadQueueAssets(var$6);
@@ -13679,7 +13674,7 @@ cgxgtbw_WebPreloadApplicationListener_setupScene2d = $this => {
     $pixmap = cbgu_Scaling_fill;
     if ($pixmap === null) {
         $pixmap = new jl_IllegalArgumentException;
-        jl_RuntimeException__init_($pixmap, $rt_s(253));
+        jl_RuntimeException__init_($pixmap, $rt_s(254));
         $rt_throw($pixmap);
     }
     $internal.$scaling = $pixmap;
@@ -14058,517 +14053,517 @@ cgxgtbwu_KeyCodes_keyForCode0 = $code => {
         var$2 = (-1);
         switch (jl_String_hashCode($code)) {
             case -2099925287:
-                if (!jl_String_equals($code, $rt_s(254)))
+                if (!jl_String_equals($code, $rt_s(255)))
                     break a;
                 var$2 = 81;
                 break a;
             case -1911885398:
-                if (!jl_String_equals($code, $rt_s(255)))
+                if (!jl_String_equals($code, $rt_s(256)))
                     break a;
                 var$2 = 79;
                 break a;
             case -1907858975:
-                if (!jl_String_equals($code, $rt_s(256)))
+                if (!jl_String_equals($code, $rt_s(257)))
                     break a;
                 var$2 = 96;
                 break a;
             case -1470983457:
-                if (!jl_String_equals($code, $rt_s(257)))
+                if (!jl_String_equals($code, $rt_s(258)))
                     break a;
                 var$2 = 68;
                 break a;
             case -1397911671:
-                if (!jl_String_equals($code, $rt_s(258)))
+                if (!jl_String_equals($code, $rt_s(259)))
                     break a;
                 var$2 = 65;
                 break a;
             case -970629562:
-                if (!jl_String_equals($code, $rt_s(259)))
+                if (!jl_String_equals($code, $rt_s(260)))
                     break a;
                 var$2 = 50;
                 break a;
             case -939175467:
-                if (!jl_String_equals($code, $rt_s(260)))
+                if (!jl_String_equals($code, $rt_s(261)))
                     break a;
                 var$2 = 98;
                 break a;
             case -937610026:
-                if (!jl_String_equals($code, $rt_s(261)))
+                if (!jl_String_equals($code, $rt_s(262)))
                     break a;
                 var$2 = 100;
                 break a;
             case -937491361:
-                if (!jl_String_equals($code, $rt_s(262)))
+                if (!jl_String_equals($code, $rt_s(263)))
                     break a;
                 var$2 = 86;
                 break a;
             case -477542223:
-                if (!jl_String_equals($code, $rt_s(263)))
+                if (!jl_String_equals($code, $rt_s(264)))
                     break a;
                 var$2 = 46;
                 break a;
             case -386071604:
-                if (!jl_String_equals($code, $rt_s(264)))
+                if (!jl_String_equals($code, $rt_s(265)))
                     break a;
                 var$2 = 71;
                 break a;
             case -379927846:
-                if (!jl_String_equals($code, $rt_s(265)))
+                if (!jl_String_equals($code, $rt_s(266)))
                     break a;
                 var$2 = 66;
                 break a;
             case -336508495:
-                if (!jl_String_equals($code, $rt_s(266)))
+                if (!jl_String_equals($code, $rt_s(267)))
                     break a;
                 var$2 = 52;
                 break a;
             case -335449501:
-                if (!jl_String_equals($code, $rt_s(267)))
+                if (!jl_String_equals($code, $rt_s(268)))
                     break a;
                 var$2 = 36;
                 break a;
             case -335449500:
-                if (!jl_String_equals($code, $rt_s(268)))
+                if (!jl_String_equals($code, $rt_s(269)))
                     break a;
                 var$2 = 37;
                 break a;
             case -335449499:
-                if (!jl_String_equals($code, $rt_s(269)))
+                if (!jl_String_equals($code, $rt_s(270)))
                     break a;
                 var$2 = 38;
                 break a;
             case -335449498:
-                if (!jl_String_equals($code, $rt_s(270)))
+                if (!jl_String_equals($code, $rt_s(271)))
                     break a;
                 var$2 = 39;
                 break a;
             case -335449497:
-                if (!jl_String_equals($code, $rt_s(271)))
+                if (!jl_String_equals($code, $rt_s(272)))
                     break a;
                 var$2 = 40;
                 break a;
             case -335449496:
-                if (!jl_String_equals($code, $rt_s(272)))
+                if (!jl_String_equals($code, $rt_s(273)))
                     break a;
                 var$2 = 41;
                 break a;
             case -335449495:
-                if (!jl_String_equals($code, $rt_s(273)))
+                if (!jl_String_equals($code, $rt_s(274)))
                     break a;
                 var$2 = 42;
                 break a;
             case -335449494:
-                if (!jl_String_equals($code, $rt_s(274)))
+                if (!jl_String_equals($code, $rt_s(275)))
                     break a;
                 var$2 = 43;
                 break a;
             case -335449493:
-                if (!jl_String_equals($code, $rt_s(275)))
+                if (!jl_String_equals($code, $rt_s(276)))
                     break a;
                 var$2 = 44;
                 break a;
             case -335449492:
-                if (!jl_String_equals($code, $rt_s(276)))
+                if (!jl_String_equals($code, $rt_s(277)))
                     break a;
                 var$2 = 45;
                 break a;
             case -244403724:
-                if (!jl_String_equals($code, $rt_s(277)))
+                if (!jl_String_equals($code, $rt_s(278)))
                     break a;
                 var$2 = 47;
                 break a;
             case -156800220:
-                if (!jl_String_equals($code, $rt_s(278)))
+                if (!jl_String_equals($code, $rt_s(279)))
                     break a;
                 var$2 = 49;
                 break a;
             case -47633692:
-                if (!jl_String_equals($code, $rt_s(279)))
+                if (!jl_String_equals($code, $rt_s(280)))
                     break a;
                 var$2 = 67;
                 break a;
             case 2219:
-                if (!jl_String_equals($code, $rt_s(280)))
+                if (!jl_String_equals($code, $rt_s(281)))
                     break a;
                 var$2 = 53;
                 break a;
             case 2220:
-                if (!jl_String_equals($code, $rt_s(281)))
+                if (!jl_String_equals($code, $rt_s(282)))
                     break a;
                 var$2 = 54;
                 break a;
             case 2221:
-                if (!jl_String_equals($code, $rt_s(282)))
+                if (!jl_String_equals($code, $rt_s(283)))
                     break a;
                 var$2 = 55;
                 break a;
             case 2222:
-                if (!jl_String_equals($code, $rt_s(283)))
+                if (!jl_String_equals($code, $rt_s(284)))
                     break a;
                 var$2 = 56;
                 break a;
             case 2223:
-                if (!jl_String_equals($code, $rt_s(284)))
+                if (!jl_String_equals($code, $rt_s(285)))
                     break a;
                 var$2 = 57;
                 break a;
             case 2224:
-                if (!jl_String_equals($code, $rt_s(285)))
+                if (!jl_String_equals($code, $rt_s(286)))
                     break a;
                 var$2 = 58;
                 break a;
             case 2225:
-                if (!jl_String_equals($code, $rt_s(286)))
+                if (!jl_String_equals($code, $rt_s(287)))
                     break a;
                 var$2 = 59;
                 break a;
             case 2226:
-                if (!jl_String_equals($code, $rt_s(287)))
+                if (!jl_String_equals($code, $rt_s(288)))
                     break a;
                 var$2 = 60;
                 break a;
             case 2227:
-                if (!jl_String_equals($code, $rt_s(288)))
+                if (!jl_String_equals($code, $rt_s(289)))
                     break a;
                 var$2 = 61;
                 break a;
             case 68837:
-                if (!jl_String_equals($code, $rt_s(289)))
+                if (!jl_String_equals($code, $rt_s(290)))
                     break a;
                 var$2 = 62;
                 break a;
             case 68838:
-                if (!jl_String_equals($code, $rt_s(290)))
+                if (!jl_String_equals($code, $rt_s(291)))
                     break a;
                 var$2 = 63;
                 break a;
             case 68839:
-                if (!jl_String_equals($code, $rt_s(291)))
+                if (!jl_String_equals($code, $rt_s(292)))
                     break a;
                 var$2 = 64;
                 break a;
             case 69819:
-                if (!jl_String_equals($code, $rt_s(292)))
+                if (!jl_String_equals($code, $rt_s(293)))
                     break a;
                 var$2 = 78;
                 break a;
             case 83829:
-                if (!jl_String_equals($code, $rt_s(293)))
+                if (!jl_String_equals($code, $rt_s(294)))
                     break a;
                 var$2 = 85;
                 break a;
             case 2255103:
-                if (!jl_String_equals($code, $rt_s(294)))
+                if (!jl_String_equals($code, $rt_s(295)))
                     break a;
                 var$2 = 77;
                 break a;
             case 2335202:
-                if (!jl_String_equals($code, $rt_s(295)))
+                if (!jl_String_equals($code, $rt_s(296)))
                     break a;
                 var$2 = 0;
                 break a;
             case 2335203:
-                if (!jl_String_equals($code, $rt_s(296)))
+                if (!jl_String_equals($code, $rt_s(297)))
                     break a;
                 var$2 = 1;
                 break a;
             case 2335204:
-                if (!jl_String_equals($code, $rt_s(297)))
+                if (!jl_String_equals($code, $rt_s(298)))
                     break a;
                 var$2 = 2;
                 break a;
             case 2335205:
-                if (!jl_String_equals($code, $rt_s(298)))
+                if (!jl_String_equals($code, $rt_s(299)))
                     break a;
                 var$2 = 3;
                 break a;
             case 2335206:
-                if (!jl_String_equals($code, $rt_s(299)))
+                if (!jl_String_equals($code, $rt_s(300)))
                     break a;
                 var$2 = 4;
                 break a;
             case 2335207:
-                if (!jl_String_equals($code, $rt_s(300)))
+                if (!jl_String_equals($code, $rt_s(301)))
                     break a;
                 var$2 = 5;
                 break a;
             case 2335208:
-                if (!jl_String_equals($code, $rt_s(301)))
+                if (!jl_String_equals($code, $rt_s(302)))
                     break a;
                 var$2 = 6;
                 break a;
             case 2335209:
-                if (!jl_String_equals($code, $rt_s(302)))
+                if (!jl_String_equals($code, $rt_s(303)))
                     break a;
                 var$2 = 7;
                 break a;
             case 2335210:
-                if (!jl_String_equals($code, $rt_s(303)))
+                if (!jl_String_equals($code, $rt_s(304)))
                     break a;
                 var$2 = 8;
                 break a;
             case 2335211:
-                if (!jl_String_equals($code, $rt_s(304)))
+                if (!jl_String_equals($code, $rt_s(305)))
                     break a;
                 var$2 = 9;
                 break a;
             case 2335212:
-                if (!jl_String_equals($code, $rt_s(305)))
+                if (!jl_String_equals($code, $rt_s(306)))
                     break a;
                 var$2 = 10;
                 break a;
             case 2335213:
-                if (!jl_String_equals($code, $rt_s(306)))
+                if (!jl_String_equals($code, $rt_s(307)))
                     break a;
                 var$2 = 11;
                 break a;
             case 2335214:
-                if (!jl_String_equals($code, $rt_s(307)))
+                if (!jl_String_equals($code, $rt_s(308)))
                     break a;
                 var$2 = 12;
                 break a;
             case 2335215:
-                if (!jl_String_equals($code, $rt_s(308)))
+                if (!jl_String_equals($code, $rt_s(309)))
                     break a;
                 var$2 = 13;
                 break a;
             case 2335216:
-                if (!jl_String_equals($code, $rt_s(309)))
+                if (!jl_String_equals($code, $rt_s(310)))
                     break a;
                 var$2 = 14;
                 break a;
             case 2335217:
-                if (!jl_String_equals($code, $rt_s(310)))
+                if (!jl_String_equals($code, $rt_s(311)))
                     break a;
                 var$2 = 15;
                 break a;
             case 2335218:
-                if (!jl_String_equals($code, $rt_s(311)))
+                if (!jl_String_equals($code, $rt_s(312)))
                     break a;
                 var$2 = 16;
                 break a;
             case 2335219:
-                if (!jl_String_equals($code, $rt_s(312)))
+                if (!jl_String_equals($code, $rt_s(313)))
                     break a;
                 var$2 = 17;
                 break a;
             case 2335220:
-                if (!jl_String_equals($code, $rt_s(313)))
+                if (!jl_String_equals($code, $rt_s(314)))
                     break a;
                 var$2 = 18;
                 break a;
             case 2335221:
-                if (!jl_String_equals($code, $rt_s(314)))
+                if (!jl_String_equals($code, $rt_s(315)))
                     break a;
                 var$2 = 19;
                 break a;
             case 2335222:
-                if (!jl_String_equals($code, $rt_s(315)))
+                if (!jl_String_equals($code, $rt_s(316)))
                     break a;
                 var$2 = 20;
                 break a;
             case 2335223:
-                if (!jl_String_equals($code, $rt_s(316)))
+                if (!jl_String_equals($code, $rt_s(317)))
                     break a;
                 var$2 = 21;
                 break a;
             case 2335224:
-                if (!jl_String_equals($code, $rt_s(317)))
+                if (!jl_String_equals($code, $rt_s(318)))
                     break a;
                 var$2 = 22;
                 break a;
             case 2335225:
-                if (!jl_String_equals($code, $rt_s(318)))
+                if (!jl_String_equals($code, $rt_s(319)))
                     break a;
                 var$2 = 23;
                 break a;
             case 2335226:
-                if (!jl_String_equals($code, $rt_s(319)))
+                if (!jl_String_equals($code, $rt_s(320)))
                     break a;
                 var$2 = 24;
                 break a;
             case 2335227:
-                if (!jl_String_equals($code, $rt_s(320)))
+                if (!jl_String_equals($code, $rt_s(321)))
                     break a;
                 var$2 = 25;
                 break a;
             case 12763084:
-                if (!jl_String_equals($code, $rt_s(321)))
+                if (!jl_String_equals($code, $rt_s(322)))
                     break a;
                 var$2 = 88;
                 break a;
             case 65290933:
-                if (!jl_String_equals($code, $rt_s(322)))
+                if (!jl_String_equals($code, $rt_s(323)))
                     break a;
                 var$2 = 94;
                 break a;
             case 67114680:
-                if (!jl_String_equals($code, $rt_s(323)))
+                if (!jl_String_equals($code, $rt_s(324)))
                     break a;
                 var$2 = 84;
                 break a;
             case 67204884:
-                if (!jl_String_equals($code, $rt_s(324)))
+                if (!jl_String_equals($code, $rt_s(325)))
                     break a;
                 var$2 = 93;
                 break a;
             case 74348624:
-                if (!jl_String_equals($code, $rt_s(325)))
+                if (!jl_String_equals($code, $rt_s(326)))
                     break a;
                 var$2 = 95;
                 break a;
             case 76887510:
-                if (!jl_String_equals($code, $rt_s(326)))
+                if (!jl_String_equals($code, $rt_s(327)))
                     break a;
                 var$2 = 90;
                 break a;
             case 78401116:
-                if (!jl_String_equals($code, $rt_s(327)))
+                if (!jl_String_equals($code, $rt_s(328)))
                     break a;
                 var$2 = 102;
                 break a;
             case 79966557:
-                if (!jl_String_equals($code, $rt_s(328)))
+                if (!jl_String_equals($code, $rt_s(329)))
                     break a;
                 var$2 = 97;
                 break a;
             case 80085222:
-                if (!jl_String_equals($code, $rt_s(329)))
+                if (!jl_String_equals($code, $rt_s(330)))
                     break a;
                 var$2 = 83;
                 break a;
             case 251549619:
-                if (!jl_String_equals($code, $rt_s(330)))
+                if (!jl_String_equals($code, $rt_s(331)))
                     break a;
                 var$2 = 76;
                 break a;
             case 759638320:
-                if (!jl_String_equals($code, $rt_s(331)))
+                if (!jl_String_equals($code, $rt_s(332)))
                     break a;
                 var$2 = 69;
                 break a;
             case 922343159:
-                if (!jl_String_equals($code, $rt_s(332)))
+                if (!jl_String_equals($code, $rt_s(333)))
                     break a;
                 var$2 = 72;
                 break a;
             case 923631601:
-                if (!jl_String_equals($code, $rt_s(333)))
+                if (!jl_String_equals($code, $rt_s(334)))
                     break a;
                 var$2 = 80;
                 break a;
             case 930625636:
-                if (!jl_String_equals($code, $rt_s(334)))
+                if (!jl_String_equals($code, $rt_s(335)))
                     break a;
                 var$2 = 73;
                 break a;
             case 977535019:
-                if (!jl_String_equals($code, $rt_s(335)))
+                if (!jl_String_equals($code, $rt_s(336)))
                     break a;
                 var$2 = 74;
                 break a;
             case 977763216:
-                if (!jl_String_equals($code, $rt_s(336)))
+                if (!jl_String_equals($code, $rt_s(337)))
                     break a;
                 var$2 = 75;
                 break a;
             case 1103347105:
-                if (!jl_String_equals($code, $rt_s(337)))
+                if (!jl_String_equals($code, $rt_s(338)))
                     break a;
                 var$2 = 48;
                 break a;
             case 1149837940:
-                if (!jl_String_equals($code, $rt_s(338)))
+                if (!jl_String_equals($code, $rt_s(339)))
                     break a;
                 var$2 = 101;
                 break a;
             case 1289876625:
-                if (!jl_String_equals($code, $rt_s(339)))
+                if (!jl_String_equals($code, $rt_s(340)))
                     break a;
                 var$2 = 92;
                 break a;
             case 1318883673:
-                if (!jl_String_equals($code, $rt_s(340)))
+                if (!jl_String_equals($code, $rt_s(341)))
                     break a;
                 var$2 = 91;
                 break a;
             case 1355233131:
-                if (!jl_String_equals($code, $rt_s(341)))
+                if (!jl_String_equals($code, $rt_s(342)))
                     break a;
                 var$2 = 51;
                 break a;
             case 1422382255:
-                if (!jl_String_equals($code, $rt_s(342)))
+                if (!jl_String_equals($code, $rt_s(343)))
                     break a;
                 var$2 = 99;
                 break a;
             case 2043376075:
-                if (!jl_String_equals($code, $rt_s(343)))
+                if (!jl_String_equals($code, $rt_s(344)))
                     break a;
                 var$2 = 82;
                 break a;
             case 2046924995:
-                if (!jl_String_equals($code, $rt_s(344)))
+                if (!jl_String_equals($code, $rt_s(345)))
                     break a;
                 var$2 = 26;
                 break a;
             case 2046924996:
-                if (!jl_String_equals($code, $rt_s(345)))
+                if (!jl_String_equals($code, $rt_s(346)))
                     break a;
                 var$2 = 27;
                 break a;
             case 2046924997:
-                if (!jl_String_equals($code, $rt_s(346)))
+                if (!jl_String_equals($code, $rt_s(347)))
                     break a;
                 var$2 = 28;
                 break a;
             case 2046924998:
-                if (!jl_String_equals($code, $rt_s(347)))
+                if (!jl_String_equals($code, $rt_s(348)))
                     break a;
                 var$2 = 29;
                 break a;
             case 2046924999:
-                if (!jl_String_equals($code, $rt_s(348)))
+                if (!jl_String_equals($code, $rt_s(349)))
                     break a;
                 var$2 = 30;
                 break a;
             case 2046925000:
-                if (!jl_String_equals($code, $rt_s(349)))
+                if (!jl_String_equals($code, $rt_s(350)))
                     break a;
                 var$2 = 31;
                 break a;
             case 2046925001:
-                if (!jl_String_equals($code, $rt_s(350)))
+                if (!jl_String_equals($code, $rt_s(351)))
                     break a;
                 var$2 = 32;
                 break a;
             case 2046925002:
-                if (!jl_String_equals($code, $rt_s(351)))
+                if (!jl_String_equals($code, $rt_s(352)))
                     break a;
                 var$2 = 33;
                 break a;
             case 2046925003:
-                if (!jl_String_equals($code, $rt_s(352)))
+                if (!jl_String_equals($code, $rt_s(353)))
                     break a;
                 var$2 = 34;
                 break a;
             case 2046925004:
-                if (!jl_String_equals($code, $rt_s(353)))
+                if (!jl_String_equals($code, $rt_s(354)))
                     break a;
                 var$2 = 35;
                 break a;
             case 2059521464:
-                if (!jl_String_equals($code, $rt_s(354)))
+                if (!jl_String_equals($code, $rt_s(355)))
                     break a;
                 var$2 = 89;
                 break a;
             case 2079612435:
-                if (!jl_String_equals($code, $rt_s(355)))
+                if (!jl_String_equals($code, $rt_s(356)))
                     break a;
                 var$2 = 70;
                 break a;
             case 2084662433:
-                if (!jl_String_equals($code, $rt_s(356)))
+                if (!jl_String_equals($code, $rt_s(357)))
                     break a;
                 var$2 = 87;
                 break a;
@@ -15220,13 +15215,13 @@ cgxgtbwf_MemoryFileStorage_read = ($this, $file) => {
         jl_AbstractStringBuilder_append0($data, 34);
         jl_AbstractStringBuilder_append0(jl_StringBuilder_append($data, $path), 34);
         var$14 = jl_AbstractStringBuilder_toString($data);
-        var$6 = var$13 !== null && cgxgtbwf_FileData_isDirectory(var$13) ? $rt_s(357) : $rt_s(358);
+        var$6 = var$13 !== null && cgxgtbwf_FileData_isDirectory(var$13) ? $rt_s(358) : $rt_s(359);
         var$15 = jl_System_out();
         $data = jl_Class_getSimpleName(jl_Object_getClass($this));
         var$7 = var$13 === null ? 0 : 1;
         $file = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_($file);
-        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append2(jl_StringBuilder_append(jl_StringBuilder_append($file, $data), var$6), var$7), $rt_s(359)), var$14);
+        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append2(jl_StringBuilder_append(jl_StringBuilder_append($file, $data), var$6), var$7), $rt_s(360)), var$14);
         $data = jl_AbstractStringBuilder_toString($file);
         otcic_JsConsolePrintStream_println(var$15, $data);
     }
@@ -15236,7 +15231,7 @@ cgxgtbwf_MemoryFileStorage_read = ($this, $file) => {
     $data = jl_Class_getSimpleName(jl_Object_getClass($this));
     var$6 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$6);
-    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$6, $data), $rt_s(360)), $path);
+    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$6, $data), $rt_s(361)), $path);
     jl_Throwable__init_($file, jl_AbstractStringBuilder_toString(var$6), $e);
     $rt_throw($file);
 },
@@ -15294,12 +15289,12 @@ cgxgtbwf_MemoryFileStorage_exists = ($this, $file) => {
     $file = cbgu_ObjectMap_get($this.$fileMap, $path);
     var$3 = $file === null ? 0 : 1;
     if ($this.$debug0) {
-        $file = $file !== null && cgxgtbwf_FileData_isDirectory($file) ? $rt_s(361) : $rt_s(362);
+        $file = $file !== null && cgxgtbwf_FileData_isDirectory($file) ? $rt_s(362) : $rt_s(363);
         var$4 = jl_System_out();
         var$5 = jl_Class_getSimpleName(jl_Object_getClass($this));
         var$6 = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_(var$6);
-        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append2(jl_StringBuilder_append(jl_StringBuilder_append(var$6, var$5), $file), var$3), $rt_s(359)), $path);
+        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append2(jl_StringBuilder_append(jl_StringBuilder_append(var$6, var$5), $file), var$3), $rt_s(360)), $path);
         $file = jl_AbstractStringBuilder_toString(var$6);
         otcic_JsConsolePrintStream_println(var$4, $file);
     }
@@ -15315,7 +15310,7 @@ cgxgtbwf_MemoryFileStorage_length = ($this, $file) => {
 cgxgtbwf_MemoryFileStorage_isRootFolder = ($this, $cur) => {
     let $path;
     $path = cgxgtbwf_MemoryFileStorage_fixPath($this, $cur.$file);
-    if (!jl_String_isEmpty($path) && !jl_String_equals($path, $rt_s(363)) && !jl_String_equals($path, $rt_s(146)) && !jl_String_equals($path, $rt_s(364)))
+    if (!jl_String_isEmpty($path) && !jl_String_equals($path, $rt_s(364)) && !jl_String_equals($path, $rt_s(146)) && !jl_String_equals($path, $rt_s(365)))
         return 0;
     return 1;
 },
@@ -15334,7 +15329,7 @@ cgxgtbwf_MemoryFileStorage_getInternal = ($this, $path) => {
         jl_AbstractStringBuilder_append0($type, 34);
         jl_AbstractStringBuilder_append0(jl_StringBuilder_append($type, $path), 34);
         var$4 = jl_AbstractStringBuilder_toString($type);
-        $type = $fileData !== null && cgxgtbwf_FileData_isDirectory($fileData) ? $rt_s(365) : $rt_s(366);
+        $type = $fileData !== null && cgxgtbwf_FileData_isDirectory($fileData) ? $rt_s(366) : $rt_s(367);
         $path = jl_System_out();
         var$5 = jl_Class_getSimpleName(jl_Object_getClass($this));
         var$6 = $fileData === null ? 0 : 1;
@@ -15346,7 +15341,7 @@ cgxgtbwf_MemoryFileStorage_getInternal = ($this, $path) => {
         }
         var$9 = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_(var$9);
-        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append2(jl_StringBuilder_append(jl_StringBuilder_append(var$9, var$5), $type), var$6), $rt_s(367)), var$7), $rt_s(359)), var$4);
+        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append2(jl_StringBuilder_append(jl_StringBuilder_append(var$9, var$5), $type), var$6), $rt_s(368)), var$7), $rt_s(360)), var$4);
         $type = jl_AbstractStringBuilder_toString(var$9);
         otcic_JsConsolePrintStream_println($path, $type);
     }
@@ -15366,11 +15361,11 @@ cgxgtbwf_MemoryFileStorage_putFileInternal = ($this, $path, $bytes, $callMethod)
         var$8 = var$4.length;
         var$9 = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_(var$9);
-        jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$9, var$7), $rt_s(368)), var$6), $rt_s(369)), var$8);
+        jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$9, var$7), $rt_s(369)), var$6), $rt_s(370)), var$8);
         var$7 = jl_AbstractStringBuilder_toString(var$9);
         otcic_JsConsolePrintStream_println($fileData, var$7);
     }
-    if (!jl_String_isEmpty($path) && !jl_String_equals($path, $rt_s(363)) && !jl_String_equals($path, $rt_s(146)) && !jl_String_equals($path, $rt_s(364))) {
+    if (!jl_String_isEmpty($path) && !jl_String_equals($path, $rt_s(364)) && !jl_String_equals($path, $rt_s(146)) && !jl_String_equals($path, $rt_s(365))) {
         $fileData = cgxgtbwf_FileData__init_0($path, $bytes);
         cbgu_OrderedMap_put($this.$fileMap, $path, $fileData);
         if ($callMethod)
@@ -15378,7 +15373,7 @@ cgxgtbwf_MemoryFileStorage_putFileInternal = ($this, $path, $bytes, $callMethod)
         return;
     }
     $fileData = new cbgu_GdxRuntimeException;
-    jl_RuntimeException__init_($fileData, $rt_s(370));
+    jl_RuntimeException__init_($fileData, $rt_s(371));
     $rt_throw($fileData);
 },
 cgxgtbwf_MemoryFileStorage_putFolderInternal = ($this, $path) => {
@@ -15396,11 +15391,11 @@ cgxgtbwf_MemoryFileStorage_putFolderInternal0 = ($this, $path, $callMethod) => {
         var$5 = jl_Class_getSimpleName(jl_Object_getClass($this));
         $fileData = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_($fileData);
-        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append($fileData, var$5), $rt_s(371)), var$4);
+        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append($fileData, var$5), $rt_s(372)), var$4);
         var$5 = jl_AbstractStringBuilder_toString($fileData);
         otcic_JsConsolePrintStream_println(var$3, var$5);
     }
-    if (!jl_String_isEmpty($path) && !jl_String_equals($path, $rt_s(363)) && !jl_String_equals($path, $rt_s(146)) && !jl_String_equals($path, $rt_s(364))) {
+    if (!jl_String_isEmpty($path) && !jl_String_equals($path, $rt_s(364)) && !jl_String_equals($path, $rt_s(146)) && !jl_String_equals($path, $rt_s(365))) {
         $fileData = cgxgtbwf_FileData__init_1($path);
         cbgu_OrderedMap_put($this.$fileMap, $path, cgxgtbwf_FileData__init_1($path));
         if ($callMethod)
@@ -15408,16 +15403,16 @@ cgxgtbwf_MemoryFileStorage_putFolderInternal0 = ($this, $path, $callMethod) => {
         return;
     }
     var$3 = new cbgu_GdxRuntimeException;
-    jl_RuntimeException__init_(var$3, $rt_s(370));
+    jl_RuntimeException__init_(var$3, $rt_s(371));
     $rt_throw(var$3);
 },
 cgxgtbwf_MemoryFileStorage_fixPath = ($this, $path) => {
     let var$2, var$3;
     var$2 = jl_String_trim($path);
-    if (jl_String_startsWith(var$2, $rt_s(364)))
-        var$2 = jl_String_replace(var$2, $rt_s(364), $rt_s(16));
-    if (jl_String_startsWith(var$2, $rt_s(363))) {
-        var$2 = jur_Pattern_matcher(jur_Pattern_compile($rt_s(363)), var$2);
+    if (jl_String_startsWith(var$2, $rt_s(365)))
+        var$2 = jl_String_replace(var$2, $rt_s(365), $rt_s(16));
+    if (jl_String_startsWith(var$2, $rt_s(364))) {
+        var$2 = jur_Pattern_matcher(jur_Pattern_compile($rt_s(364)), var$2);
         jur_Matcher_reset(var$2);
         if (!jur_Matcher_find(var$2))
             var$2 = var$2.$string1;
@@ -15452,7 +15447,7 @@ function cgxgtbwft_LocalDBStorage() {
 let cgxgtbwft_LocalDBStorage_putFile = ($this, $key, $fileData) => {
     let $type, $transaction, $objectStore, $dbFileData, $request;
     if ($this.$debug0) {
-        $type = $fileData !== null && cgxgtbwf_FileData_isDirectory($fileData) ? $rt_s(372) : $rt_s(373);
+        $type = $fileData !== null && cgxgtbwf_FileData_isDirectory($fileData) ? $rt_s(373) : $rt_s(374);
         $transaction = jl_System_out();
         $objectStore = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_($objectStore);
@@ -15477,7 +15472,7 @@ cgxgtbwft_LocalDBStorage_removeFile = ($this, $key) => {
         $objectStore = jl_System_out();
         $transaction = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_($transaction);
-        jl_StringBuilder_append(jl_StringBuilder_append($transaction, $rt_s(374)), $key);
+        jl_StringBuilder_append(jl_StringBuilder_append($transaction, $rt_s(375)), $key);
         $transaction = jl_AbstractStringBuilder_toString($transaction);
         otcic_JsConsolePrintStream_println($objectStore, $transaction);
     }
@@ -15717,8 +15712,8 @@ cgxgtbw_WebPreloadApplicationListener$Step__init_ = (var_0, var_1) => {
 },
 cgxgtbw_WebPreloadApplicationListener$Step__clinit_ = () => {
     let var$1, var$2, var$3;
-    cgxgtbw_WebPreloadApplicationListener$Step_PRELOAD_LOADING_ASSETS = cgxgtbw_WebPreloadApplicationListener$Step__init_($rt_s(375), 0);
-    var$1 = cgxgtbw_WebPreloadApplicationListener$Step__init_($rt_s(376), 1);
+    cgxgtbw_WebPreloadApplicationListener$Step_PRELOAD_LOADING_ASSETS = cgxgtbw_WebPreloadApplicationListener$Step__init_($rt_s(376), 0);
+    var$1 = cgxgtbw_WebPreloadApplicationListener$Step__init_($rt_s(377), 1);
     cgxgtbw_WebPreloadApplicationListener$Step_PRELOAD_ASSETS = var$1;
     var$2 = $rt_createArray(cgxgtbw_WebPreloadApplicationListener$Step, 2);
     var$3 = var$2.data;
@@ -15944,7 +15939,7 @@ let cgxgtbwft_LocalDBStorage$setupIndexedDB$lambda$_1_2_handleEvent$exported$0 =
     var$3 = jl_System_err();
     var$4 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$4);
-    jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(377)), var$2);
+    jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(378)), var$2);
     var$4 = jl_AbstractStringBuilder_toString(var$4);
     otcic_JsConsolePrintStream_println(var$3, var$4);
     cgxgtbw_WebApplication_subtractInitQueue(var$1);
@@ -16213,7 +16208,7 @@ let cgxgtbw_WebGLGraphics__init_ = ($this, $config) => {
     $document = new cbggg_GLVersion;
     cbg_Application$ApplicationType_$callClinit();
     $window = cbg_Application$ApplicationType_WebGL;
-    $document.$TAG = $rt_s(378);
+    $document.$TAG = $rt_s(379);
     if ($window === cbg_Application$ApplicationType_Android) {
         cbggg_GLVersion$Type_$callClinit();
         $document.$type2 = cbggg_GLVersion$Type_GLES;
@@ -16236,11 +16231,11 @@ let cgxgtbw_WebGLGraphics__init_ = ($this, $config) => {
     $window = $document.$type2;
     cbggg_GLVersion$Type_$callClinit();
     if ($window === cbggg_GLVersion$Type_GLES)
-        cbggg_GLVersion_extractVersion($document, $rt_s(379), $versionString);
-    else if ($window === cbggg_GLVersion$Type_WebGL)
         cbggg_GLVersion_extractVersion($document, $rt_s(380), $versionString);
-    else if ($window === cbggg_GLVersion$Type_OpenGL)
+    else if ($window === cbggg_GLVersion$Type_WebGL)
         cbggg_GLVersion_extractVersion($document, $rt_s(381), $versionString);
+    else if ($window === cbggg_GLVersion$Type_OpenGL)
+        cbggg_GLVersion_extractVersion($document, $rt_s(382), $versionString);
     else {
         $document.$majorVersion = (-1);
         $document.$minorVersion = (-1);
@@ -16322,14 +16317,14 @@ let cgxgtbwa_AssetLoadImpl$3_handleEvent$exported$0 = (var$1, var$2) => {
     var$4 = var$3.length;
     var$2 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$2);
-    jl_StringBuilder_append0(jl_StringBuilder_append(var$2, $rt_s(382)), var$4);
+    jl_StringBuilder_append0(jl_StringBuilder_append(var$2, $rt_s(383)), var$4);
     jl_AbstractStringBuilder_toString(var$2);
     var$2 = var$1.$this$014;
     var$1 = var$1.$val$config;
     var$4 = var$3.length;
     var$5 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$5);
-    jl_StringBuilder_append0(jl_StringBuilder_append(var$5, $rt_s(383)), var$4);
+    jl_StringBuilder_append0(jl_StringBuilder_append(var$5, $rt_s(384)), var$4);
     jl_AbstractStringBuilder_toString(var$5);
     var$4 = var$3.length;
     if (var$4 > 0) {
@@ -16341,21 +16336,21 @@ let cgxgtbwa_AssetLoadImpl$3_handleEvent$exported$0 = (var$1, var$2) => {
             var$8 = $rt_str(var$7.name);
             var$9 = new jl_StringBuilder;
             jl_AbstractStringBuilder__init_(var$9);
-            jl_StringBuilder_append(jl_StringBuilder_append(var$9, $rt_s(384)), var$8);
+            jl_StringBuilder_append(jl_StringBuilder_append(var$9, $rt_s(385)), var$8);
             jl_AbstractStringBuilder_toString(var$9);
             if (!var$1.$windowListener.$acceptFileDropped(var$8)) {
                 var$9 = new jl_StringBuilder;
                 jl_AbstractStringBuilder__init_(var$9);
-                jl_StringBuilder_append(jl_StringBuilder_append(var$9, $rt_s(385)), var$8);
+                jl_StringBuilder_append(jl_StringBuilder_append(var$9, $rt_s(386)), var$8);
                 jl_AbstractStringBuilder_toString(var$9);
             } else {
                 var$9 = new jl_StringBuilder;
                 jl_AbstractStringBuilder__init_(var$9);
-                jl_StringBuilder_append(jl_StringBuilder_append(var$9, $rt_s(386)), var$8);
+                jl_StringBuilder_append(jl_StringBuilder_append(var$9, $rt_s(387)), var$8);
                 jl_AbstractStringBuilder_toString(var$9);
                 var$9 = new jl_StringBuilder;
                 jl_AbstractStringBuilder__init_(var$9);
-                jl_StringBuilder_append(jl_StringBuilder_append(var$9, $rt_s(387)), var$8);
+                jl_StringBuilder_append(jl_StringBuilder_append(var$9, $rt_s(388)), var$8);
                 jl_AbstractStringBuilder_toString(var$9);
                 var$9 = new cgxgtbwa_AssetLoadImpl$getFile$lambda$_2_0;
                 var$9.$_017 = var$2;
@@ -16386,7 +16381,7 @@ function cgxgtbw_WebApplication$6() {
     this.$this$020 = null;
 }
 let cgxgtbw_WebApplication$6_onFailure = ($this, $url) => {
-    $rt_throw(jl_RuntimeException__init_1($rt_s(388)));
+    $rt_throw(jl_RuntimeException__init_1($rt_s(389)));
 },
 cgxgtbw_WebApplication$6_onSuccess = ($this, var$1, var$2) => {
     cgxgtbw_WebApplication_subtractInitQueue($this.$this$020);
@@ -16441,7 +16436,7 @@ jl_Thread__clinit_ = () => {
     var$2 = null;
     var$1.$finishedLock = new jl_Object;
     var$1.$alive = 1;
-    var$1.$name3 = $rt_s(389);
+    var$1.$name3 = $rt_s(390);
     var$1.$target1 = var$2;
     var$3 = jl_Thread_nextId;
     jl_Thread_nextId = var$3 + 1 | 0;
@@ -16649,7 +16644,7 @@ cgxgtbw_WebGL20_glGetFloatv = ($this, $pname, $params) => {
     let var$3;
     if ($pname != 2931 && $pname != 2849 && $pname != 32824 && $pname != 10752 && $pname != 32938) {
         $params = new cbgu_GdxRuntimeException;
-        jl_RuntimeException__init_($params, $rt_s(390));
+        jl_RuntimeException__init_($params, $rt_s(391));
         $rt_throw($params);
     }
     var$3 = $this.$gl.getParameter($pname);
@@ -16830,7 +16825,7 @@ cgxgtbw_WebGL30Debug_checkError = $this => {
     var$3 = jl_Integer_toHexString(var$1);
     var$4 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$4);
-    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$4, $rt_s(391)), var$1), $rt_s(49)), var$3);
+    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$4, $rt_s(392)), var$1), $rt_s(50)), var$3);
     jl_RuntimeException__init_(var$2, jl_AbstractStringBuilder_toString(var$4));
     $rt_throw(var$2);
 },
@@ -17050,7 +17045,7 @@ function cbggg_GLVersion() {
     a.$vendorString = null;
     a.$rendererString = null;
     a.$type2 = null;
-    a.$TAG = $rt_s(378);
+    a.$TAG = $rt_s(379);
 }
 let cbggg_GLVersion_extractVersion = ($this, $patternString, $versionString) => {
     let $matcher, $pattern, $result, $resultSplit, $found;
@@ -17059,14 +17054,14 @@ let cbggg_GLVersion_extractVersion = ($this, $patternString, $versionString) => 
         $pattern = cbg_Gdx_app;
         $patternString = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_($patternString);
-        jl_AbstractStringBuilder_append($patternString, $rt_s(392));
+        jl_AbstractStringBuilder_append($patternString, $rt_s(393));
         jl_AbstractStringBuilder_append($patternString, $versionString);
         $result = jl_AbstractStringBuilder_toString($patternString);
         if ($pattern.$logLevel >= 2) {
             $patternString = jl_System_out();
             $versionString = new jl_StringBuilder;
             jl_AbstractStringBuilder__init_($versionString);
-            jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append($versionString, $rt_s(378)), $rt_s(18)), $result);
+            jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append($versionString, $rt_s(379)), $rt_s(18)), $result);
             $versionString = jl_AbstractStringBuilder_toString($versionString);
             otcic_JsConsolePrintStream_println($patternString, $versionString);
         }
@@ -17074,7 +17069,7 @@ let cbggg_GLVersion_extractVersion = ($this, $patternString, $versionString) => 
         $this.$minorVersion = 0;
         $this.$releaseVersion = 0;
     } else {
-        $resultSplit = (jl_String_split(jur_Matcher_group($matcher, 1), $rt_s(393))).data;
+        $resultSplit = (jl_String_split(jur_Matcher_group($matcher, 1), $rt_s(394))).data;
         $this.$majorVersion = cbggg_GLVersion_parseInt($this, $resultSplit[0], 2);
         $found = $resultSplit.length;
         $this.$minorVersion = $found < 2 ? 0 : cbggg_GLVersion_parseInt($this, $resultSplit[1], 0);
@@ -17099,15 +17094,15 @@ cbggg_GLVersion_parseInt = ($this, $v, $defaultValue) => {
     var$4 = cbg_Gdx_app;
     var$5 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$5);
-    jl_AbstractStringBuilder_append(var$5, $rt_s(394));
-    jl_AbstractStringBuilder_append(var$5, $v);
     jl_AbstractStringBuilder_append(var$5, $rt_s(395));
+    jl_AbstractStringBuilder_append(var$5, $v);
+    jl_AbstractStringBuilder_append(var$5, $rt_s(396));
     var$6 = jl_AbstractStringBuilder_toString(jl_StringBuilder_append0(var$5, $defaultValue));
     if (var$4.$logLevel >= 1) {
         $v = jl_System_err();
         var$5 = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_(var$5);
-        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$5, $rt_s(396)), $rt_s(18)), var$6);
+        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$5, $rt_s(397)), $rt_s(18)), var$6);
         var$7 = jl_AbstractStringBuilder_toString(var$5);
         otcic_JsConsolePrintStream_println($v, var$7);
     }
@@ -17137,11 +17132,11 @@ cbg_Application$ApplicationType__init_ = (var_0, var_1) => {
 cbg_Application$ApplicationType__clinit_ = () => {
     let var$1, var$2, var$3;
     cbg_Application$ApplicationType_Android = cbg_Application$ApplicationType__init_($rt_s(33), 0);
-    cbg_Application$ApplicationType_Desktop = cbg_Application$ApplicationType__init_($rt_s(397), 1);
-    cbg_Application$ApplicationType_HeadlessDesktop = cbg_Application$ApplicationType__init_($rt_s(398), 2);
-    cbg_Application$ApplicationType_Applet = cbg_Application$ApplicationType__init_($rt_s(399), 3);
-    cbg_Application$ApplicationType_WebGL = cbg_Application$ApplicationType__init_($rt_s(400), 4);
-    var$1 = cbg_Application$ApplicationType__init_($rt_s(401), 5);
+    cbg_Application$ApplicationType_Desktop = cbg_Application$ApplicationType__init_($rt_s(398), 1);
+    cbg_Application$ApplicationType_HeadlessDesktop = cbg_Application$ApplicationType__init_($rt_s(399), 2);
+    cbg_Application$ApplicationType_Applet = cbg_Application$ApplicationType__init_($rt_s(400), 3);
+    cbg_Application$ApplicationType_WebGL = cbg_Application$ApplicationType__init_($rt_s(401), 4);
+    var$1 = cbg_Application$ApplicationType__init_($rt_s(402), 5);
     cbg_Application$ApplicationType_iOS = var$1;
     var$2 = $rt_createArray(cbg_Application$ApplicationType, 6);
     var$3 = var$2.data;
@@ -17171,7 +17166,7 @@ cgxgtbw_WebGL20Debug_checkError = $this => {
     var$3 = jl_Integer_toHexString(var$1);
     var$4 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$4);
-    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$4, $rt_s(391)), var$1), $rt_s(49)), var$3);
+    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$4, $rt_s(392)), var$1), $rt_s(50)), var$3);
     jl_RuntimeException__init_(var$2, jl_AbstractStringBuilder_toString(var$4));
     $rt_throw(var$2);
 },
@@ -17407,7 +17402,7 @@ function cgxgtbwft_LocalDBStorage$readAllFilesAsync$lambda$_4_2() {
 }
 let cgxgtbwft_LocalDBStorage$readAllFilesAsync$lambda$_4_2_handleEvent$exported$0 = var$1 => {
     var$1 = var$1.$_07;
-    otcic_JsConsolePrintStream_println(jl_System_err(), $rt_s(402));
+    otcic_JsConsolePrintStream_println(jl_System_err(), $rt_s(403));
     cgxgtbw_WebApplication_subtractInitQueue(var$1);
 },
 jl_AutoCloseable = $rt_classWithoutFields(0),
@@ -17448,7 +17443,7 @@ let otcic_JsConsolePrintStream_println = ($this, $s) => {
 otcic_JSStderrPrintStream = $rt_classWithoutFields(otcic_JsConsolePrintStream),
 otcic_JSStderrPrintStream_print = ($this, $s) => {
     if ($s === null)
-        $s = $rt_s(54);
+        $s = $rt_s(55);
     $rt_putStderr($rt_ustr($s));
 },
 cgxgtbw_WebGL20$CustomIntMap = $rt_classWithoutFields(),
@@ -17489,10 +17484,10 @@ cbggg_GLVersion$Type__init_ = (var_0, var_1) => {
 },
 cbggg_GLVersion$Type__clinit_ = () => {
     let var$1, var$2, var$3;
-    cbggg_GLVersion$Type_OpenGL = cbggg_GLVersion$Type__init_($rt_s(403), 0);
-    cbggg_GLVersion$Type_GLES = cbggg_GLVersion$Type__init_($rt_s(404), 1);
-    cbggg_GLVersion$Type_WebGL = cbggg_GLVersion$Type__init_($rt_s(400), 2);
-    var$1 = cbggg_GLVersion$Type__init_($rt_s(405), 3);
+    cbggg_GLVersion$Type_OpenGL = cbggg_GLVersion$Type__init_($rt_s(404), 0);
+    cbggg_GLVersion$Type_GLES = cbggg_GLVersion$Type__init_($rt_s(405), 1);
+    cbggg_GLVersion$Type_WebGL = cbggg_GLVersion$Type__init_($rt_s(401), 2);
+    var$1 = cbggg_GLVersion$Type__init_($rt_s(406), 3);
     cbggg_GLVersion$Type_NONE = var$1;
     var$2 = $rt_createArray(cbggg_GLVersion$Type, 4);
     var$3 = var$2.data;
@@ -18432,7 +18427,7 @@ jur_Pattern_compile = $pattern => {
     let var$2, var$3, var$4, var$5;
     if ($pattern === null) {
         $pattern = new jl_NullPointerException;
-        jl_RuntimeException__init_($pattern, $rt_s(406));
+        jl_RuntimeException__init_($pattern, $rt_s(407));
         $rt_throw($pattern);
     }
     jur_AbstractSet_$callClinit();
@@ -19008,7 +19003,7 @@ jur_FSet_getGroupIndex = $this => {
     return $this.$groupIndex0;
 },
 jur_FSet_getName = $this => {
-    return $rt_s(407);
+    return $rt_s(408);
 },
 jur_FSet_hasConsumed = ($this, $mr) => {
     return 0;
@@ -19401,7 +19396,7 @@ jur_Lexer_movePointer = $this => {
                                             if ($nonCap > 57)
                                                 break a;
                                             if ($nameBuilder === null)
-                                                $rt_throw(jur_PatternSyntaxException__init_($rt_s(408), jur_Lexer_toString($this), $this.$index));
+                                                $rt_throw(jur_PatternSyntaxException__init_($rt_s(409), jur_Lexer_toString($this), $this.$index));
                                             jl_StringBuilder_append4($nameBuilder, $nonCap);
                                             jur_Lexer_nextIndex($this);
                                             $nonCap = $this.$pattern0.data[$this.$index];
@@ -19497,7 +19492,7 @@ jur_Lexer_parseCharClassName = $this => {
             $sb = jl_String__init_0(var$3, jur_Lexer_nextIndex($this), 1);
             $res = new jl_StringBuilder;
             jl_AbstractStringBuilder__init_($res);
-            jl_StringBuilder_append(jl_StringBuilder_append($res, $rt_s(409)), $sb);
+            jl_StringBuilder_append(jl_StringBuilder_append($res, $rt_s(410)), $sb);
             return jl_AbstractStringBuilder_toString($res);
         }
         jur_Lexer_nextIndex($this);
@@ -19523,15 +19518,15 @@ jur_Lexer_parseCharClassName = $this => {
     if ($res.$nativeString.length == 1) {
         $sb = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_($sb);
-        jl_StringBuilder_append(jl_StringBuilder_append($sb, $rt_s(409)), $res);
+        jl_StringBuilder_append(jl_StringBuilder_append($sb, $rt_s(410)), $res);
         return jl_AbstractStringBuilder_toString($sb);
     }
     b: {
         c: {
             if ($res.$nativeString.length > 3) {
-                if (jl_String_startsWith($res, $rt_s(409)))
-                    break c;
                 if (jl_String_startsWith($res, $rt_s(410)))
+                    break c;
+                if (jl_String_startsWith($res, $rt_s(411)))
                     break c;
             }
             break b;
@@ -19866,7 +19861,7 @@ jur_PatternSyntaxException_getMessage = $this => {
         var$8 = $this.$pattern1;
         var$10 = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_(var$10);
-        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(var$10, var$9), $rt_s(49)), var$8), $rt_s(49)), $filler);
+        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(var$10, var$9), $rt_s(50)), var$8), $rt_s(50)), $filler);
         $filler = jl_AbstractStringBuilder_toString(var$10);
     } else
         $filler = $rt_s(16);
@@ -19943,7 +19938,7 @@ jur_NonCapFSet_matches = ($this, $stringIndex, $testString, $matchResult) => {
     return $this.$next1.$matches($stringIndex, $testString, $matchResult);
 },
 jur_NonCapFSet_getName = $this => {
-    return $rt_s(411);
+    return $rt_s(412);
 },
 jur_NonCapFSet_hasConsumed = ($this, $mr) => {
     return 0;
@@ -19953,7 +19948,7 @@ jur_AheadFSet_matches = ($this, $stringIndex, $testString, $matchResult) => {
     return $stringIndex;
 },
 jur_AheadFSet_getName = $this => {
-    return $rt_s(412);
+    return $rt_s(413);
 },
 jur_BehindFSet = $rt_classWithoutFields(jur_FSet),
 jur_BehindFSet_matches = ($this, $stringIndex, $testString, $matchResult) => {
@@ -19962,7 +19957,7 @@ jur_BehindFSet_matches = ($this, $stringIndex, $testString, $matchResult) => {
     return $stringIndex;
 },
 jur_BehindFSet_getName = $this => {
-    return $rt_s(413);
+    return $rt_s(414);
 };
 function jur_AtomicFSet() {
     jur_FSet.call(this);
@@ -19976,7 +19971,7 @@ let jur_AtomicFSet_matches = ($this, $stringIndex, $testString, $matchResult) =>
     return $stringIndex;
 },
 jur_AtomicFSet_getName = $this => {
-    return $rt_s(414);
+    return $rt_s(415);
 },
 jur_AtomicFSet_hasConsumed = ($this, $mr) => {
     return 0;
@@ -19990,7 +19985,7 @@ jur_FinalSet_matches = ($this, $stringIndex, $testString, $matchResult) => {
     return $stringIndex;
 },
 jur_FinalSet_getName = $this => {
-    return $rt_s(415);
+    return $rt_s(416);
 };
 function jur_LeafSet() {
     jur_AbstractSet.call(this);
@@ -20074,7 +20069,7 @@ jur_EmptySet_findBack = ($this, $stringIndex, $startSearch, $testString, $matchR
     return $startSearch;
 },
 jur_EmptySet_getName = $this => {
-    return $rt_s(416);
+    return $rt_s(417);
 },
 jur_EmptySet_hasConsumed = ($this, $mr) => {
     return 0;
@@ -20120,7 +20115,7 @@ jur_JointSet_setNext = ($this, $next) => {
     $this.$fSet.$next1 = $next;
 },
 jur_JointSet_getName = $this => {
-    return $rt_s(417);
+    return $rt_s(418);
 },
 jur_JointSet_first = ($this, $set) => {
     let $i, var$3;
@@ -20195,7 +20190,7 @@ jur_NonCapJointSet_matches = ($this, $stringIndex, $testString, $matchResult) =>
     return $shift;
 },
 jur_NonCapJointSet_getName = $this => {
-    return $rt_s(418);
+    return $rt_s(419);
 },
 jur_NonCapJointSet_hasConsumed = ($this, $matchResult) => {
     return !jur_MatchResultImpl_getConsumed($matchResult, $this.$groupIndex) ? 0 : 1;
@@ -20219,7 +20214,7 @@ jur_AtomicJointSet_setNext = ($this, $next) => {
     $this.$next1 = $next;
 },
 jur_AtomicJointSet_getName = $this => {
-    return $rt_s(418);
+    return $rt_s(419);
 },
 jur_PositiveLookAhead = $rt_classWithoutFields(jur_AtomicJointSet),
 jur_PositiveLookAhead_matches = ($this, $stringIndex, $testString, $matchResult) => {
@@ -20237,7 +20232,7 @@ jur_PositiveLookAhead_hasConsumed = ($this, $matchResult) => {
     return 0;
 },
 jur_PositiveLookAhead_getName = $this => {
-    return $rt_s(419);
+    return $rt_s(420);
 },
 jur_NegativeLookAhead = $rt_classWithoutFields(jur_AtomicJointSet),
 jur_NegativeLookAhead_matches = ($this, $stringIndex, $testString, $matchResult) => {
@@ -20257,7 +20252,7 @@ jur_NegativeLookAhead_hasConsumed = ($this, $matchResult) => {
     return 0;
 },
 jur_NegativeLookAhead_getName = $this => {
-    return $rt_s(420);
+    return $rt_s(421);
 },
 jur_PositiveLookBehind = $rt_classWithoutFields(jur_AtomicJointSet),
 jur_PositiveLookBehind_matches = ($this, $stringIndex, $testString, $matchResult) => {
@@ -20286,7 +20281,7 @@ jur_PositiveLookBehind_hasConsumed = ($this, $matchResult) => {
     return 0;
 },
 jur_PositiveLookBehind_getName = $this => {
-    return $rt_s(421);
+    return $rt_s(422);
 },
 jur_NegativeLookBehind = $rt_classWithoutFields(jur_AtomicJointSet),
 jur_NegativeLookBehind_matches = ($this, $stringIndex, $testString, $matchResult) => {
@@ -20307,7 +20302,7 @@ jur_NegativeLookBehind_hasConsumed = ($this, $matchResult) => {
     return 0;
 },
 jur_NegativeLookBehind_getName = $this => {
-    return $rt_s(422);
+    return $rt_s(423);
 };
 function jur_SingleSet() {
     jur_JointSet.call(this);
@@ -21129,7 +21124,7 @@ jur_LeafQuantifierSet_matches = ($this, $stringIndex, $testString, $matchResult)
     return var$5;
 },
 jur_LeafQuantifierSet_getName = $this => {
-    return $rt_s(423);
+    return $rt_s(424);
 };
 function jur_CompositeQuantifierSet() {
     jur_LeafQuantifierSet.call(this);
@@ -21200,7 +21195,7 @@ jur_GroupQuantifierSet_matches = ($this, $stringIndex, $testString, $matchResult
     return $this.$next1.$matches($stringIndex, $testString, $matchResult);
 },
 jur_GroupQuantifierSet_getName = $this => {
-    return $rt_s(424);
+    return $rt_s(425);
 },
 jur_AltQuantifierSet = $rt_classWithoutFields(jur_LeafQuantifierSet),
 jur_AltQuantifierSet_matches = ($this, $stringIndex, $testString, $matchResult) => {
@@ -21254,777 +21249,777 @@ jur_AbstractCharClass$PredefinedCharacterClasses__clinit_ = () => {
     var$2 = var$1.data;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(425);
+    var$4[0] = $rt_s(426);
     var$4[1] = jur_AbstractCharClass$LazyLower__init_0();
     var$2[0] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(426);
+    var$4[0] = $rt_s(427);
     var$4[1] = jur_AbstractCharClass$LazyUpper__init_();
     var$2[1] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(427);
+    var$4[0] = $rt_s(428);
     var$4[1] = jur_AbstractCharClass$LazyASCII__init_0();
     var$2[2] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(428);
+    var$4[0] = $rt_s(429);
     var$4[1] = jur_AbstractCharClass$LazyAlpha__init_0();
     var$2[3] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(429);
+    var$4[0] = $rt_s(430);
     var$4[1] = jur_AbstractCharClass$PredefinedCharacterClasses_digit;
     var$2[4] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(430);
+    var$4[0] = $rt_s(431);
     var$4[1] = jur_AbstractCharClass$LazyAlnum__init_0();
     var$2[5] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(431);
+    var$4[0] = $rt_s(432);
     var$4[1] = jur_AbstractCharClass$LazyPunct__init_();
     var$2[6] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(432);
+    var$4[0] = $rt_s(433);
     var$4[1] = jur_AbstractCharClass$LazyGraph__init_();
     var$2[7] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(433);
+    var$4[0] = $rt_s(434);
     var$4[1] = jur_AbstractCharClass$LazyPrint__init_();
     var$2[8] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(434);
+    var$4[0] = $rt_s(435);
     var$4[1] = jur_AbstractCharClass$LazyBlank__init_();
     var$2[9] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(435);
+    var$4[0] = $rt_s(436);
     var$4[1] = jur_AbstractCharClass$LazyCntrl__init_();
     var$2[10] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(436);
+    var$4[0] = $rt_s(437);
     var$4[1] = jur_AbstractCharClass$LazyXDigit__init_();
     var$2[11] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(437);
+    var$4[0] = $rt_s(438);
     var$4[1] = jur_AbstractCharClass$LazyJavaLowerCase__init_0();
     var$2[12] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(438);
+    var$4[0] = $rt_s(439);
     var$4[1] = jur_AbstractCharClass$LazyJavaUpperCase__init_();
     var$2[13] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(439);
+    var$4[0] = $rt_s(440);
     var$4[1] = jur_AbstractCharClass$LazyJavaWhitespace__init_0();
     var$2[14] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(440);
+    var$4[0] = $rt_s(441);
     var$4[1] = jur_AbstractCharClass$LazyJavaMirrored__init_();
     var$2[15] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(441);
+    var$4[0] = $rt_s(442);
     var$4[1] = jur_AbstractCharClass$LazyJavaDefined__init_0();
     var$2[16] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(442);
+    var$4[0] = $rt_s(443);
     var$4[1] = jur_AbstractCharClass$LazyJavaDigit__init_0();
     var$2[17] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(443);
+    var$4[0] = $rt_s(444);
     var$4[1] = jur_AbstractCharClass$LazyJavaIdentifierIgnorable__init_0();
     var$2[18] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(444);
+    var$4[0] = $rt_s(445);
     var$4[1] = jur_AbstractCharClass$LazyJavaISOControl__init_();
     var$2[19] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(445);
+    var$4[0] = $rt_s(446);
     var$4[1] = jur_AbstractCharClass$LazyJavaJavaIdentifierPart__init_0();
     var$2[20] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(446);
+    var$4[0] = $rt_s(447);
     var$4[1] = jur_AbstractCharClass$LazyJavaJavaIdentifierStart__init_0();
     var$2[21] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(447);
+    var$4[0] = $rt_s(448);
     var$4[1] = jur_AbstractCharClass$LazyJavaLetter__init_0();
     var$2[22] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(448);
+    var$4[0] = $rt_s(449);
     var$4[1] = jur_AbstractCharClass$LazyJavaLetterOrDigit__init_0();
     var$2[23] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(449);
+    var$4[0] = $rt_s(450);
     var$4[1] = jur_AbstractCharClass$LazyJavaSpaceChar__init_0();
     var$2[24] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(450);
+    var$4[0] = $rt_s(451);
     var$4[1] = jur_AbstractCharClass$LazyJavaTitleCase__init_0();
     var$2[25] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(451);
+    var$4[0] = $rt_s(452);
     var$4[1] = jur_AbstractCharClass$LazyJavaUnicodeIdentifierPart__init_();
     var$2[26] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(452);
+    var$4[0] = $rt_s(453);
     var$4[1] = jur_AbstractCharClass$LazyJavaUnicodeIdentifierStart__init_0();
     var$2[27] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(329);
+    var$4[0] = $rt_s(330);
     var$4[1] = jur_AbstractCharClass$PredefinedCharacterClasses_space;
     var$2[28] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(453);
+    var$4[0] = $rt_s(454);
     var$4[1] = jur_AbstractCharClass$LazyWord__init_0();
     var$2[29] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(454);
+    var$4[0] = $rt_s(455);
     var$4[1] = jur_AbstractCharClass$LazyNonWord__init_();
     var$2[30] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(455);
+    var$4[0] = $rt_s(456);
     var$4[1] = jur_AbstractCharClass$PredefinedCharacterClasses_space;
     var$2[31] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(456);
+    var$4[0] = $rt_s(457);
     var$4[1] = jur_AbstractCharClass$LazyNonSpace__init_();
     var$2[32] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(201);
+    var$4[0] = $rt_s(202);
     var$4[1] = jur_AbstractCharClass$PredefinedCharacterClasses_digit;
     var$2[33] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(457);
+    var$4[0] = $rt_s(458);
     var$4[1] = jur_AbstractCharClass$LazyNonDigit__init_();
     var$2[34] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(458);
+    var$4[0] = $rt_s(459);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(0, 127);
     var$2[35] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(459);
+    var$4[0] = $rt_s(460);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(128, 255);
     var$2[36] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(460);
+    var$4[0] = $rt_s(461);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(256, 383);
     var$2[37] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(461);
+    var$4[0] = $rt_s(462);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(384, 591);
     var$2[38] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(462);
+    var$4[0] = $rt_s(463);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(592, 687);
     var$2[39] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(463);
+    var$4[0] = $rt_s(464);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(688, 767);
     var$2[40] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(464);
+    var$4[0] = $rt_s(465);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(768, 879);
     var$2[41] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(465);
+    var$4[0] = $rt_s(466);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(880, 1023);
     var$2[42] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(466);
+    var$4[0] = $rt_s(467);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(1024, 1279);
     var$2[43] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(467);
+    var$4[0] = $rt_s(468);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(1280, 1327);
     var$2[44] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(468);
+    var$4[0] = $rt_s(469);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(1328, 1423);
     var$2[45] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(469);
+    var$4[0] = $rt_s(470);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(1424, 1535);
     var$2[46] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(470);
+    var$4[0] = $rt_s(471);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(1536, 1791);
     var$2[47] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(471);
+    var$4[0] = $rt_s(472);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(1792, 1871);
     var$2[48] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(472);
+    var$4[0] = $rt_s(473);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(1872, 1919);
     var$2[49] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(473);
+    var$4[0] = $rt_s(474);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(1920, 1983);
     var$2[50] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(474);
+    var$4[0] = $rt_s(475);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(2304, 2431);
     var$2[51] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(475);
+    var$4[0] = $rt_s(476);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(2432, 2559);
     var$2[52] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(476);
+    var$4[0] = $rt_s(477);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(2560, 2687);
     var$2[53] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(477);
+    var$4[0] = $rt_s(478);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(2688, 2815);
     var$2[54] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(478);
+    var$4[0] = $rt_s(479);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(2816, 2943);
     var$2[55] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(479);
+    var$4[0] = $rt_s(480);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(2944, 3071);
     var$2[56] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(480);
+    var$4[0] = $rt_s(481);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(3072, 3199);
     var$2[57] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(481);
+    var$4[0] = $rt_s(482);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(3200, 3327);
     var$2[58] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(482);
+    var$4[0] = $rt_s(483);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(3328, 3455);
     var$2[59] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(483);
+    var$4[0] = $rt_s(484);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(3456, 3583);
     var$2[60] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(484);
+    var$4[0] = $rt_s(485);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(3584, 3711);
     var$2[61] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(485);
+    var$4[0] = $rt_s(486);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(3712, 3839);
     var$2[62] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(486);
+    var$4[0] = $rt_s(487);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(3840, 4095);
     var$2[63] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(487);
+    var$4[0] = $rt_s(488);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(4096, 4255);
     var$2[64] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(488);
+    var$4[0] = $rt_s(489);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(4256, 4351);
     var$2[65] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(489);
+    var$4[0] = $rt_s(490);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(4352, 4607);
     var$2[66] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(490);
+    var$4[0] = $rt_s(491);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(4608, 4991);
     var$2[67] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(491);
+    var$4[0] = $rt_s(492);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(4992, 5023);
     var$2[68] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(492);
+    var$4[0] = $rt_s(493);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(5024, 5119);
     var$2[69] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(493);
+    var$4[0] = $rt_s(494);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(5120, 5759);
     var$2[70] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(494);
+    var$4[0] = $rt_s(495);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(5760, 5791);
     var$2[71] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(495);
+    var$4[0] = $rt_s(496);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(5792, 5887);
     var$2[72] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(496);
+    var$4[0] = $rt_s(497);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(5888, 5919);
     var$2[73] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(497);
+    var$4[0] = $rt_s(498);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(5920, 5951);
     var$2[74] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(498);
+    var$4[0] = $rt_s(499);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(5952, 5983);
     var$2[75] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(499);
+    var$4[0] = $rt_s(500);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(5984, 6015);
     var$2[76] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(500);
+    var$4[0] = $rt_s(501);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(6016, 6143);
     var$2[77] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(501);
+    var$4[0] = $rt_s(502);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(6144, 6319);
     var$2[78] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(502);
+    var$4[0] = $rt_s(503);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(6400, 6479);
     var$2[79] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(503);
+    var$4[0] = $rt_s(504);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(6480, 6527);
     var$2[80] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(504);
+    var$4[0] = $rt_s(505);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(6528, 6623);
     var$2[81] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(505);
+    var$4[0] = $rt_s(506);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(6624, 6655);
     var$2[82] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(506);
+    var$4[0] = $rt_s(507);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(6656, 6687);
     var$2[83] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(507);
+    var$4[0] = $rt_s(508);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(7424, 7551);
     var$2[84] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(508);
+    var$4[0] = $rt_s(509);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(7552, 7615);
     var$2[85] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(509);
+    var$4[0] = $rt_s(510);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(7616, 7679);
     var$2[86] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(510);
+    var$4[0] = $rt_s(511);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(7680, 7935);
     var$2[87] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(511);
+    var$4[0] = $rt_s(512);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(7936, 8191);
     var$2[88] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(512);
+    var$4[0] = $rt_s(513);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(8192, 8303);
     var$2[89] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(513);
+    var$4[0] = $rt_s(514);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(8304, 8351);
     var$2[90] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(514);
+    var$4[0] = $rt_s(515);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(8352, 8399);
     var$2[91] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(515);
+    var$4[0] = $rt_s(516);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(8400, 8447);
     var$2[92] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(516);
+    var$4[0] = $rt_s(517);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(8448, 8527);
     var$2[93] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(517);
+    var$4[0] = $rt_s(518);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(8528, 8591);
     var$2[94] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(518);
+    var$4[0] = $rt_s(519);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(8592, 8703);
     var$2[95] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(519);
+    var$4[0] = $rt_s(520);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(8704, 8959);
     var$2[96] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(520);
+    var$4[0] = $rt_s(521);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(8960, 9215);
     var$2[97] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(521);
+    var$4[0] = $rt_s(522);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(9216, 9279);
     var$2[98] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(522);
+    var$4[0] = $rt_s(523);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(9280, 9311);
     var$2[99] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(523);
+    var$4[0] = $rt_s(524);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(9312, 9471);
     var$2[100] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(524);
+    var$4[0] = $rt_s(525);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(9472, 9599);
     var$2[101] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(525);
+    var$4[0] = $rt_s(526);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(9600, 9631);
     var$2[102] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(526);
+    var$4[0] = $rt_s(527);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(9632, 9727);
     var$2[103] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(527);
+    var$4[0] = $rt_s(528);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(9728, 9983);
     var$2[104] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(528);
+    var$4[0] = $rt_s(529);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(9984, 10175);
     var$2[105] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(529);
+    var$4[0] = $rt_s(530);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(10176, 10223);
     var$2[106] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(530);
+    var$4[0] = $rt_s(531);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(10224, 10239);
     var$2[107] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(531);
+    var$4[0] = $rt_s(532);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(10240, 10495);
     var$2[108] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(532);
+    var$4[0] = $rt_s(533);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(10496, 10623);
     var$2[109] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(533);
+    var$4[0] = $rt_s(534);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(10624, 10751);
     var$2[110] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(534);
+    var$4[0] = $rt_s(535);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(10752, 11007);
     var$2[111] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(535);
+    var$4[0] = $rt_s(536);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(11008, 11263);
     var$2[112] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(536);
+    var$4[0] = $rt_s(537);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(11264, 11359);
     var$2[113] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(537);
+    var$4[0] = $rt_s(538);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(11392, 11519);
     var$2[114] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(538);
+    var$4[0] = $rt_s(539);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(11520, 11567);
     var$2[115] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(539);
+    var$4[0] = $rt_s(540);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(11568, 11647);
     var$2[116] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(540);
+    var$4[0] = $rt_s(541);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(11648, 11743);
     var$2[117] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(541);
+    var$4[0] = $rt_s(542);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(11776, 11903);
     var$2[118] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(542);
+    var$4[0] = $rt_s(543);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(11904, 12031);
     var$2[119] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(543);
+    var$4[0] = $rt_s(544);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(12032, 12255);
     var$2[120] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(544);
+    var$4[0] = $rt_s(545);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(12272, 12287);
     var$2[121] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(545);
+    var$4[0] = $rt_s(546);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(12288, 12351);
     var$2[122] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(546);
+    var$4[0] = $rt_s(547);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(12352, 12447);
     var$2[123] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(547);
+    var$4[0] = $rt_s(548);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(12448, 12543);
     var$2[124] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(548);
+    var$4[0] = $rt_s(549);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(12544, 12591);
     var$2[125] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(549);
+    var$4[0] = $rt_s(550);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(12592, 12687);
     var$2[126] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(550);
+    var$4[0] = $rt_s(551);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(12688, 12703);
     var$2[127] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(551);
+    var$4[0] = $rt_s(552);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(12704, 12735);
     var$2[128] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(552);
+    var$4[0] = $rt_s(553);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(12736, 12783);
     var$2[129] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(553);
+    var$4[0] = $rt_s(554);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(12784, 12799);
     var$2[130] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(554);
+    var$4[0] = $rt_s(555);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(12800, 13055);
     var$2[131] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(555);
+    var$4[0] = $rt_s(556);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(13056, 13311);
     var$2[132] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(556);
+    var$4[0] = $rt_s(557);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(13312, 19893);
     var$2[133] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(557);
+    var$4[0] = $rt_s(558);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(19904, 19967);
     var$2[134] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(558);
+    var$4[0] = $rt_s(559);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(19968, 40959);
     var$2[135] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(559);
+    var$4[0] = $rt_s(560);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(40960, 42127);
     var$2[136] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(560);
+    var$4[0] = $rt_s(561);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(42128, 42191);
     var$2[137] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(561);
+    var$4[0] = $rt_s(562);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(42752, 42783);
     var$2[138] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(562);
+    var$4[0] = $rt_s(563);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(43008, 43055);
     var$2[139] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(563);
+    var$4[0] = $rt_s(564);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(44032, 55203);
     var$2[140] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(564);
+    var$4[0] = $rt_s(565);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(55296, 56191);
     var$2[141] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(565);
+    var$4[0] = $rt_s(566);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(56192, 56319);
     var$2[142] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(566);
+    var$4[0] = $rt_s(567);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(56320, 57343);
     var$2[143] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(567);
+    var$4[0] = $rt_s(568);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(57344, 63743);
     var$2[144] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(568);
+    var$4[0] = $rt_s(569);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(63744, 64255);
     var$2[145] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(569);
+    var$4[0] = $rt_s(570);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(64256, 64335);
     var$2[146] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(570);
+    var$4[0] = $rt_s(571);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(64336, 65023);
     var$2[147] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(571);
+    var$4[0] = $rt_s(572);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(65024, 65039);
     var$2[148] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(572);
+    var$4[0] = $rt_s(573);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(65040, 65055);
     var$2[149] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(573);
+    var$4[0] = $rt_s(574);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(65056, 65071);
     var$2[150] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(574);
+    var$4[0] = $rt_s(575);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(65072, 65103);
     var$2[151] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(575);
+    var$4[0] = $rt_s(576);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(65104, 65135);
     var$2[152] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(576);
+    var$4[0] = $rt_s(577);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(65136, 65279);
     var$2[153] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(577);
+    var$4[0] = $rt_s(578);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(65280, 65519);
     var$2[154] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
@@ -22034,192 +22029,192 @@ jur_AbstractCharClass$PredefinedCharacterClasses__clinit_ = () => {
     var$2[155] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(578);
+    var$4[0] = $rt_s(579);
     var$4[1] = jur_AbstractCharClass$LazySpecialsBlock__init_();
     var$2[156] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(579);
+    var$4[0] = $rt_s(580);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(0, 1);
     var$2[157] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(580);
+    var$4[0] = $rt_s(581);
     var$4[1] = jur_AbstractCharClass$LazyCategoryScope__init_(62, 1);
     var$2[158] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(581);
+    var$4[0] = $rt_s(582);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(1, 1);
     var$2[159] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(582);
+    var$4[0] = $rt_s(583);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(2, 1);
     var$2[160] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(583);
+    var$4[0] = $rt_s(584);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(3, 0);
     var$2[161] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(584);
+    var$4[0] = $rt_s(585);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(4, 0);
     var$2[162] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(585);
+    var$4[0] = $rt_s(586);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(5, 1);
     var$2[163] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(586);
+    var$4[0] = $rt_s(587);
     var$4[1] = jur_AbstractCharClass$LazyCategoryScope__init_(448, 1);
     var$2[164] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(587);
+    var$4[0] = $rt_s(588);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(6, 1);
     var$2[165] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(588);
+    var$4[0] = $rt_s(589);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(7, 0);
     var$2[166] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(589);
+    var$4[0] = $rt_s(590);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(8, 1);
     var$2[167] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(590);
+    var$4[0] = $rt_s(591);
     var$4[1] = jur_AbstractCharClass$LazyCategoryScope__init_(3584, 1);
     var$2[168] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(591);
+    var$4[0] = $rt_s(592);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(9, 1);
     var$2[169] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(592);
+    var$4[0] = $rt_s(593);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(10, 1);
     var$2[170] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(593);
+    var$4[0] = $rt_s(594);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(11, 1);
     var$2[171] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(594);
+    var$4[0] = $rt_s(595);
     var$4[1] = jur_AbstractCharClass$LazyCategoryScope__init_(28672, 0);
     var$2[172] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(595);
+    var$4[0] = $rt_s(596);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(12, 0);
     var$2[173] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(596);
+    var$4[0] = $rt_s(597);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(13, 0);
     var$2[174] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(597);
+    var$4[0] = $rt_s(598);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(14, 0);
     var$2[175] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(598);
+    var$4[0] = $rt_s(599);
     var$4[1] = jur_AbstractCharClass$LazyCategoryScope__init_2(983040, 1, 1);
     var$2[176] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(599);
+    var$4[0] = $rt_s(600);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(15, 0);
     var$2[177] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(600);
+    var$4[0] = $rt_s(601);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(16, 1);
     var$2[178] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(601);
+    var$4[0] = $rt_s(602);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(18, 1);
     var$2[179] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(602);
+    var$4[0] = $rt_s(603);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_1(19, 0, 1);
     var$2[180] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(603);
+    var$4[0] = $rt_s(604);
     var$4[1] = jur_AbstractCharClass$LazyCategoryScope__init_(1643118592, 1);
     var$2[181] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(604);
+    var$4[0] = $rt_s(605);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(20, 0);
     var$2[182] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(605);
+    var$4[0] = $rt_s(606);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(21, 0);
     var$2[183] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(606);
+    var$4[0] = $rt_s(607);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(22, 0);
     var$2[184] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(607);
+    var$4[0] = $rt_s(608);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(23, 0);
     var$2[185] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(608);
+    var$4[0] = $rt_s(609);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(24, 1);
     var$2[186] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(609);
+    var$4[0] = $rt_s(610);
     var$4[1] = jur_AbstractCharClass$LazyCategoryScope__init_(2113929216, 1);
     var$2[187] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(610);
+    var$4[0] = $rt_s(611);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(25, 1);
     var$2[188] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(611);
+    var$4[0] = $rt_s(612);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(26, 0);
     var$2[189] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(612);
+    var$4[0] = $rt_s(613);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(27, 0);
     var$2[190] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(613);
+    var$4[0] = $rt_s(614);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(28, 1);
     var$2[191] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(614);
+    var$4[0] = $rt_s(615);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(29, 0);
     var$2[192] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(615);
+    var$4[0] = $rt_s(616);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(30, 0);
     var$2[193] = var$3;
     jur_AbstractCharClass$PredefinedCharacterClasses_contents = var$1;
@@ -22261,7 +22256,7 @@ jur_FSet$PossessiveFSet_matches = ($this, $stringIndex, $testString, $matchResul
     return $stringIndex;
 },
 jur_FSet$PossessiveFSet_getName = $this => {
-    return $rt_s(616);
+    return $rt_s(617);
 },
 jur_FSet$PossessiveFSet_hasConsumed = ($this, $mr) => {
     return 0;
@@ -22493,11 +22488,11 @@ function jur_LowHighSurrogateRangeSet() {
 }
 let jur_LowHighSurrogateRangeSet_getName = $this => {
     let var$1, var$2, var$3;
-    var$1 = !$this.$alt1 ? $rt_s(617) : $rt_s(618);
+    var$1 = !$this.$alt1 ? $rt_s(618) : $rt_s(619);
     var$2 = $this.$surrChars.$toString();
     var$3 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$3);
-    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(619)), var$1), var$2);
+    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(620)), var$1), var$2);
     return jl_AbstractStringBuilder_toString(var$3);
 };
 function jur_CompositeRangeSet() {
@@ -22562,7 +22557,7 @@ jur_CompositeRangeSet_getName = $this => {
     var$2 = jl_String_valueOf($this.$withSurrogates);
     var$3 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$3);
-    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(620)), var$1), $rt_s(621)), var$2);
+    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(621)), var$1), $rt_s(622)), var$2);
     return jl_AbstractStringBuilder_toString(var$3);
 },
 jur_CompositeRangeSet_hasConsumed = ($this, $matchResult) => {
@@ -22609,11 +22604,11 @@ jur_SupplRangeSet_matches = ($this, $stringIndex, $testString, $matchResult) => 
 },
 jur_SupplRangeSet_getName = $this => {
     let var$1, var$2, var$3;
-    var$1 = !$this.$alt0 ? $rt_s(617) : $rt_s(618);
+    var$1 = !$this.$alt0 ? $rt_s(618) : $rt_s(619);
     var$2 = $this.$chars.$toString();
     var$3 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$3);
-    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(619)), var$1), var$2);
+    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(620)), var$1), var$2);
     return jl_AbstractStringBuilder_toString(var$3);
 },
 jur_SupplRangeSet_contains = ($this, $ch) => {
@@ -22645,11 +22640,11 @@ jur_UCISupplRangeSet_contains = ($this, $ch) => {
 },
 jur_UCISupplRangeSet_getName = $this => {
     let var$1, var$2, var$3;
-    var$1 = !$this.$alt0 ? $rt_s(617) : $rt_s(618);
+    var$1 = !$this.$alt0 ? $rt_s(618) : $rt_s(619);
     var$2 = $this.$chars.$toString();
     var$3 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$3);
-    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(622)), var$1), var$2);
+    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(623)), var$1), var$2);
     return jl_AbstractStringBuilder_toString(var$3);
 };
 function jur_UCIRangeSet() {
@@ -22672,11 +22667,11 @@ jur_UCIRangeSet_accepts = ($this, $strIndex, $testString) => {
 },
 jur_UCIRangeSet_getName = $this => {
     let var$1, var$2, var$3;
-    var$1 = !$this.$alt2 ? $rt_s(617) : $rt_s(618);
+    var$1 = !$this.$alt2 ? $rt_s(618) : $rt_s(619);
     var$2 = $this.$chars1.$toString();
     var$3 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$3);
-    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(622)), var$1), var$2);
+    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(623)), var$1), var$2);
     return jl_AbstractStringBuilder_toString(var$3);
 };
 function jur_RangeSet() {
@@ -22699,11 +22694,11 @@ jur_RangeSet_accepts = ($this, $strIndex, $testString) => {
 },
 jur_RangeSet_getName = $this => {
     let var$1, var$2, var$3;
-    var$1 = !$this.$alt3 ? $rt_s(617) : $rt_s(618);
+    var$1 = !$this.$alt3 ? $rt_s(618) : $rt_s(619);
     var$2 = $this.$chars0.$toString();
     var$3 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$3);
-    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(619)), var$1), var$2);
+    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(620)), var$1), var$2);
     return jl_AbstractStringBuilder_toString(var$3);
 },
 jur_RangeSet_first = ($this, $set) => {
@@ -22747,7 +22742,7 @@ jur_HangulDecomposedCharSet_getName = $this => {
     var$1 = jur_HangulDecomposedCharSet_getDecomposedChar($this);
     var$2 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$2);
-    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(623)), var$1);
+    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(624)), var$1);
     return jl_AbstractStringBuilder_toString(var$2);
 },
 jur_HangulDecomposedCharSet_matches = ($this, $strIndex, $testString, $matchResult) => {
@@ -22940,7 +22935,7 @@ jur_UCICharSet_getName = $this => {
     var$1 = $this.$ch2;
     var$2 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$2);
-    jl_AbstractStringBuilder_append0(jl_StringBuilder_append(var$2, $rt_s(624)), var$1);
+    jl_AbstractStringBuilder_append0(jl_StringBuilder_append(var$2, $rt_s(625)), var$1);
     return jl_AbstractStringBuilder_toString(var$2);
 };
 function jur_CICharSet() {
@@ -22969,7 +22964,7 @@ jur_CICharSet_getName = $this => {
     var$1 = $this.$ch4;
     var$2 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$2);
-    jl_AbstractStringBuilder_append0(jl_StringBuilder_append(var$2, $rt_s(625)), var$1);
+    jl_AbstractStringBuilder_append0(jl_StringBuilder_append(var$2, $rt_s(626)), var$1);
     return jl_AbstractStringBuilder_toString(var$2);
 };
 function jur_DecomposedCharSet() {
@@ -23073,7 +23068,7 @@ jur_DecomposedCharSet_getName = $this => {
     var$1 = jur_DecomposedCharSet_getDecomposedChar($this);
     var$2 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$2);
-    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(626)), var$1);
+    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(627)), var$1);
     return jl_AbstractStringBuilder_toString(var$2);
 },
 jur_DecomposedCharSet_codePointAt = ($this, $strIndex, $testString, $rightBound) => {
@@ -23286,7 +23281,7 @@ jur_DotAllQuantifierSet_find = ($this, $stringIndex, $testString, $matchResult) 
     return (-1);
 },
 jur_DotAllQuantifierSet_getName = $this => {
-    return $rt_s(627);
+    return $rt_s(628);
 };
 function jur_DotQuantifierSet() {
     jur_QuantifierSet.call(this);
@@ -23343,7 +23338,7 @@ jur_DotQuantifierSet_findLineTerminator = ($this, $i, $to, $testString) => {
     return $i;
 },
 jur_DotQuantifierSet_getName = $this => {
-    return $rt_s(628);
+    return $rt_s(629);
 },
 jur_AbstractLineTerminator = $rt_classWithoutFields(),
 jur_AbstractLineTerminator_unixLT = null,
@@ -23500,7 +23495,7 @@ jur_SOLSet_hasConsumed = ($this, $matchResult) => {
     return 0;
 },
 jur_SOLSet_getName = $this => {
-    return $rt_s(629);
+    return $rt_s(630);
 };
 function jur_WordBoundary() {
     jur_AbstractSet.call(this);
@@ -23531,7 +23526,7 @@ jur_WordBoundary_hasConsumed = ($this, $matchResult) => {
     return 0;
 },
 jur_WordBoundary_getName = $this => {
-    return $rt_s(630);
+    return $rt_s(631);
 },
 jur_WordBoundary_isSpace = ($this, $ch, $index, $leftBound, $testString) => {
     let var$5;
@@ -23563,7 +23558,7 @@ jur_PreviousMatch_hasConsumed = ($this, $matchResult) => {
     return 0;
 },
 jur_PreviousMatch_getName = $this => {
-    return $rt_s(631);
+    return $rt_s(632);
 };
 function jur_EOLSet() {
     jur_AbstractSet.call(this);
@@ -23617,7 +23612,7 @@ jur_EOLSet_hasConsumed = ($this, $matchResult) => {
     return $res;
 },
 jur_EOLSet_getName = $this => {
-    return $rt_s(632);
+    return $rt_s(633);
 },
 jur_EOISet = $rt_classWithoutFields(jur_AbstractSet),
 jur_EOISet_matches = ($this, $stringIndex, $testString, $matchResult) => {
@@ -23631,7 +23626,7 @@ jur_EOISet_hasConsumed = ($this, $matchResult) => {
     return 0;
 },
 jur_EOISet_getName = $this => {
-    return $rt_s(633);
+    return $rt_s(634);
 };
 function jur_MultiLineSOLSet() {
     jur_AbstractSet.call(this);
@@ -23659,7 +23654,7 @@ jur_MultiLineSOLSet_hasConsumed = ($this, $matchResult) => {
     return 0;
 },
 jur_MultiLineSOLSet_getName = $this => {
-    return $rt_s(634);
+    return $rt_s(635);
 },
 jur_DotAllSet = $rt_classWithoutFields(jur_JointSet),
 jur_DotAllSet__init_ = $this => {
@@ -23688,7 +23683,7 @@ jur_DotAllSet_matches = ($this, $stringIndex, $testString, $matchResult) => {
     return $this.$next1.$matches(var$5, $testString, $matchResult);
 },
 jur_DotAllSet_getName = $this => {
-    return $rt_s(635);
+    return $rt_s(636);
 },
 jur_DotAllSet_setNext = ($this, $next) => {
     $this.$next1 = $next;
@@ -23733,7 +23728,7 @@ jur_DotSet_matches = ($this, $stringIndex, $testString, $matchResult) => {
     return $this.$lt0.$isLineTerminator($high) ? (-1) : $this.$next1.$matches(var$5, $testString, $matchResult);
 },
 jur_DotSet_getName = $this => {
-    return $rt_s(363);
+    return $rt_s(364);
 },
 jur_DotSet_setNext = ($this, $next) => {
     $this.$next1 = $next;
@@ -23777,7 +23772,7 @@ jur_UEOLSet_hasConsumed = ($this, $matchResult) => {
     return $res;
 },
 jur_UEOLSet_getName = $this => {
-    return $rt_s(632);
+    return $rt_s(633);
 };
 function jur_UMultiLineEOLSet() {
     jur_AbstractSet.call(this);
@@ -23809,7 +23804,7 @@ jur_UMultiLineEOLSet_hasConsumed = ($this, $matchResult) => {
     return $res;
 },
 jur_UMultiLineEOLSet_getName = $this => {
-    return $rt_s(636);
+    return $rt_s(637);
 };
 function jur_MultiLineEOLSet() {
     jur_AbstractSet.call(this);
@@ -23864,7 +23859,7 @@ jur_MultiLineEOLSet_hasConsumed = ($this, $matchResult) => {
     return $res;
 },
 jur_MultiLineEOLSet_getName = $this => {
-    return $rt_s(637);
+    return $rt_s(638);
 };
 function jur_CIBackReferenceSet() {
     let a = this; jur_JointSet.call(a);
@@ -23917,7 +23912,7 @@ jur_CIBackReferenceSet_getName = $this => {
     var$1 = $this.$groupIndex;
     var$2 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$2);
-    jl_StringBuilder_append0(jl_StringBuilder_append(var$2, $rt_s(638)), var$1);
+    jl_StringBuilder_append0(jl_StringBuilder_append(var$2, $rt_s(639)), var$1);
     return jl_AbstractStringBuilder_toString(var$2);
 },
 jur_CIBackReferenceSet_hasConsumed = ($this, $matchResult) => {
@@ -23998,7 +23993,7 @@ jur_BackReferenceSet_getName = $this => {
     var$1 = $this.$groupIndex;
     var$2 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$2);
-    jl_StringBuilder_append0(jl_StringBuilder_append(var$2, $rt_s(639)), var$1);
+    jl_StringBuilder_append0(jl_StringBuilder_append(var$2, $rt_s(640)), var$1);
     return jl_AbstractStringBuilder_toString(var$2);
 };
 function jur_UCIBackReferenceSet() {
@@ -24038,7 +24033,7 @@ jur_UCIBackReferenceSet_getName = $this => {
     var$1 = $this.$groupIndex1;
     var$2 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$2);
-    jl_StringBuilder_append0(jl_StringBuilder_append(var$2, $rt_s(640)), var$1);
+    jl_StringBuilder_append0(jl_StringBuilder_append(var$2, $rt_s(641)), var$1);
     return jl_AbstractStringBuilder_toString(var$2);
 },
 jl_StringBuffer = $rt_classWithoutFields(jl_AbstractStringBuilder),
@@ -24157,7 +24152,7 @@ jur_SequenceSet_getName = $this => {
     var$1 = $this.$string;
     var$2 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$2);
-    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(641)), var$1);
+    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(642)), var$1);
     return jl_AbstractStringBuilder_toString(var$2);
 },
 jur_SequenceSet_first = ($this, $set) => {
@@ -24250,7 +24245,7 @@ jur_UCISequenceSet_getName = $this => {
     var$1 = $this.$string3;
     var$2 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$2);
-    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(642)), var$1);
+    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(643)), var$1);
     return jl_AbstractStringBuilder_toString(var$2);
 };
 function jur_CISequenceSet() {
@@ -24287,7 +24282,7 @@ jur_CISequenceSet_getName = $this => {
     var$1 = $this.$string2;
     var$2 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$2);
-    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(643)), var$1);
+    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(644)), var$1);
     return jl_AbstractStringBuilder_toString(var$2);
 },
 ju_TemplateCollections$AbstractImmutableSet = $rt_classWithoutFields(ju_AbstractSet),
@@ -24322,7 +24317,7 @@ jur_UCISupplCharSet_getName = $this => {
     var$1 = jl_String__init_(jl_Character_toChars($this.$ch3));
     var$2 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$2);
-    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(624)), var$1);
+    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(625)), var$1);
     return jl_AbstractStringBuilder_toString(var$2);
 };
 function jur_LowSurrogateCharSet() {
@@ -25733,7 +25728,7 @@ cbgg_GLTexture_getMaxAnisotropicFilterLevel = () => {
     var$1 = cbgg_GLTexture_maxAnisotropicFilterLevel;
     if (var$1 > 0.0)
         return var$1;
-    if (!cgxgtbw_WebGLGraphics_supportsExtension(cbg_Gdx_graphics, $rt_s(644))) {
+    if (!cgxgtbw_WebGLGraphics_supportsExtension(cbg_Gdx_graphics, $rt_s(645))) {
         cbgg_GLTexture_maxAnisotropicFilterLevel = 1.0;
         return 1.0;
     }
@@ -25839,7 +25834,7 @@ cbgg_Texture__init_ = ($this, $data) => {
     $this.$glHandle = var$2;
     if ($this.$data2 !== null && $data.$isManaged() != $this.$data2.$isManaged()) {
         $data = new cbgu_GdxRuntimeException;
-        jl_RuntimeException__init_($data, $rt_s(645));
+        jl_RuntimeException__init_($data, $rt_s(646));
         $rt_throw($data);
     }
     $this.$data2 = $data;
@@ -25880,7 +25875,7 @@ cbgg_Texture__init_ = ($this, $data) => {
                 var$6 = cgxgtbw_WebApplication_getType(cbg_Gdx_app);
                 cbg_Application$ApplicationType_$callClinit();
                 if (var$6 !== cbg_Application$ApplicationType_Android && cgxgtbw_WebApplication_getType(cbg_Gdx_app) !== cbg_Application$ApplicationType_WebGL && cgxgtbw_WebApplication_getType(cbg_Gdx_app) !== cbg_Application$ApplicationType_iOS) {
-                    if (!cgxgtbw_WebGLGraphics_supportsExtension(cbg_Gdx_graphics, $rt_s(646)) && !cgxgtbw_WebGLGraphics_supportsExtension(cbg_Gdx_graphics, $rt_s(647)) && !jl_String_equals(jl_Class_getName(jl_Object_getClass(cbg_Gdx_gl20)), $rt_s(648)) && cbg_Gdx_gl30 === null)
+                    if (!cgxgtbw_WebGLGraphics_supportsExtension(cbg_Gdx_graphics, $rt_s(647)) && !cgxgtbw_WebGLGraphics_supportsExtension(cbg_Gdx_graphics, $rt_s(648)) && !jl_String_equals(jl_Class_getName(jl_Object_getClass(cbg_Gdx_gl20)), $rt_s(649)) && cbg_Gdx_gl30 === null)
                         cbggg_MipMapGenerator_generateMipMapCPU(3553, var$3, var$2, var$8);
                     else {
                         cbg_Gdx_gl.$glTexImage2D(3553, 0, cbgg_Pixmap_getGLInternalFormat(var$3), cbgg_Pixmap_getWidth(var$3), cbgg_Pixmap_getHeight(var$3), 0, cbgg_Pixmap_getGLFormat(var$3), cbgg_Pixmap_getGLType(var$3), cbgg_Pixmap_getPixels(var$3));
@@ -25992,7 +25987,7 @@ let cgxgtbwa_AssetLoadImpl$downloadDroppedFile$lambda$_3_0_apply$exported$0 = (v
     var$3 = var$2.length;
     var$4 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$4);
-    jl_StringBuilder_append0(jl_StringBuilder_append(var$4, $rt_s(649)), var$3);
+    jl_StringBuilder_append0(jl_StringBuilder_append(var$4, $rt_s(650)), var$3);
     jl_AbstractStringBuilder_toString(var$4);
     var$5 = var$2.length;
     var$6 = $rt_createArray(cgxgtbwf_FileData, var$5);
@@ -26003,7 +25998,7 @@ let cgxgtbwa_AssetLoadImpl$downloadDroppedFile$lambda$_3_0_apply$exported$0 = (v
         var$3 = var$3 + 1 | 0;
     }
     var$1.$windowListener.$filesDropped(var$6);
-    return otji_JSWrapper_javaToJs($rt_s(650));
+    return otji_JSWrapper_javaToJs($rt_s(651));
 };
 function cgxgtbwa_AssetLoadImpl$downloadDroppedFile$lambda$_3_1() {
     jl_Object.call(this);
@@ -26015,9 +26010,9 @@ let cgxgtbwa_AssetLoadImpl$downloadDroppedFile$lambda$_3_1_apply$exported$0 = (v
     var$1 = jl_String_valueOf(var$2);
     var$2 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$2);
-    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(651)), var$1);
+    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(652)), var$1);
     jl_AbstractStringBuilder_toString(var$2);
-    return otji_JSWrapper_javaToJs($rt_s(652));
+    return otji_JSWrapper_javaToJs($rt_s(653));
 },
 otjf_JSSupplier = $rt_classWithoutFields(0);
 function cgxgtbwa_AssetLoadImpl$downloadDroppedFile$lambda$_3_2() {
@@ -26050,7 +26045,7 @@ cgxgtbwdt_TypedArrays_getTypedArray = $buffer => {
                 $buffer = jl_String_valueOf(jl_Object_getClass($buffer));
                 var$3 = new jl_StringBuilder;
                 jl_AbstractStringBuilder__init_(var$3);
-                jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(653)), $buffer);
+                jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(654)), $buffer);
                 jl_RuntimeException__init_(var$2, jl_AbstractStringBuilder_toString(var$3));
                 $rt_throw(var$2);
             }
@@ -26142,7 +26137,7 @@ cgxgtbwf_FileData_isDirectory = $this => {
 otcic_JSStdoutPrintStream = $rt_classWithoutFields(otcic_JsConsolePrintStream),
 otcic_JSStdoutPrintStream_print = ($this, $s) => {
     if ($s === null)
-        $s = $rt_s(54);
+        $s = $rt_s(55);
     $rt_putStdout($rt_ustr($s));
 };
 function jur_Matcher$1() {
@@ -26336,7 +26331,7 @@ cbggg_SpriteBatch__init_0 = ($this, $size, $defaultShader) => {
         $defaultShader = new jl_IllegalArgumentException;
         $vertexDataType = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_($vertexDataType);
-        jl_AbstractStringBuilder_append($vertexDataType, $rt_s(654));
+        jl_AbstractStringBuilder_append($vertexDataType, $rt_s(655));
         jl_RuntimeException__init_($defaultShader, jl_AbstractStringBuilder_toString(jl_StringBuilder_append0($vertexDataType, $size)));
         $rt_throw($defaultShader);
     }
@@ -26355,7 +26350,7 @@ cbggg_SpriteBatch__init_0 = ($this, $size, $defaultShader) => {
             var$5 = new cbgg_Mesh;
             var$6 = $size * 4 | 0;
             var$7 = $size * 6 | 0;
-            $indices = $rt_wrapArray(cbgg_VertexAttribute, [cbgg_VertexAttribute__init_(1, 2, $rt_s(655)), cbgg_VertexAttribute__init_(4, 4, $rt_s(656)), cbgg_VertexAttribute__init_(16, 2, $rt_s(657))]);
+            $indices = $rt_wrapArray(cbgg_VertexAttribute, [cbgg_VertexAttribute__init_(1, 2, $rt_s(656)), cbgg_VertexAttribute__init_(4, 4, $rt_s(657)), cbgg_VertexAttribute__init_(16, 2, $rt_s(658))]);
             cbgg_Mesh_$callClinit();
             $vertexDataType = cbgg_VertexAttributes__init_($indices);
             var$5.$autoBind = 1;
@@ -26451,13 +26446,13 @@ cbggg_SpriteBatch__init_2 = (var_0, var_1) => {
 cbggg_SpriteBatch_createDefaultShader = () => {
     let $shader, $vertexShader, $fragmentShader;
     cbggg_SpriteBatch_$callClinit();
-    $shader = cbggg_ShaderProgram__init_($rt_s(658), $rt_s(659));
+    $shader = cbggg_ShaderProgram__init_($rt_s(659), $rt_s(660));
     if ($shader.$isCompiled0)
         return $shader;
     $vertexShader = new jl_IllegalArgumentException;
     $fragmentShader = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_($fragmentShader);
-    jl_AbstractStringBuilder_append($fragmentShader, $rt_s(660));
+    jl_AbstractStringBuilder_append($fragmentShader, $rt_s(661));
     jl_AbstractStringBuilder_append($fragmentShader, cbggg_ShaderProgram_getLog($shader));
     jl_RuntimeException__init_($vertexShader, jl_AbstractStringBuilder_toString($fragmentShader));
     $rt_throw($vertexShader);
@@ -26466,7 +26461,7 @@ cbggg_SpriteBatch_begin = $this => {
     let var$1, var$2;
     if ($this.$drawing) {
         var$1 = new jl_IllegalStateException;
-        jl_RuntimeException__init_(var$1, $rt_s(661));
+        jl_RuntimeException__init_(var$1, $rt_s(662));
         $rt_throw(var$1);
     }
     $this.$renderCalls = 0;
@@ -26483,7 +26478,7 @@ cbggg_SpriteBatch_end = $this => {
     let var$1, $gl;
     if (!$this.$drawing) {
         var$1 = new jl_IllegalStateException;
-        jl_RuntimeException__init_(var$1, $rt_s(662));
+        jl_RuntimeException__init_(var$1, $rt_s(663));
         $rt_throw(var$1);
     }
     if ($this.$idx > 0)
@@ -26731,11 +26726,11 @@ cbggg_SpriteBatch_setupMatrices = $this => {
     cbgm_Matrix4_mul0(cbgm_Matrix4_set($this.$combinedMatrix0, $this.$projectionMatrix), $this.$transformMatrix0);
     var$1 = $this.$customShader;
     if (var$1 !== null) {
-        var$1.$setUniformMatrix($rt_s(663), $this.$combinedMatrix0);
-        $this.$customShader.$setUniformi($rt_s(664), 0);
+        var$1.$setUniformMatrix($rt_s(664), $this.$combinedMatrix0);
+        $this.$customShader.$setUniformi($rt_s(665), 0);
     } else {
-        cbggg_ShaderProgram_setUniformMatrix($this.$shader, $rt_s(663), $this.$combinedMatrix0);
-        cbggg_ShaderProgram_setUniformi($this.$shader, $rt_s(664), 0);
+        cbggg_ShaderProgram_setUniformMatrix($this.$shader, $rt_s(664), $this.$combinedMatrix0);
+        cbggg_ShaderProgram_setUniformi($this.$shader, $rt_s(665), 0);
     }
 },
 cbggg_SpriteBatch_switchTexture = ($this, $texture) => {
@@ -26911,13 +26906,13 @@ cbgg_Texture$TextureFilter__init_ = (var_0, var_1, var_2) => {
 },
 cbgg_Texture$TextureFilter__clinit_ = () => {
     let var$1, var$2, var$3;
-    cbgg_Texture$TextureFilter_Nearest = cbgg_Texture$TextureFilter__init_($rt_s(665), 0, 9728);
-    cbgg_Texture$TextureFilter_Linear = cbgg_Texture$TextureFilter__init_($rt_s(666), 1, 9729);
-    cbgg_Texture$TextureFilter_MipMap = cbgg_Texture$TextureFilter__init_($rt_s(667), 2, 9987);
-    cbgg_Texture$TextureFilter_MipMapNearestNearest = cbgg_Texture$TextureFilter__init_($rt_s(668), 3, 9984);
-    cbgg_Texture$TextureFilter_MipMapLinearNearest = cbgg_Texture$TextureFilter__init_($rt_s(669), 4, 9985);
-    cbgg_Texture$TextureFilter_MipMapNearestLinear = cbgg_Texture$TextureFilter__init_($rt_s(670), 5, 9986);
-    var$1 = cbgg_Texture$TextureFilter__init_($rt_s(671), 6, 9987);
+    cbgg_Texture$TextureFilter_Nearest = cbgg_Texture$TextureFilter__init_($rt_s(666), 0, 9728);
+    cbgg_Texture$TextureFilter_Linear = cbgg_Texture$TextureFilter__init_($rt_s(667), 1, 9729);
+    cbgg_Texture$TextureFilter_MipMap = cbgg_Texture$TextureFilter__init_($rt_s(668), 2, 9987);
+    cbgg_Texture$TextureFilter_MipMapNearestNearest = cbgg_Texture$TextureFilter__init_($rt_s(669), 3, 9984);
+    cbgg_Texture$TextureFilter_MipMapLinearNearest = cbgg_Texture$TextureFilter__init_($rt_s(670), 4, 9985);
+    cbgg_Texture$TextureFilter_MipMapNearestLinear = cbgg_Texture$TextureFilter__init_($rt_s(671), 5, 9986);
+    var$1 = cbgg_Texture$TextureFilter__init_($rt_s(672), 6, 9987);
     cbgg_Texture$TextureFilter_MipMapLinearLinear = var$1;
     var$2 = $rt_createArray(cbgg_Texture$TextureFilter, 7);
     var$3 = var$2.data;
@@ -27455,7 +27450,7 @@ let cgxgtbwa_AssetDownloadImpl$2_handleEvent$exported$0 = (var$1, var$2) => {
         var$3 = var$1.$val$url;
         var$4 = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_(var$4);
-        jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(672)), var$3);
+        jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(673)), var$3);
         var$3 = jl_AbstractStringBuilder_toString(var$4);
         otcic_JsConsolePrintStream_println(var$2, var$3);
     }
@@ -27483,7 +27478,7 @@ let cgxgtbwa_AssetDownloadImpl$loadScript$lambda$_2_0_handleEvent$exported$0 = (
         var$2 = jl_System_err();
         var$4 = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_(var$4);
-        jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(673)), var$3);
+        jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(674)), var$3);
         var$4 = jl_AbstractStringBuilder_toString(var$4);
         otcic_JsConsolePrintStream_println(var$2, var$4);
     }
@@ -27507,7 +27502,7 @@ let cgxgtbwft_LocalDBStorage$putFile$lambda$_2_0_handleEvent$exported$0 = var$1 
     var$2 = jl_System_err();
     var$3 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$3);
-    jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(674)), var$1);
+    jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(675)), var$1);
     var$1 = jl_AbstractStringBuilder_toString(var$3);
     otcic_JsConsolePrintStream_println(var$2, var$1);
 },
@@ -27573,7 +27568,7 @@ function cbggg_TextureRegion() {
 let cbggg_TextureRegion__init_1 = ($this, $texture) => {
     if ($texture === null) {
         $texture = new jl_IllegalArgumentException;
-        jl_RuntimeException__init_($texture, $rt_s(675));
+        jl_RuntimeException__init_($texture, $rt_s(676));
         $rt_throw($texture);
     }
     $this.$texture = $texture;
@@ -27653,7 +27648,7 @@ let cbgg_Pixmap__init_2 = ($this, $file) => {
         $file = new cbgu_GdxRuntimeException;
         var$2 = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_(var$2);
-        jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(676)), $path);
+        jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(677)), $path);
         jl_RuntimeException__init_($file, jl_AbstractStringBuilder_toString(var$2));
         $rt_throw($file);
     }
@@ -27672,7 +27667,7 @@ let cbgg_Pixmap__init_2 = ($this, $file) => {
                         throw $$e;
                     }
                 }
-                $rt_throw(cbgu_GdxRuntimeException__init_0(jl_StringBuilder_toString(jl_StringBuilder_append(jl_StringBuilder_append1(jl_StringBuilder__init_(), $rt_s(677)), $file)), var$5));
+                $rt_throw(cbgu_GdxRuntimeException__init_0(jl_StringBuilder_toString(jl_StringBuilder_append(jl_StringBuilder_append1(jl_StringBuilder__init_(), $rt_s(678)), $file)), var$5));
             } catch ($$e) {
                 $$je = $rt_wrapException($$e);
                 $file = $$je;
@@ -27725,7 +27720,7 @@ cbgg_Pixmap__init_ = ($this, $width, $height, $format) => {
             $format = jl_String_valueOf($format);
             var$4 = new jl_StringBuilder;
             jl_AbstractStringBuilder__init_(var$4);
-            jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(678)), $format);
+            jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(679)), $format);
             jl_RuntimeException__init_(var$6, jl_AbstractStringBuilder_toString(var$4));
             $rt_throw(var$6);
         }
@@ -27788,7 +27783,7 @@ cbgg_Pixmap_dispose = $this => {
     let var$1;
     if ($this.$disposed) {
         var$1 = new cbgu_GdxRuntimeException;
-        jl_RuntimeException__init_(var$1, $rt_s(679));
+        jl_RuntimeException__init_(var$1, $rt_s(680));
         $rt_throw(var$1);
     }
     cbggg_Gdx2DPixmapNative_dispose($this.$nativePixmap.$nativePixmap0);
@@ -27820,7 +27815,7 @@ cbgg_Pixmap_getGLType = $this => {
                 var$2 = new cbgu_GdxRuntimeException;
                 var$3 = new jl_StringBuilder;
                 jl_AbstractStringBuilder__init_(var$3);
-                jl_StringBuilder_append0(jl_StringBuilder_append(var$3, $rt_s(680)), var$1);
+                jl_StringBuilder_append0(jl_StringBuilder_append(var$3, $rt_s(681)), var$1);
                 jl_RuntimeException__init_(var$2, jl_AbstractStringBuilder_toString(var$3));
                 $rt_throw(var$2);
         }
@@ -27850,7 +27845,7 @@ cbgg_Pixmap_getFormat = $this => {
             var$2 = new cbgu_GdxRuntimeException;
             var$3 = new jl_StringBuilder;
             jl_AbstractStringBuilder__init_(var$3);
-            jl_StringBuilder_append0(jl_StringBuilder_append(var$3, $rt_s(681)), var$1);
+            jl_StringBuilder_append0(jl_StringBuilder_append(var$3, $rt_s(682)), var$1);
             jl_RuntimeException__init_(var$2, jl_AbstractStringBuilder_toString(var$3));
             $rt_throw(var$2);
         }
@@ -27890,13 +27885,13 @@ cbgg_Pixmap$Format__init_ = (var_0, var_1) => {
 },
 cbgg_Pixmap$Format__clinit_ = () => {
     let var$1, var$2, var$3;
-    cbgg_Pixmap$Format_Alpha = cbgg_Pixmap$Format__init_($rt_s(428), 0);
-    cbgg_Pixmap$Format_Intensity = cbgg_Pixmap$Format__init_($rt_s(682), 1);
-    cbgg_Pixmap$Format_LuminanceAlpha = cbgg_Pixmap$Format__init_($rt_s(683), 2);
-    cbgg_Pixmap$Format_RGB565 = cbgg_Pixmap$Format__init_($rt_s(684), 3);
-    cbgg_Pixmap$Format_RGBA4444 = cbgg_Pixmap$Format__init_($rt_s(685), 4);
-    cbgg_Pixmap$Format_RGB888 = cbgg_Pixmap$Format__init_($rt_s(686), 5);
-    var$1 = cbgg_Pixmap$Format__init_($rt_s(687), 6);
+    cbgg_Pixmap$Format_Alpha = cbgg_Pixmap$Format__init_($rt_s(429), 0);
+    cbgg_Pixmap$Format_Intensity = cbgg_Pixmap$Format__init_($rt_s(683), 1);
+    cbgg_Pixmap$Format_LuminanceAlpha = cbgg_Pixmap$Format__init_($rt_s(684), 2);
+    cbgg_Pixmap$Format_RGB565 = cbgg_Pixmap$Format__init_($rt_s(685), 3);
+    cbgg_Pixmap$Format_RGBA4444 = cbgg_Pixmap$Format__init_($rt_s(686), 4);
+    cbgg_Pixmap$Format_RGB888 = cbgg_Pixmap$Format__init_($rt_s(687), 5);
+    var$1 = cbgg_Pixmap$Format__init_($rt_s(688), 6);
     cbgg_Pixmap$Format_RGBA8888 = var$1;
     var$2 = $rt_createArray(cbgg_Pixmap$Format, 7);
     var$3 = var$2.data;
@@ -28075,7 +28070,7 @@ let cgxgtbwa_AssetLoadImpl$4_handleEvent$exported$0 = (var$1, var$2) => {
     var$3 = var$1.$val$name;
     var$4 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$4);
-    jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(387)), var$3);
+    jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(388)), var$3);
     jl_AbstractStringBuilder_toString(var$4);
     var$5 = cgxgtbwdt_TypedArrays_toByteArray(new Int8Array(var$2.target.result));
     var$2 = cgxgtbwf_FileData__init_0(var$1.$val$name, var$5);
@@ -28102,10 +28097,10 @@ cbgg_Mesh$VertexDataType__init_ = (var_0, var_1) => {
 },
 cbgg_Mesh$VertexDataType__clinit_ = () => {
     let var$1, var$2, var$3;
-    cbgg_Mesh$VertexDataType_VertexArray = cbgg_Mesh$VertexDataType__init_($rt_s(688), 0);
-    cbgg_Mesh$VertexDataType_VertexBufferObject = cbgg_Mesh$VertexDataType__init_($rt_s(689), 1);
-    cbgg_Mesh$VertexDataType_VertexBufferObjectSubData = cbgg_Mesh$VertexDataType__init_($rt_s(690), 2);
-    var$1 = cbgg_Mesh$VertexDataType__init_($rt_s(691), 3);
+    cbgg_Mesh$VertexDataType_VertexArray = cbgg_Mesh$VertexDataType__init_($rt_s(689), 0);
+    cbgg_Mesh$VertexDataType_VertexBufferObject = cbgg_Mesh$VertexDataType__init_($rt_s(690), 1);
+    cbgg_Mesh$VertexDataType_VertexBufferObjectSubData = cbgg_Mesh$VertexDataType__init_($rt_s(691), 2);
+    var$1 = cbgg_Mesh$VertexDataType__init_($rt_s(692), 3);
     cbgg_Mesh$VertexDataType_VertexBufferObjectWithVAO = var$1;
     var$2 = $rt_createArray(cbgg_Mesh$VertexDataType, 4);
     var$3 = var$2.data;
@@ -28176,13 +28171,13 @@ cbgg_Mesh_render = ($this, $shader, $primitiveType, $offset, $count, $autoBind) 
                 $shader = new cbgu_GdxRuntimeException;
                 $buffer = new jl_StringBuilder;
                 jl_AbstractStringBuilder__init_($buffer);
-                jl_AbstractStringBuilder_append($buffer, $rt_s(692));
-                $buffer = jl_StringBuilder_append0($buffer, $count);
                 jl_AbstractStringBuilder_append($buffer, $rt_s(693));
-                $buffer = jl_StringBuilder_append0($buffer, $offset);
+                $buffer = jl_StringBuilder_append0($buffer, $count);
                 jl_AbstractStringBuilder_append($buffer, $rt_s(694));
-                $buffer = jl_StringBuilder_append0($buffer, $this.$indices.$getNumMaxIndices());
+                $buffer = jl_StringBuilder_append0($buffer, $offset);
                 jl_AbstractStringBuilder_append($buffer, $rt_s(695));
+                $buffer = jl_StringBuilder_append0($buffer, $this.$indices.$getNumMaxIndices());
+                jl_AbstractStringBuilder_append($buffer, $rt_s(696));
                 jl_RuntimeException__init_($shader, jl_AbstractStringBuilder_toString($buffer));
                 $rt_throw($shader);
             }
@@ -28485,7 +28480,7 @@ cbggg_BitmapFont$BitmapFontData__init_ = (var_0, var_1) => {
 cbggg_BitmapFont$BitmapFontData_load = ($this, $fontFile, $flip) => {
     let $tokens, $reader, $line, $padding, $padY, $p, $baseLine, $pageCount, $ch, $matcher, $id, $ex, $fileName, $glyph, $first, $second, $amount, $hasMetricsOverride, $overrideAscent, $overrideDescent, $overrideDown, $overrideCapHeight, $overrideLineHeight, $overrideSpaceXAdvance, $overrideXHeight, $spaceGlyph, $xadvanceGlyph, var$30, $xGlyph, $capGlyph, $page, $common, $$je;
     if ($this.$imagePaths !== null)
-        $rt_throw(jl_IllegalStateException__init_($rt_s(696)));
+        $rt_throw(jl_IllegalStateException__init_($rt_s(697)));
     $tokens = $fontFile;
     $this.$name5 = cgxgtbw_WebFileHandle_nameWithoutExtension($tokens);
     $reader = ji_BufferedReader__init_0(ji_InputStreamReader__init_0(cgxgtbw_WebFileHandle_read($tokens)), 512);
@@ -28494,11 +28489,11 @@ cbggg_BitmapFont$BitmapFontData_load = ($this, $fontFile, $flip) => {
             try {
                 $line = ji_BufferedReader_readLine($reader);
                 if ($line === null)
-                    $rt_throw(cbgu_GdxRuntimeException__init_($rt_s(697)));
-                $line = jl_String_substring0($line, jl_String_indexOf2($line, $rt_s(698)) + 8 | 0);
+                    $rt_throw(cbgu_GdxRuntimeException__init_($rt_s(698)));
+                $line = jl_String_substring0($line, jl_String_indexOf2($line, $rt_s(699)) + 8 | 0);
                 $padding = (jl_String_split0(jl_String_substring($line, 0, jl_String_indexOf0($line, 32)), $rt_s(14), 4)).data;
                 if ($padding.length != 4)
-                    $rt_throw(cbgu_GdxRuntimeException__init_($rt_s(699)));
+                    $rt_throw(cbgu_GdxRuntimeException__init_($rt_s(700)));
                 $this.$padTop1 = jl_Integer_parseInt($padding[0]);
                 $this.$padRight0 = jl_Integer_parseInt($padding[1]);
                 $this.$padBottom0 = jl_Integer_parseInt($padding[2]);
@@ -28506,16 +28501,16 @@ cbggg_BitmapFont$BitmapFontData_load = ($this, $fontFile, $flip) => {
                 $padY = $this.$padTop1 + $this.$padBottom0;
                 $line = ji_BufferedReader_readLine($reader);
                 if ($line === null)
-                    $rt_throw(cbgu_GdxRuntimeException__init_($rt_s(700)));
-                $padding = (jl_String_split0($line, $rt_s(617), 9)).data;
+                    $rt_throw(cbgu_GdxRuntimeException__init_($rt_s(701)));
+                $padding = (jl_String_split0($line, $rt_s(618), 9)).data;
                 $p = $padding.length;
                 if ($p < 3)
-                    $rt_throw(cbgu_GdxRuntimeException__init_($rt_s(701)));
-                if (!jl_String_startsWith($padding[1], $rt_s(702)))
-                    $rt_throw(cbgu_GdxRuntimeException__init_($rt_s(703)));
+                    $rt_throw(cbgu_GdxRuntimeException__init_($rt_s(702)));
+                if (!jl_String_startsWith($padding[1], $rt_s(703)))
+                    $rt_throw(cbgu_GdxRuntimeException__init_($rt_s(704)));
                 $this.$lineHeight = jl_Integer_parseInt(jl_String_substring0($padding[1], 11));
-                if (!jl_String_startsWith($padding[2], $rt_s(704)))
-                    $rt_throw(cbgu_GdxRuntimeException__init_($rt_s(705)));
+                if (!jl_String_startsWith($padding[2], $rt_s(705)))
+                    $rt_throw(cbgu_GdxRuntimeException__init_($rt_s(706)));
                 c: {
                     $baseLine = jl_Integer_parseInt(jl_String_substring0($padding[2], 5));
                     $pageCount = 1;
@@ -28523,7 +28518,7 @@ cbggg_BitmapFont$BitmapFontData_load = ($this, $fontFile, $flip) => {
                         $ch = $pageCount;
                     else if ($padding[5] === null)
                         $ch = $pageCount;
-                    else if (!jl_String_startsWith($padding[5], $rt_s(706)))
+                    else if (!jl_String_startsWith($padding[5], $rt_s(707)))
                         $ch = $pageCount;
                     else
                         try {
@@ -28550,9 +28545,9 @@ cbggg_BitmapFont$BitmapFontData_load = ($this, $fontFile, $flip) => {
                                     break d;
                                 $line = ji_BufferedReader_readLine($reader);
                                 if ($line === null)
-                                    $rt_throw(cbgu_GdxRuntimeException__init_($rt_s(707)));
+                                    $rt_throw(cbgu_GdxRuntimeException__init_($rt_s(708)));
                                 g: {
-                                    $matcher = jur_Pattern_matcher(jur_Pattern_compile($rt_s(708)), $line);
+                                    $matcher = jur_Pattern_matcher(jur_Pattern_compile($rt_s(709)), $line);
                                     if (jur_Matcher_find($matcher)) {
                                         $id = jur_Matcher_group($matcher, 1);
                                         try {
@@ -28570,17 +28565,17 @@ cbggg_BitmapFont$BitmapFontData_load = ($this, $fontFile, $flip) => {
                                         }
                                     }
                                 }
-                                $line = jur_Pattern_matcher(jur_Pattern_compile($rt_s(709)), $line);
+                                $line = jur_Pattern_matcher(jur_Pattern_compile($rt_s(710)), $line);
                                 if (!jur_Matcher_find($line))
                                     break;
                                 $fileName = jur_Matcher_group($line, 1);
-                                $this.$imagePaths.data[$p] = jl_String_replaceAll(cgxgtbw_WebFileHandle_path(cgxgtbw_WebFileHandle_child(cgxgtbw_WebFileHandle_parent($tokens), $fileName)), $rt_s(710), $rt_s(146));
+                                $this.$imagePaths.data[$p] = jl_String_replaceAll(cgxgtbw_WebFileHandle_path(cgxgtbw_WebFileHandle_child(cgxgtbw_WebFileHandle_parent($tokens), $fileName)), $rt_s(711), $rt_s(146));
                                 $p = $p + 1 | 0;
                             }
-                            $rt_throw(cbgu_GdxRuntimeException__init_($rt_s(711)));
+                            $rt_throw(cbgu_GdxRuntimeException__init_($rt_s(712)));
                         }
                         try {
-                            $rt_throw(cbgu_GdxRuntimeException__init_(jl_StringBuilder_toString(jl_StringBuilder_append1(jl_StringBuilder_append1(jl_StringBuilder__init_(), $rt_s(712)), $id))));
+                            $rt_throw(cbgu_GdxRuntimeException__init_(jl_StringBuilder_toString(jl_StringBuilder_append1(jl_StringBuilder_append1(jl_StringBuilder__init_(), $rt_s(713)), $id))));
                         } catch ($$e) {
                             $$je = $rt_wrapException($$e);
                             if ($$je instanceof jl_NumberFormatException) {
@@ -28591,7 +28586,7 @@ cbggg_BitmapFont$BitmapFontData_load = ($this, $fontFile, $flip) => {
                             }
                         }
                     }
-                    $rt_throw(cbgu_GdxRuntimeException__init_0(jl_StringBuilder_toString(jl_StringBuilder_append1(jl_StringBuilder_append1(jl_StringBuilder__init_(), $rt_s(713)), $id)), $ex));
+                    $rt_throw(cbgu_GdxRuntimeException__init_0(jl_StringBuilder_toString(jl_StringBuilder_append1(jl_StringBuilder_append1(jl_StringBuilder__init_(), $rt_s(714)), $id)), $ex));
                 }
                 $this.$descent = 0.0;
                 h: {
@@ -28599,14 +28594,14 @@ cbggg_BitmapFont$BitmapFontData_load = ($this, $fontFile, $flip) => {
                         $line = ji_BufferedReader_readLine($reader);
                         if ($line === null)
                             break;
-                        if (jl_String_startsWith($line, $rt_s(714)))
-                            break h;
                         if (jl_String_startsWith($line, $rt_s(715)))
                             break h;
-                        if (!jl_String_startsWith($line, $rt_s(716)))
+                        if (jl_String_startsWith($line, $rt_s(716)))
+                            break h;
+                        if (!jl_String_startsWith($line, $rt_s(717)))
                             continue;
                         $glyph = cbggg_BitmapFont$Glyph__init_();
-                        $tokens = ju_StringTokenizer__init_($line, $rt_s(717));
+                        $tokens = ju_StringTokenizer__init_($line, $rt_s(718));
                         ju_StringTokenizer_nextToken($tokens);
                         ju_StringTokenizer_nextToken($tokens);
                         $ch = jl_Integer_parseInt(ju_StringTokenizer_nextToken($tokens));
@@ -28661,9 +28656,9 @@ cbggg_BitmapFont$BitmapFontData_load = ($this, $fontFile, $flip) => {
                         $line = ji_BufferedReader_readLine($reader);
                         if ($line === null)
                             break;
-                        if (!jl_String_startsWith($line, $rt_s(718)))
+                        if (!jl_String_startsWith($line, $rt_s(719)))
                             break j;
-                        $tokens = ju_StringTokenizer__init_($line, $rt_s(717));
+                        $tokens = ju_StringTokenizer__init_($line, $rt_s(718));
                         ju_StringTokenizer_nextToken($tokens);
                         ju_StringTokenizer_nextToken($tokens);
                         $first = jl_Integer_parseInt(ju_StringTokenizer_nextToken($tokens));
@@ -28692,9 +28687,9 @@ cbggg_BitmapFont$BitmapFontData_load = ($this, $fontFile, $flip) => {
                 $overrideLineHeight = 0.0;
                 $overrideSpaceXAdvance = 0.0;
                 $overrideXHeight = 0.0;
-                if ($line !== null && jl_String_startsWith($line, $rt_s(715))) {
+                if ($line !== null && jl_String_startsWith($line, $rt_s(716))) {
                     $hasMetricsOverride = 1;
-                    $tokens = ju_StringTokenizer__init_($line, $rt_s(717));
+                    $tokens = ju_StringTokenizer__init_($line, $rt_s(718));
                     ju_StringTokenizer_nextToken($tokens);
                     ju_StringTokenizer_nextToken($tokens);
                     $overrideAscent = jl_Float_parseFloat(ju_StringTokenizer_nextToken($tokens));
@@ -28816,7 +28811,7 @@ cbggg_BitmapFont$BitmapFontData_load = ($this, $fontFile, $flip) => {
             return;
         }
         try {
-            $rt_throw(cbgu_GdxRuntimeException__init_0(jl_StringBuilder_toString(jl_StringBuilder_append(jl_StringBuilder_append1(jl_StringBuilder__init_(), $rt_s(719)), $fontFile)), $ex));
+            $rt_throw(cbgu_GdxRuntimeException__init_0(jl_StringBuilder_toString(jl_StringBuilder_append(jl_StringBuilder_append1(jl_StringBuilder__init_(), $rt_s(720)), $fontFile)), $ex));
         } catch ($$e) {
             $$je = $rt_wrapException($$e);
             $fontFile = $$je;
@@ -28915,7 +28910,7 @@ cbggg_BitmapFont$BitmapFontData_getFirstGlyph = $this => {
     a: while (true) {
         if (var$3 >= var$2) {
             var$4 = new cbgu_GdxRuntimeException;
-            jl_RuntimeException__init_(var$4, $rt_s(720));
+            jl_RuntimeException__init_(var$4, $rt_s(721));
             $rt_throw(var$4);
         }
         b: {
@@ -28958,7 +28953,7 @@ cbggg_BitmapFont$BitmapFontData_getGlyphs = ($this, $run, $str, $start, $end, $l
         $run = new jl_IllegalArgumentException;
         $str = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_($str);
-        jl_AbstractStringBuilder_append($str, $rt_s(721));
+        jl_AbstractStringBuilder_append($str, $rt_s(722));
         jl_RuntimeException__init_($run, jl_AbstractStringBuilder_toString(jl_StringBuilder_append0($str, $max)));
         $rt_throw($run);
     }
@@ -28971,7 +28966,7 @@ cbggg_BitmapFont$BitmapFontData_getGlyphs = ($this, $run, $str, $start, $end, $l
         $run = new jl_IllegalArgumentException;
         $str = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_($str);
-        jl_AbstractStringBuilder_append($str, $rt_s(721));
+        jl_AbstractStringBuilder_append($str, $rt_s(722));
         jl_RuntimeException__init_($run, jl_AbstractStringBuilder_toString(jl_StringBuilder_append0($str, var$11)));
         $rt_throw($run);
     }
@@ -29099,8 +29094,8 @@ cbgg_Pixmap$Blending__init_ = (var_0, var_1) => {
 },
 cbgg_Pixmap$Blending__clinit_ = () => {
     let var$1, var$2, var$3;
-    cbgg_Pixmap$Blending_None = cbgg_Pixmap$Blending__init_($rt_s(722), 0);
-    var$1 = cbgg_Pixmap$Blending__init_($rt_s(723), 1);
+    cbgg_Pixmap$Blending_None = cbgg_Pixmap$Blending__init_($rt_s(723), 0);
+    var$1 = cbgg_Pixmap$Blending__init_($rt_s(724), 1);
     cbgg_Pixmap$Blending_SourceOver = var$1;
     var$2 = $rt_createArray(cbgg_Pixmap$Blending, 2);
     var$3 = var$2.data;
@@ -29127,8 +29122,8 @@ cbgg_Pixmap$Filter__init_ = (var_0, var_1) => {
 },
 cbgg_Pixmap$Filter__clinit_ = () => {
     let var$1, var$2, var$3;
-    cbgg_Pixmap$Filter_NearestNeighbour = cbgg_Pixmap$Filter__init_($rt_s(724), 0);
-    var$1 = cbgg_Pixmap$Filter__init_($rt_s(725), 1);
+    cbgg_Pixmap$Filter_NearestNeighbour = cbgg_Pixmap$Filter__init_($rt_s(725), 0);
+    var$1 = cbgg_Pixmap$Filter__init_($rt_s(726), 1);
     cbgg_Pixmap$Filter_BiLinear = var$1;
     var$2 = $rt_createArray(cbgg_Pixmap$Filter, 2);
     var$3 = var$2.data;
@@ -29162,7 +29157,7 @@ let cbggg_Gdx2DPixmap_getGLInternalFormat = $this => {
                 var$2 = new cbgu_GdxRuntimeException;
                 var$3 = new jl_StringBuilder;
                 jl_AbstractStringBuilder__init_(var$3);
-                jl_StringBuilder_append0(jl_StringBuilder_append(var$3, $rt_s(680)), var$1);
+                jl_StringBuilder_append0(jl_StringBuilder_append(var$3, $rt_s(681)), var$1);
                 jl_RuntimeException__init_(var$2, jl_AbstractStringBuilder_toString(var$3));
                 $rt_throw(var$2);
         }
@@ -29207,7 +29202,7 @@ cbggg_PixmapTextureData_getType = $this => {
 cbggg_PixmapTextureData_consumeCustomData = ($this, $target) => {
     let var$2;
     var$2 = new cbgu_GdxRuntimeException;
-    jl_RuntimeException__init_(var$2, $rt_s(726));
+    jl_RuntimeException__init_(var$2, $rt_s(727));
     $rt_throw(var$2);
 },
 cbggg_PixmapTextureData_isPrepared = $this => {
@@ -29216,7 +29211,7 @@ cbggg_PixmapTextureData_isPrepared = $this => {
 cbggg_PixmapTextureData_prepare = $this => {
     let var$1;
     var$1 = new cbgu_GdxRuntimeException;
-    jl_RuntimeException__init_(var$1, $rt_s(727));
+    jl_RuntimeException__init_(var$1, $rt_s(728));
     $rt_throw(var$1);
 };
 function cbggg_NinePatch() {
@@ -29264,7 +29259,7 @@ cbggg_NinePatch__init_ = ($this, $region, $left, $right, $top, $bottom) => {
     $this.$padBottom2 = (-1.0);
     if ($region === null) {
         $region = new jl_IllegalArgumentException;
-        jl_RuntimeException__init_($region, $rt_s(728));
+        jl_RuntimeException__init_($region, $rt_s(729));
         $rt_throw($region);
     }
     $sign = !(!($region.$v > $region.$v2) ? 0 : 1) ? 1 : (-1);
@@ -29401,7 +29396,7 @@ cbggg_NinePatch_add = ($this, $region, $isStretchW, $isStretchH) => {
         $this.$texture1 = $region.$texture;
     else if (var$4 !== $region.$texture) {
         var$4 = new jl_IllegalArgumentException;
-        jl_RuntimeException__init_(var$4, $rt_s(729));
+        jl_RuntimeException__init_(var$4, $rt_s(730));
         $rt_throw(var$4);
     }
     $u = $region.$u;
@@ -29536,7 +29531,7 @@ let cbgg_VertexAttributes__init_0 = ($this, $attributes) => {
     var$2 = $attributes.length;
     if (!var$2) {
         var$3 = new jl_IllegalArgumentException;
-        jl_RuntimeException__init_(var$3, $rt_s(730));
+        jl_RuntimeException__init_(var$3, $rt_s(731));
         $rt_throw(var$3);
     }
     $list = $rt_createArray(cbgg_VertexAttribute, var$2);
@@ -29645,12 +29640,12 @@ cbggg_ShaderProgram__init_0 = ($this, $vertexShader, $fragmentShader) => {
     $this.$type3 = cbgu_BufferUtils_newIntBuffer(1);
     if ($vertexShader === null) {
         $vertexShader = new jl_IllegalArgumentException;
-        jl_RuntimeException__init_($vertexShader, $rt_s(731));
+        jl_RuntimeException__init_($vertexShader, $rt_s(732));
         $rt_throw($vertexShader);
     }
     if ($fragmentShader === null) {
         $vertexShader = new jl_IllegalArgumentException;
-        jl_RuntimeException__init_($vertexShader, $rt_s(732));
+        jl_RuntimeException__init_($vertexShader, $rt_s(733));
         $rt_throw($vertexShader);
     }
     var$3 = cbggg_ShaderProgram_prependVertexCode;
@@ -29772,7 +29767,7 @@ cbggg_ShaderProgram_loadShader = ($this, $type, $source) => {
     $gl = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_($gl);
     jl_AbstractStringBuilder_append($gl, $this.$log0);
-    jl_AbstractStringBuilder_append($gl, $type != 35633 ? $rt_s(733) : $rt_s(734));
+    jl_AbstractStringBuilder_append($gl, $type != 35633 ? $rt_s(734) : $rt_s(735));
     $this.$log0 = jl_AbstractStringBuilder_toString($gl);
     $source = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_($source);
@@ -29804,7 +29799,7 @@ cbggg_ShaderProgram_fetchUniformLocation = ($this, $name) => {
                 $name = new jl_IllegalStateException;
                 var$4 = new jl_StringBuilder;
                 jl_AbstractStringBuilder__init_(var$4);
-                jl_AbstractStringBuilder_append(var$4, $rt_s(735));
+                jl_AbstractStringBuilder_append(var$4, $rt_s(736));
                 jl_AbstractStringBuilder_append(var$4, cbggg_ShaderProgram_getLog($this));
                 jl_RuntimeException__init_($name, jl_AbstractStringBuilder_toString(var$4));
                 $rt_throw($name);
@@ -29812,9 +29807,9 @@ cbggg_ShaderProgram_fetchUniformLocation = ($this, $name) => {
             var$4 = new jl_IllegalArgumentException;
             var$5 = new jl_StringBuilder;
             jl_AbstractStringBuilder__init_(var$5);
-            jl_AbstractStringBuilder_append(var$5, $rt_s(736));
-            jl_AbstractStringBuilder_append(var$5, $name);
             jl_AbstractStringBuilder_append(var$5, $rt_s(737));
+            jl_AbstractStringBuilder_append(var$5, $name);
+            jl_AbstractStringBuilder_append(var$5, $rt_s(738));
             jl_RuntimeException__init_(var$4, jl_AbstractStringBuilder_toString(var$5));
             $rt_throw(var$4);
         }
@@ -29996,7 +29991,7 @@ cbggg_FileTextureData_prepare = $this => {
     let var$1;
     if ($this.$isPrepared0) {
         var$1 = new cbgu_GdxRuntimeException;
-        jl_RuntimeException__init_(var$1, $rt_s(738));
+        jl_RuntimeException__init_(var$1, $rt_s(739));
         $rt_throw(var$1);
     }
     if ($this.$pixmap === null) {
@@ -30033,7 +30028,7 @@ cbggg_FileTextureData_consumePixmap = $this => {
     let var$1, $pixmap;
     if (!$this.$isPrepared0) {
         var$1 = new cbgu_GdxRuntimeException;
-        jl_RuntimeException__init_(var$1, $rt_s(739));
+        jl_RuntimeException__init_(var$1, $rt_s(740));
         $rt_throw(var$1);
     }
     $this.$isPrepared0 = 0;
@@ -30066,7 +30061,7 @@ cbggg_FileTextureData_getType = $this => {
 cbggg_FileTextureData_consumeCustomData = ($this, $target) => {
     let var$2;
     var$2 = new cbgu_GdxRuntimeException;
-    jl_RuntimeException__init_(var$2, $rt_s(726));
+    jl_RuntimeException__init_(var$2, $rt_s(727));
     $rt_throw(var$2);
 };
 function cbggg_Gdx2DPixmapNative() {
@@ -30117,7 +30112,7 @@ cbggg_Gdx2DPixmapNative_dispose = $this => {
     if (var$1 !== null) {
         if (!var$1.$direct) {
             var$2 = new jl_IllegalArgumentException;
-            jl_RuntimeException__init_(var$2, $rt_s(740));
+            jl_RuntimeException__init_(var$2, $rt_s(741));
             $rt_throw(var$2);
         }
         if ($rt_isInstance(var$1, jn_NativeBuffer))
@@ -30424,7 +30419,7 @@ cbggg_IndexBufferObject_bind = $this => {
     var$1 = $this.$bufferHandle;
     if (!var$1) {
         var$2 = new cbgu_GdxRuntimeException;
-        jl_RuntimeException__init_(var$2, $rt_s(741));
+        jl_RuntimeException__init_(var$2, $rt_s(742));
         $rt_throw(var$2);
     }
     cbg_Gdx_gl20.$glBindBuffer(34963, var$1);
@@ -30633,7 +30628,7 @@ cbggg_IndexBufferObjectSubData_bind = $this => {
     var$1 = $this.$bufferHandle3;
     if (!var$1) {
         var$2 = new cbgu_GdxRuntimeException;
-        jl_RuntimeException__init_(var$2, $rt_s(742));
+        jl_RuntimeException__init_(var$2, $rt_s(743));
         $rt_throw(var$2);
     }
     cbg_Gdx_gl20.$glBindBuffer(34963, var$1);
@@ -30841,7 +30836,7 @@ cbgu_BufferUtils_copy = ($src, $dst, $numFloats, $offset) => {
         $floatBuffer = $dst;
     if ($floatBuffer === null) {
         $floatBuffer = new cbgu_GdxRuntimeException;
-        jl_RuntimeException__init_($floatBuffer, $rt_s(743));
+        jl_RuntimeException__init_($floatBuffer, $rt_s(744));
         $rt_throw($floatBuffer);
     }
     jn_Buffer_clear($floatBuffer);
@@ -30895,7 +30890,7 @@ cbgu_BufferUtils_disposeUnsafeByteBuffer = $buffer => {
         return;
     }
     $buffer = new jl_IllegalArgumentException;
-    jl_RuntimeException__init_($buffer, $rt_s(744));
+    jl_RuntimeException__init_($buffer, $rt_s(745));
     $rt_throw($buffer);
 },
 cbgu_BufferUtils_newUnsafeByteBuffer = $numBytes => {
@@ -31051,7 +31046,7 @@ jn_Buffer_position = ($this, $newPosition) => {
     var$3 = $this.$limit0;
     var$4 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$4);
-    jl_AbstractStringBuilder_append0(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$4, $rt_s(745)), $newPosition), $rt_s(746)), var$3), 93);
+    jl_AbstractStringBuilder_append0(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$4, $rt_s(746)), $newPosition), $rt_s(747)), var$3), 93);
     jl_RuntimeException__init_(var$2, jl_AbstractStringBuilder_toString(var$4));
     $rt_throw(var$2);
 },
@@ -31259,9 +31254,9 @@ cbgg_Texture$TextureWrap__init_ = (var_0, var_1, var_2) => {
 },
 cbgg_Texture$TextureWrap__clinit_ = () => {
     let var$1, var$2, var$3;
-    cbgg_Texture$TextureWrap_MirroredRepeat = cbgg_Texture$TextureWrap__init_($rt_s(747), 0, 33648);
-    cbgg_Texture$TextureWrap_ClampToEdge = cbgg_Texture$TextureWrap__init_($rt_s(748), 1, 33071);
-    var$1 = cbgg_Texture$TextureWrap__init_($rt_s(749), 2, 10497);
+    cbgg_Texture$TextureWrap_MirroredRepeat = cbgg_Texture$TextureWrap__init_($rt_s(748), 0, 33648);
+    cbgg_Texture$TextureWrap_ClampToEdge = cbgg_Texture$TextureWrap__init_($rt_s(749), 1, 33071);
+    var$1 = cbgg_Texture$TextureWrap__init_($rt_s(750), 2, 10497);
     cbgg_Texture$TextureWrap_Repeat = var$1;
     var$2 = $rt_createArray(cbgg_Texture$TextureWrap, 3);
     var$3 = var$2.data;
@@ -31301,8 +31296,8 @@ jn_ByteOrder_nativeOrder = () => {
     return jn_ByteOrder_nativeOrder0;
 },
 jn_ByteOrder__clinit_ = () => {
-    jn_ByteOrder_BIG_ENDIAN = jn_ByteOrder__init_($rt_s(750));
-    jn_ByteOrder_LITTLE_ENDIAN = jn_ByteOrder__init_($rt_s(751));
+    jn_ByteOrder_BIG_ENDIAN = jn_ByteOrder__init_($rt_s(751));
+    jn_ByteOrder_LITTLE_ENDIAN = jn_ByteOrder__init_($rt_s(752));
 };
 function jn_ByteBuffer() {
     jn_Buffer.call(this);
@@ -31314,7 +31309,7 @@ let jn_ByteBuffer_allocateDirect = $capacity => {
         $result = new jl_IllegalArgumentException;
         var$3 = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_(var$3);
-        jl_StringBuilder_append0(jl_StringBuilder_append(var$3, $rt_s(752)), $capacity);
+        jl_StringBuilder_append0(jl_StringBuilder_append(var$3, $rt_s(753)), $capacity);
         jl_RuntimeException__init_($result, jl_AbstractStringBuilder_toString(var$3));
         $rt_throw($result);
     }
@@ -31333,7 +31328,7 @@ jn_ByteBuffer_allocate = $capacity => {
     $result = new jl_IllegalArgumentException;
     var$4 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$4);
-    jl_StringBuilder_append0(jl_StringBuilder_append(var$4, $rt_s(752)), $capacity);
+    jl_StringBuilder_append0(jl_StringBuilder_append(var$4, $rt_s(753)), $capacity);
     jl_RuntimeException__init_($result, jl_AbstractStringBuilder_toString(var$4));
     $rt_throw($result);
 },
@@ -31408,16 +31403,16 @@ jn_ByteBuffer_toString = $this => {
     var$3 = $this.$capacityImpl();
     var$4 = $this.$mark;
     if (var$4 < 0)
-        var$5 = $rt_s(753);
+        var$5 = $rt_s(754);
     else {
         var$5 = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_(var$5);
-        jl_StringBuilder_append0(jl_StringBuilder_append(var$5, $rt_s(754)), var$4);
+        jl_StringBuilder_append0(jl_StringBuilder_append(var$5, $rt_s(755)), var$4);
         var$5 = jl_AbstractStringBuilder_toString(var$5);
     }
     var$6 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$6);
-    jl_AbstractStringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$6, $rt_s(755)), var$1), $rt_s(756)), var$2), $rt_s(757)), var$3), $rt_s(758)), var$5), 93);
+    jl_AbstractStringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$6, $rt_s(756)), var$1), $rt_s(757)), var$2), $rt_s(758)), var$3), $rt_s(759)), var$5), 93);
     return jl_AbstractStringBuilder_toString(var$6);
 },
 jn_ByteBuffer_hashCode = $this => {
@@ -31599,7 +31594,7 @@ jn_IntBufferImpl_get = ($this, $index) => {
     var$3 = $this.$limit0;
     var$4 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$4);
-    jl_AbstractStringBuilder_append0(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$4, $rt_s(759)), $index), $rt_s(746)), var$3), 41);
+    jl_AbstractStringBuilder_append0(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$4, $rt_s(760)), $index), $rt_s(747)), var$3), 41);
     jl_RuntimeException__init_(var$2, jl_AbstractStringBuilder_toString(var$4));
     $rt_throw(var$2);
 },
@@ -31618,7 +31613,7 @@ jn_IntBufferImpl_put = ($this, $index, $b) => {
     $b = $this.$limit0;
     var$4 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$4);
-    jl_AbstractStringBuilder_append0(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$4, $rt_s(759)), $index), $rt_s(746)), $b), 41);
+    jl_AbstractStringBuilder_append0(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$4, $rt_s(760)), $index), $rt_s(747)), $b), 41);
     jl_RuntimeException__init_(var$3, jl_AbstractStringBuilder_toString(var$4));
     $rt_throw(var$3);
 },
@@ -31669,7 +31664,7 @@ jn_FloatBufferImpl_get = ($this, $index) => {
     var$3 = $this.$limit0;
     var$4 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$4);
-    jl_AbstractStringBuilder_append0(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$4, $rt_s(759)), $index), $rt_s(746)), var$3), 41);
+    jl_AbstractStringBuilder_append0(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$4, $rt_s(760)), $index), $rt_s(747)), var$3), 41);
     jl_RuntimeException__init_(var$2, jl_AbstractStringBuilder_toString(var$4));
     $rt_throw(var$2);
 },
@@ -31688,7 +31683,7 @@ jn_FloatBufferImpl_put = ($this, $index, $b) => {
     var$4 = $this.$limit0;
     var$5 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$5);
-    jl_AbstractStringBuilder_append0(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$5, $rt_s(759)), $index), $rt_s(746)), var$4), 41);
+    jl_AbstractStringBuilder_append0(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$5, $rt_s(760)), $index), $rt_s(747)), var$4), 41);
     jl_RuntimeException__init_(var$3, jl_AbstractStringBuilder_toString(var$5));
     $rt_throw(var$3);
 },
@@ -31741,7 +31736,7 @@ jn_JSBufferHelper_getArrayBufferView = $buffer => {
     if ($rt_isInstance($buffer, jn_ArrayBufferViewProvider))
         return $buffer.$getArrayBufferView0();
     $provider = new jl_IllegalArgumentException;
-    jl_RuntimeException__init_($provider, $rt_s(760));
+    jl_RuntimeException__init_($provider, $rt_s(761));
     $rt_throw($provider);
 },
 jn_JSBufferHelper_toInt8Array = $view => {
@@ -31907,11 +31902,11 @@ let cgxgtbw_WebFileHandle__init_ = ($this, $teaFiles, $fileName, $type) => {
         $fileName = jl_String_valueOf($type);
         $type = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_($type);
-        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append($type, $rt_s(761)), $fileName), $rt_s(762));
+        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append($type, $rt_s(762)), $fileName), $rt_s(763));
         jl_RuntimeException__init_($teaFiles, jl_AbstractStringBuilder_toString($type));
         $rt_throw($teaFiles);
     }
-    $fileName = jl_String_replace($fileName, $rt_s(206), $rt_s(146));
+    $fileName = jl_String_replace($fileName, $rt_s(207), $rt_s(146));
     if (jl_String_endsWith($fileName, $rt_s(146)))
         $fileName = jl_String_substring($fileName, 0, $fileName.$nativeString.length - 1 | 0);
     $this.$file = $fileName;
@@ -31954,7 +31949,7 @@ cgxgtbw_WebFileHandle_read = $this => {
     var$4 = jl_String_valueOf($this.$type0);
     var$5 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$5);
-    jl_AbstractStringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$5, $rt_s(763)), var$3), $rt_s(764)), var$4), 41);
+    jl_AbstractStringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$5, $rt_s(764)), var$3), $rt_s(765)), var$4), 41);
     jl_RuntimeException__init_($input, jl_AbstractStringBuilder_toString(var$5));
     $rt_throw($input);
 },
@@ -32032,11 +32027,11 @@ cbg_Files$FileType__init_ = (var_0, var_1) => {
 },
 cbg_Files$FileType__clinit_ = () => {
     let var$1, var$2, var$3;
-    cbg_Files$FileType_Classpath = cbg_Files$FileType__init_($rt_s(765), 0);
-    cbg_Files$FileType_Internal = cbg_Files$FileType__init_($rt_s(766), 1);
-    cbg_Files$FileType_External = cbg_Files$FileType__init_($rt_s(767), 2);
-    cbg_Files$FileType_Absolute = cbg_Files$FileType__init_($rt_s(768), 3);
-    var$1 = cbg_Files$FileType__init_($rt_s(769), 4);
+    cbg_Files$FileType_Classpath = cbg_Files$FileType__init_($rt_s(766), 0);
+    cbg_Files$FileType_Internal = cbg_Files$FileType__init_($rt_s(767), 1);
+    cbg_Files$FileType_External = cbg_Files$FileType__init_($rt_s(768), 2);
+    cbg_Files$FileType_Absolute = cbg_Files$FileType__init_($rt_s(769), 3);
+    var$1 = cbg_Files$FileType__init_($rt_s(770), 4);
     cbg_Files$FileType_Local = var$1;
     var$2 = $rt_createArray(cbg_Files$FileType, 5);
     var$3 = var$2.data;
@@ -32154,11 +32149,11 @@ czcm_Levels__clinit_ = () => {
     let var$1, var$2;
     var$1 = $rt_createArray(czcm_Level, 5);
     var$2 = var$1.data;
-    var$2[0] = czcm_Level__init_($rt_wrapArray(jl_String, [$rt_s(770), $rt_s(771)]));
-    var$2[1] = czcm_Level__init_($rt_wrapArray(jl_String, [$rt_s(772), $rt_s(773), $rt_s(774)]));
-    var$2[2] = czcm_Level__init_($rt_wrapArray(jl_String, [$rt_s(772), $rt_s(775), $rt_s(776), $rt_s(777)]));
-    var$2[3] = czcm_Level__init_($rt_wrapArray(jl_String, [$rt_s(770), $rt_s(778), $rt_s(779), $rt_s(780), $rt_s(781)]));
-    var$2[4] = czcm_Level__init_($rt_wrapArray(jl_String, [$rt_s(782), $rt_s(783), $rt_s(784), $rt_s(785), $rt_s(786)]));
+    var$2[0] = czcm_Level__init_($rt_wrapArray(jl_String, [$rt_s(771), $rt_s(772)]));
+    var$2[1] = czcm_Level__init_($rt_wrapArray(jl_String, [$rt_s(773), $rt_s(774), $rt_s(775)]));
+    var$2[2] = czcm_Level__init_($rt_wrapArray(jl_String, [$rt_s(773), $rt_s(776), $rt_s(777), $rt_s(778)]));
+    var$2[3] = czcm_Level__init_($rt_wrapArray(jl_String, [$rt_s(771), $rt_s(779), $rt_s(780), $rt_s(781), $rt_s(782)]));
+    var$2[4] = czcm_Level__init_($rt_wrapArray(jl_String, [$rt_s(783), $rt_s(784), $rt_s(785), $rt_s(786), $rt_s(787)]));
     czcm_Levels_ALL = var$1;
 },
 cbgu_ScreenUtils = $rt_classWithoutFields(),
@@ -32335,7 +32330,7 @@ let ji_InputStreamReader__init_ = ($this, $in) => {
     jnci_UTF8Charset_$callClinit();
     var$2 = jnci_UTF8Charset_INSTANCE;
     var$3 = new jnci_UTF8Decoder;
-    var$3.$replacement = $rt_s(787);
+    var$3.$replacement = $rt_s(788);
     jnc_CodingErrorAction_$callClinit();
     var$4 = jnc_CodingErrorAction_REPORT;
     var$3.$malformedAction = var$4;
@@ -32348,7 +32343,7 @@ let ji_InputStreamReader__init_ = ($this, $in) => {
     var$2 = jnc_CodingErrorAction_REPLACE;
     if (var$2 === null) {
         var$2 = new jl_IllegalArgumentException;
-        jl_RuntimeException__init_(var$2, $rt_s(788));
+        jl_RuntimeException__init_(var$2, $rt_s(789));
         $rt_throw(var$2);
     }
     var$3.$malformedAction = var$2;
@@ -32690,7 +32685,7 @@ cbggg_BitmapFontCache_requirePageGlyphs = ($this, $page, $glyphCount) => {
                 var$4 = new jl_IllegalArgumentException;
                 var$6 = new jl_StringBuilder;
                 jl_AbstractStringBuilder__init_(var$6);
-                jl_AbstractStringBuilder_append(var$6, $rt_s(721));
+                jl_AbstractStringBuilder_append(var$6, $rt_s(722));
                 jl_RuntimeException__init_(var$4, jl_AbstractStringBuilder_toString(jl_StringBuilder_append0(var$6, $vertexCount)));
                 $rt_throw(var$4);
             }
@@ -32834,9 +32829,9 @@ czcm_GameState$Status__init_ = (var_0, var_1) => {
 },
 czcm_GameState$Status__clinit_ = () => {
     let var$1, var$2, var$3;
-    czcm_GameState$Status_PLAYING = czcm_GameState$Status__init_($rt_s(789), 0);
-    czcm_GameState$Status_WON = czcm_GameState$Status__init_($rt_s(790), 1);
-    var$1 = czcm_GameState$Status__init_($rt_s(791), 2);
+    czcm_GameState$Status_PLAYING = czcm_GameState$Status__init_($rt_s(790), 0);
+    czcm_GameState$Status_WON = czcm_GameState$Status__init_($rt_s(791), 1);
+    var$1 = czcm_GameState$Status__init_($rt_s(792), 2);
     czcm_GameState$Status_FAILED = var$1;
     var$2 = $rt_createArray(czcm_GameState$Status, 3);
     var$3 = var$2.data;
@@ -32955,7 +32950,7 @@ jnci_UTF8Charset_newEncoder = $this => {
         return var$1;
     }
     var$4 = new jl_IllegalArgumentException;
-    jl_RuntimeException__init_(var$4, $rt_s(792));
+    jl_RuntimeException__init_(var$4, $rt_s(793));
     $rt_throw(var$4);
 },
 jnci_UTF8Charset__clinit_ = () => {
@@ -32964,14 +32959,14 @@ jnci_UTF8Charset__clinit_ = () => {
     jnci_UTF8Charset_$callClinit();
     var$2 = $rt_createArray(jl_String, 0);
     var$3 = var$2.data;
-    jnc_Charset_checkCanonicalName($rt_s(793));
+    jnc_Charset_checkCanonicalName($rt_s(794));
     var$4 = var$3.length;
     var$5 = 0;
     while (var$5 < var$4) {
         jnc_Charset_checkCanonicalName(var$3[var$5]);
         var$5 = var$5 + 1 | 0;
     }
-    var$1.$canonicalName = $rt_s(793);
+    var$1.$canonicalName = $rt_s(794);
     var$1.$aliases = var$2.$clone0();
     jnci_UTF8Charset_INSTANCE = var$1;
 },
@@ -33053,9 +33048,9 @@ jnc_CodingErrorAction__init_ = var_0 => {
     return var_1;
 },
 jnc_CodingErrorAction__clinit_ = () => {
-    jnc_CodingErrorAction_IGNORE = jnc_CodingErrorAction__init_($rt_s(794));
-    jnc_CodingErrorAction_REPLACE = jnc_CodingErrorAction__init_($rt_s(795));
-    jnc_CodingErrorAction_REPORT = jnc_CodingErrorAction__init_($rt_s(796));
+    jnc_CodingErrorAction_IGNORE = jnc_CodingErrorAction__init_($rt_s(795));
+    jnc_CodingErrorAction_REPLACE = jnc_CodingErrorAction__init_($rt_s(796));
+    jnc_CodingErrorAction_REPORT = jnc_CodingErrorAction__init_($rt_s(797));
 };
 function jnc_CharsetDecoder() {
     let a = this; jl_Object.call(a);
@@ -33150,8 +33145,8 @@ cbgg_TextureData$TextureDataType__init_ = (var_0, var_1) => {
 },
 cbgg_TextureData$TextureDataType__clinit_ = () => {
     let var$1, var$2, var$3;
-    cbgg_TextureData$TextureDataType_Pixmap = cbgg_TextureData$TextureDataType__init_($rt_s(797), 0);
-    var$1 = cbgg_TextureData$TextureDataType__init_($rt_s(798), 1);
+    cbgg_TextureData$TextureDataType_Pixmap = cbgg_TextureData$TextureDataType__init_($rt_s(798), 0);
+    var$1 = cbgg_TextureData$TextureDataType__init_($rt_s(799), 1);
     cbgg_TextureData$TextureDataType_Custom = var$1;
     var$2 = $rt_createArray(cbgg_TextureData$TextureDataType, 2);
     var$3 = var$2.data;
@@ -33171,7 +33166,7 @@ cbggg_MipMapGenerator_generateMipMapCPU = ($target, $pixmap, $textureWidth, $tex
     cbg_Gdx_gl.$glTexImage2D($target, 0, cbgg_Pixmap_getGLInternalFormat($pixmap), cbgg_Pixmap_getWidth($pixmap), cbgg_Pixmap_getHeight($pixmap), 0, cbgg_Pixmap_getGLFormat($pixmap), cbgg_Pixmap_getGLType($pixmap), cbgg_Pixmap_getPixels($pixmap));
     if (cbg_Gdx_gl20 === null && $textureWidth != $textureHeight) {
         $pixmap = new cbgu_GdxRuntimeException;
-        jl_RuntimeException__init_($pixmap, $rt_s(799));
+        jl_RuntimeException__init_($pixmap, $rt_s(800));
         $rt_throw($pixmap);
     }
     $width = cbgg_Pixmap_getWidth($pixmap) / 2 | 0;
@@ -33577,8 +33572,8 @@ cgxgtbwa_AssetType__init_ = (var_0, var_1, var_2) => {
 },
 cgxgtbwa_AssetType__clinit_ = () => {
     let var$1, var$2, var$3;
-    cgxgtbwa_AssetType_Binary = cgxgtbwa_AssetType__init_($rt_s(800), 0, $rt_s(801));
-    var$1 = cgxgtbwa_AssetType__init_($rt_s(802), 1, $rt_s(201));
+    cgxgtbwa_AssetType_Binary = cgxgtbwa_AssetType__init_($rt_s(801), 0, $rt_s(802));
+    var$1 = cgxgtbwa_AssetType__init_($rt_s(803), 1, $rt_s(202));
     cgxgtbwa_AssetType_Directory = var$1;
     var$2 = $rt_createArray(cgxgtbwa_AssetType, 2);
     var$3 = var$2.data;
@@ -34001,7 +33996,7 @@ cbgu_DelayedRemovalArray_end = $this => {
     $n = $this.$iterating;
     if (!$n) {
         var$2 = new jl_IllegalStateException;
-        jl_RuntimeException__init_(var$2, $rt_s(803));
+        jl_RuntimeException__init_(var$2, $rt_s(804));
         $rt_throw(var$2);
     }
     $i = $n - 1 | 0;
@@ -34056,9 +34051,9 @@ cbgu_DelayedRemovalArray_removeIndex = ($this, $index) => {
                         var$6 = new jl_IndexOutOfBoundsException;
                         var$7 = new jl_StringBuilder;
                         jl_AbstractStringBuilder__init_(var$7);
-                        jl_AbstractStringBuilder_append(var$7, $rt_s(804));
+                        jl_AbstractStringBuilder_append(var$7, $rt_s(805));
                         var$7 = jl_StringBuilder_append0(var$7, var$2);
-                        jl_AbstractStringBuilder_append(var$7, $rt_s(78));
+                        jl_AbstractStringBuilder_append(var$7, $rt_s(79));
                         jl_RuntimeException__init_(var$6, jl_AbstractStringBuilder_toString(jl_StringBuilder_append0(var$7, var$5.$size1)));
                         $rt_throw(var$6);
                     }
@@ -34236,7 +34231,7 @@ let cbgm_Interpolation$BounceOut__init_ = ($this, $bounces) => {
     var$5 = new jl_IllegalArgumentException;
     var$6 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$6);
-    jl_AbstractStringBuilder_append(var$6, $rt_s(805));
+    jl_AbstractStringBuilder_append(var$6, $rt_s(806));
     jl_RuntimeException__init_(var$5, jl_AbstractStringBuilder_toString(jl_StringBuilder_append0(var$6, $bounces)));
     $rt_throw(var$5);
 },
@@ -34343,13 +34338,13 @@ cbgu_Justify_matchChar = ($this, $ch) => {
 },
 cbgu_Justify__clinit_ = () => {
     let var$1, var$2, var$3;
-    cbgu_Justify_None = cbgu_Justify__init_($rt_s(722), 0);
-    cbgu_Justify_ParagraphBySpace = cbgu_Justify__init_($rt_s(806), 1);
-    cbgu_Justify_ParagraphByGlyph = cbgu_Justify__init_($rt_s(807), 2);
-    cbgu_Justify_WrappedLinesBySpace = cbgu_Justify__init_($rt_s(808), 3);
-    cbgu_Justify_WrappedLinesByGlyph = cbgu_Justify__init_($rt_s(809), 4);
-    cbgu_Justify_AllLinesBySpace = cbgu_Justify__init_($rt_s(810), 5);
-    var$1 = cbgu_Justify__init_($rt_s(811), 6);
+    cbgu_Justify_None = cbgu_Justify__init_($rt_s(723), 0);
+    cbgu_Justify_ParagraphBySpace = cbgu_Justify__init_($rt_s(807), 1);
+    cbgu_Justify_ParagraphByGlyph = cbgu_Justify__init_($rt_s(808), 2);
+    cbgu_Justify_WrappedLinesBySpace = cbgu_Justify__init_($rt_s(809), 3);
+    cbgu_Justify_WrappedLinesByGlyph = cbgu_Justify__init_($rt_s(810), 4);
+    cbgu_Justify_AllLinesBySpace = cbgu_Justify__init_($rt_s(811), 5);
+    var$1 = cbgu_Justify__init_($rt_s(812), 6);
     cbgu_Justify_AllLinesByGlyph = var$1;
     var$2 = $rt_createArray(cbgu_Justify, 7);
     var$3 = var$2.data;
@@ -34400,84 +34395,84 @@ let cbggg_ShapeRenderer__init_0 = ($this, $maxVertices, $defaultShader) => {
         $defaultShader = new cbggg_ImmediateModeRenderer20;
         var$3 = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_(var$3);
-        jl_AbstractStringBuilder_append(var$3, $rt_s(812));
-        jl_AbstractStringBuilder_append(var$3, $rt_s(16));
         jl_AbstractStringBuilder_append(var$3, $rt_s(813));
+        jl_AbstractStringBuilder_append(var$3, $rt_s(16));
+        jl_AbstractStringBuilder_append(var$3, $rt_s(814));
         var$3 = jl_AbstractStringBuilder_toString(var$3);
         var$4 = 0;
         while (var$4 < 0) {
             var$5 = new jl_StringBuilder;
             jl_AbstractStringBuilder__init_(var$5);
             jl_AbstractStringBuilder_append(var$5, var$3);
-            jl_AbstractStringBuilder_append(var$5, $rt_s(814));
+            jl_AbstractStringBuilder_append(var$5, $rt_s(815));
             var$3 = jl_StringBuilder_append0(var$5, var$4);
-            jl_AbstractStringBuilder_append(var$3, $rt_s(815));
+            jl_AbstractStringBuilder_append(var$3, $rt_s(816));
             var$3 = jl_AbstractStringBuilder_toString(var$3);
             var$4 = var$4 + 1 | 0;
         }
         var$5 = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_(var$5);
         jl_AbstractStringBuilder_append(var$5, var$3);
-        jl_AbstractStringBuilder_append(var$5, $rt_s(816));
         jl_AbstractStringBuilder_append(var$5, $rt_s(817));
+        jl_AbstractStringBuilder_append(var$5, $rt_s(818));
         var$3 = jl_AbstractStringBuilder_toString(var$5);
         var$4 = 0;
         while (var$4 < 0) {
             var$5 = new jl_StringBuilder;
             jl_AbstractStringBuilder__init_(var$5);
             jl_AbstractStringBuilder_append(var$5, var$3);
-            jl_AbstractStringBuilder_append(var$5, $rt_s(818));
+            jl_AbstractStringBuilder_append(var$5, $rt_s(819));
             var$3 = jl_StringBuilder_append0(var$5, var$4);
-            jl_AbstractStringBuilder_append(var$3, $rt_s(815));
+            jl_AbstractStringBuilder_append(var$3, $rt_s(816));
             var$3 = jl_AbstractStringBuilder_toString(var$3);
             var$4 = var$4 + 1 | 0;
         }
         var$5 = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_(var$5);
         jl_AbstractStringBuilder_append(var$5, var$3);
-        jl_AbstractStringBuilder_append(var$5, $rt_s(819));
+        jl_AbstractStringBuilder_append(var$5, $rt_s(820));
         var$5 = jl_AbstractStringBuilder_toString(var$5);
         var$3 = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_(var$3);
         jl_AbstractStringBuilder_append(var$3, var$5);
-        jl_AbstractStringBuilder_append(var$3, $rt_s(820));
+        jl_AbstractStringBuilder_append(var$3, $rt_s(821));
         var$3 = jl_AbstractStringBuilder_toString(var$3);
         var$4 = 0;
         while (var$4 < 0) {
             var$5 = new jl_StringBuilder;
             jl_AbstractStringBuilder__init_(var$5);
             jl_AbstractStringBuilder_append(var$5, var$3);
-            jl_AbstractStringBuilder_append(var$5, $rt_s(821));
+            jl_AbstractStringBuilder_append(var$5, $rt_s(822));
             var$3 = jl_StringBuilder_append0(var$5, var$4);
-            jl_AbstractStringBuilder_append(var$3, $rt_s(822));
             jl_AbstractStringBuilder_append(var$3, $rt_s(823));
+            jl_AbstractStringBuilder_append(var$3, $rt_s(824));
             var$3 = jl_StringBuilder_append0(var$3, var$4);
-            jl_AbstractStringBuilder_append(var$3, $rt_s(815));
+            jl_AbstractStringBuilder_append(var$3, $rt_s(816));
             var$3 = jl_AbstractStringBuilder_toString(var$3);
             var$4 = var$4 + 1 | 0;
         }
         var$5 = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_(var$5);
         jl_AbstractStringBuilder_append(var$5, var$3);
-        jl_AbstractStringBuilder_append(var$5, $rt_s(824));
+        jl_AbstractStringBuilder_append(var$5, $rt_s(825));
         var$6 = jl_AbstractStringBuilder_toString(var$5);
-        var$5 = jl_StringBuilder_toString(jl_StringBuilder_append1(jl_StringBuilder_append1(jl_StringBuilder__init_(), $rt_s(825)), $rt_s(817)));
+        var$5 = jl_StringBuilder_toString(jl_StringBuilder_append1(jl_StringBuilder_append1(jl_StringBuilder__init_(), $rt_s(826)), $rt_s(818)));
         var$4 = 0;
         while (var$4 < 0) {
-            var$3 = jl_StringBuilder_toString(jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append1(jl_StringBuilder__init_(), var$5), $rt_s(818)), var$4), $rt_s(815)));
-            var$5 = jl_StringBuilder_toString(jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append1(jl_StringBuilder__init_(), var$3), $rt_s(826)), var$4), $rt_s(815)));
+            var$3 = jl_StringBuilder_toString(jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append1(jl_StringBuilder__init_(), var$5), $rt_s(819)), var$4), $rt_s(816)));
+            var$5 = jl_StringBuilder_toString(jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append1(jl_StringBuilder__init_(), var$3), $rt_s(827)), var$4), $rt_s(816)));
             var$4 = var$4 + 1 | 0;
         }
-        var$5 = jl_StringBuilder_toString(jl_StringBuilder_append1(jl_StringBuilder_append1(jl_StringBuilder_append1(jl_StringBuilder__init_(), var$5), $rt_s(827)), $rt_s(828)));
+        var$5 = jl_StringBuilder_toString(jl_StringBuilder_append1(jl_StringBuilder_append1(jl_StringBuilder_append1(jl_StringBuilder__init_(), var$5), $rt_s(828)), $rt_s(829)));
         var$4 = 0;
         while (var$4 < 0) {
-            var$5 = var$4 != (-1) ? jl_StringBuilder_toString(jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append1(jl_StringBuilder__init_(), var$5), $rt_s(829)), var$4), $rt_s(830)), var$4), $rt_s(831))) : jl_StringBuilder_toString(jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append1(jl_StringBuilder__init_(), var$5),
-            $rt_s(829)), var$4), $rt_s(830)), var$4), $rt_s(695)));
+            var$5 = var$4 != (-1) ? jl_StringBuilder_toString(jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append1(jl_StringBuilder__init_(), var$5), $rt_s(830)), var$4), $rt_s(831)), var$4), $rt_s(832))) : jl_StringBuilder_toString(jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append1(jl_StringBuilder__init_(), var$5),
+            $rt_s(830)), var$4), $rt_s(831)), var$4), $rt_s(696)));
             var$4 = var$4 + 1 | 0;
         }
-        var$5 = cbggg_ShaderProgram__init_(var$6, jl_StringBuilder_toString(jl_StringBuilder_append1(jl_StringBuilder_append1(jl_StringBuilder__init_(), var$5), $rt_s(832))));
+        var$5 = cbggg_ShaderProgram__init_(var$6, jl_StringBuilder_toString(jl_StringBuilder_append1(jl_StringBuilder_append1(jl_StringBuilder__init_(), var$5), $rt_s(833))));
         if (!cbggg_ShaderProgram_isCompiled(var$5))
-            $rt_throw(cbgu_GdxRuntimeException__init_(jl_StringBuilder_toString(jl_StringBuilder_append1(jl_StringBuilder_append1(jl_StringBuilder__init_(), $rt_s(660)), cbggg_ShaderProgram_getLog(var$5)))));
+            $rt_throw(cbgu_GdxRuntimeException__init_(jl_StringBuilder_toString(jl_StringBuilder_append1(jl_StringBuilder_append1(jl_StringBuilder__init_(), $rt_s(661)), cbggg_ShaderProgram_getLog(var$5)))));
         cbggg_ImmediateModeRenderer20__init_($defaultShader, $maxVertices, 0, 1, 0, var$5);
         $defaultShader.$ownsShader0 = 1;
         $this.$renderer = $defaultShader;
@@ -34509,14 +34504,14 @@ cbggg_ShapeRenderer_begin0 = $this => {
         return;
     }
     var$1 = new jl_IllegalStateException;
-    jl_RuntimeException__init_(var$1, $rt_s(833));
+    jl_RuntimeException__init_(var$1, $rt_s(834));
     $rt_throw(var$1);
 },
 cbggg_ShapeRenderer_begin = ($this, $type) => {
     let var$2, var$3;
     if ($this.$shapeType !== null) {
         $type = new jl_IllegalStateException;
-        jl_RuntimeException__init_($type, $rt_s(834));
+        jl_RuntimeException__init_($type, $rt_s(835));
         $rt_throw($type);
     }
     $this.$shapeType = $type;
@@ -34539,7 +34534,7 @@ cbggg_ShapeRenderer_set = ($this, $type) => {
         return;
     if (var$2 === null) {
         $type = new jl_IllegalStateException;
-        jl_RuntimeException__init_($type, $rt_s(835));
+        jl_RuntimeException__init_($type, $rt_s(836));
         $rt_throw($type);
     }
     if ($this.$autoShapeType) {
@@ -34548,7 +34543,7 @@ cbggg_ShapeRenderer_set = ($this, $type) => {
         return;
     }
     var$2 = new jl_IllegalStateException;
-    jl_RuntimeException__init_(var$2, $rt_s(836));
+    jl_RuntimeException__init_(var$2, $rt_s(837));
     $rt_throw(var$2);
 },
 cbggg_ShapeRenderer_rect0 = ($this, $x, $y, $width, $height) => {
@@ -34735,7 +34730,7 @@ cbggg_ShapeRenderer_check = ($this, $preferred, $other, $newVertices) => {
     $type = $this.$shapeType;
     if ($type === null) {
         $preferred = new jl_IllegalStateException;
-        jl_RuntimeException__init_($preferred, $rt_s(835));
+        jl_RuntimeException__init_($preferred, $rt_s(836));
         $rt_throw($preferred);
     }
     if (!($type !== $preferred && $type !== $other)) {
@@ -34755,20 +34750,20 @@ cbggg_ShapeRenderer_check = ($this, $preferred, $other, $newVertices) => {
                 $other = new jl_IllegalStateException;
                 $type = new jl_StringBuilder;
                 jl_AbstractStringBuilder__init_($type);
-                jl_AbstractStringBuilder_append($type, $rt_s(837));
+                jl_AbstractStringBuilder_append($type, $rt_s(838));
                 $preferred = jl_StringBuilder_append($type, $preferred);
-                jl_AbstractStringBuilder_append($preferred, $rt_s(838));
+                jl_AbstractStringBuilder_append($preferred, $rt_s(839));
                 jl_RuntimeException__init_($other, jl_AbstractStringBuilder_toString($preferred));
                 $rt_throw($other);
             }
             var$5 = new jl_IllegalStateException;
             $type = new jl_StringBuilder;
             jl_AbstractStringBuilder__init_($type);
-            jl_AbstractStringBuilder_append($type, $rt_s(837));
+            jl_AbstractStringBuilder_append($type, $rt_s(838));
             $preferred = jl_StringBuilder_append($type, $preferred);
-            jl_AbstractStringBuilder_append($preferred, $rt_s(839));
+            jl_AbstractStringBuilder_append($preferred, $rt_s(840));
             $preferred = jl_StringBuilder_append($preferred, $other);
-            jl_AbstractStringBuilder_append($preferred, $rt_s(838));
+            jl_AbstractStringBuilder_append($preferred, $rt_s(839));
             jl_RuntimeException__init_(var$5, jl_AbstractStringBuilder_toString($preferred));
             $rt_throw(var$5);
         }
@@ -34781,7 +34776,7 @@ cbggg_ShapeRenderer_end = $this => {
     var$1 = $this.$renderer;
     if (var$1.$numVertices) {
         cbggg_ShaderProgram_bind(var$1.$shader0);
-        cbggg_ShaderProgram_setUniformMatrix(var$1.$shader0, $rt_s(840), var$1.$projModelView);
+        cbggg_ShaderProgram_setUniformMatrix(var$1.$shader0, $rt_s(841), var$1.$projModelView);
         var$2 = 0;
         while (var$2 < var$1.$numTexCoords) {
             cbggg_ShaderProgram_setUniformi(var$1.$shader0, var$1.$shaderUniformNames.data[var$2], var$2);
@@ -34823,8 +34818,8 @@ cbggg_HdpiMode__init_ = (var_0, var_1) => {
 },
 cbggg_HdpiMode__clinit_ = () => {
     let var$1, var$2, var$3;
-    cbggg_HdpiMode_Logical = cbggg_HdpiMode__init_($rt_s(841), 0);
-    var$1 = cbggg_HdpiMode__init_($rt_s(842), 1);
+    cbggg_HdpiMode_Logical = cbggg_HdpiMode__init_($rt_s(842), 0);
+    var$1 = cbggg_HdpiMode__init_($rt_s(843), 1);
     cbggg_HdpiMode_Pixels = var$1;
     var$2 = $rt_createArray(cbggg_HdpiMode, 2);
     var$3 = var$2.data;
@@ -34868,13 +34863,13 @@ cbggg_GlyphLayout$GlyphRun_toString = $this => {
         jl_AbstractStringBuilder_append0($buffer, (cbgu_Array_get($glyphs, $i)).$id & 65535);
         $i = $i + 1 | 0;
     }
-    jl_AbstractStringBuilder_append($buffer, $rt_s(49));
+    jl_AbstractStringBuilder_append($buffer, $rt_s(50));
     jl_StringBuilder_append3($buffer, $this.$x3);
-    jl_AbstractStringBuilder_append($buffer, $rt_s(49));
+    jl_AbstractStringBuilder_append($buffer, $rt_s(50));
     jl_StringBuilder_append3($buffer, $this.$y4);
-    jl_AbstractStringBuilder_append($buffer, $rt_s(49));
+    jl_AbstractStringBuilder_append($buffer, $rt_s(50));
     jl_StringBuilder_append3($buffer, $this.$width3);
-    jl_AbstractStringBuilder_append($buffer, $rt_s(49));
+    jl_AbstractStringBuilder_append($buffer, $rt_s(50));
     jl_StringBuilder_append($buffer, $this.$wrapState);
     return jl_AbstractStringBuilder_toString($buffer);
 };
@@ -34908,11 +34903,11 @@ cbgu_FloatArray_addAll1 = ($this, $array, $offset, $length) => {
     var$4 = new jl_IllegalArgumentException;
     var$5 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$5);
-    jl_AbstractStringBuilder_append(var$5, $rt_s(843));
+    jl_AbstractStringBuilder_append(var$5, $rt_s(844));
     var$5 = jl_StringBuilder_append0(var$5, $offset);
-    jl_AbstractStringBuilder_append(var$5, $rt_s(74));
-    var$5 = jl_StringBuilder_append0(var$5, $length);
     jl_AbstractStringBuilder_append(var$5, $rt_s(75));
+    var$5 = jl_StringBuilder_append0(var$5, $length);
+    jl_AbstractStringBuilder_append(var$5, $rt_s(76));
     jl_RuntimeException__init_(var$4, jl_AbstractStringBuilder_toString(jl_StringBuilder_append0(var$5, $array.$size3)));
     $rt_throw(var$4);
 },
@@ -34933,9 +34928,9 @@ cbgu_FloatArray_get = ($this, $index) => {
     var$2 = new jl_IndexOutOfBoundsException;
     var$3 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$3);
-    jl_AbstractStringBuilder_append(var$3, $rt_s(44));
-    var$3 = jl_StringBuilder_append0(var$3, $index);
     jl_AbstractStringBuilder_append(var$3, $rt_s(45));
+    var$3 = jl_StringBuilder_append0(var$3, $index);
+    jl_AbstractStringBuilder_append(var$3, $rt_s(46));
     jl_RuntimeException__init_(var$2, jl_AbstractStringBuilder_toString(jl_StringBuilder_append0(var$3, $this.$size3)));
     $rt_throw(var$2);
 },
@@ -34946,9 +34941,9 @@ cbgu_FloatArray_removeRange = ($this, $start, $end) => {
         var$4 = new jl_IndexOutOfBoundsException;
         var$5 = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_(var$5);
-        jl_AbstractStringBuilder_append(var$5, $rt_s(76));
+        jl_AbstractStringBuilder_append(var$5, $rt_s(77));
         var$5 = jl_StringBuilder_append0(var$5, $end);
-        jl_AbstractStringBuilder_append(var$5, $rt_s(45));
+        jl_AbstractStringBuilder_append(var$5, $rt_s(46));
         jl_RuntimeException__init_(var$4, jl_AbstractStringBuilder_toString(jl_StringBuilder_append0(var$5, $this.$size3)));
         $rt_throw(var$4);
     }
@@ -34956,9 +34951,9 @@ cbgu_FloatArray_removeRange = ($this, $start, $end) => {
         var$4 = new jl_IndexOutOfBoundsException;
         var$5 = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_(var$5);
-        jl_AbstractStringBuilder_append(var$5, $rt_s(77));
-        var$5 = jl_StringBuilder_append0(var$5, $start);
         jl_AbstractStringBuilder_append(var$5, $rt_s(78));
+        var$5 = jl_StringBuilder_append0(var$5, $start);
+        jl_AbstractStringBuilder_append(var$5, $rt_s(79));
         jl_RuntimeException__init_(var$4, jl_AbstractStringBuilder_toString(jl_StringBuilder_append0(var$5, $end)));
         $rt_throw(var$4);
     }
@@ -34980,7 +34975,7 @@ cbgu_FloatArray_first = $this => {
     if ($this.$size3)
         return $this.$items0.data[0];
     var$1 = new jl_IllegalStateException;
-    jl_RuntimeException__init_(var$1, $rt_s(46));
+    jl_RuntimeException__init_(var$1, $rt_s(47));
     $rt_throw(var$1);
 },
 cbgu_FloatArray_clear = $this => {
@@ -35004,7 +34999,7 @@ cbgu_FloatArray_truncate = ($this, $newSize) => {
     var$2 = new jl_IllegalArgumentException;
     var$3 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$3);
-    jl_AbstractStringBuilder_append(var$3, $rt_s(47));
+    jl_AbstractStringBuilder_append(var$3, $rt_s(48));
     jl_RuntimeException__init_(var$2, jl_AbstractStringBuilder_toString(jl_StringBuilder_append0(var$3, $newSize)));
     $rt_throw(var$2);
 };
@@ -35132,17 +35127,17 @@ let cbggg_ImmediateModeRenderer20__init_ = ($this, $maxVertices, $hasNormals, $h
     $this.$numTexCoords = $numTexCoords;
     $this.$shader0 = $shader;
     $shader = cbgu_Array__init_();
-    cbgu_Array_add($shader, cbgg_VertexAttribute__init_(1, 3, $rt_s(655)));
+    cbgu_Array_add($shader, cbgg_VertexAttribute__init_(1, 3, $rt_s(656)));
     if ($hasNormals)
-        cbgu_Array_add($shader, cbgg_VertexAttribute__init_(8, 3, $rt_s(844)));
+        cbgu_Array_add($shader, cbgg_VertexAttribute__init_(8, 3, $rt_s(845)));
     if ($hasColors)
-        cbgu_Array_add($shader, cbgg_VertexAttribute__init_(4, 4, $rt_s(656)));
+        cbgu_Array_add($shader, cbgg_VertexAttribute__init_(4, 4, $rt_s(657)));
     $hasNormals = 0;
     while ($hasNormals < $numTexCoords) {
         var$6 = new cbgg_VertexAttribute;
         var$7 = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_(var$7);
-        jl_AbstractStringBuilder_append(var$7, $rt_s(823));
+        jl_AbstractStringBuilder_append(var$7, $rt_s(824));
         cbgg_VertexAttribute__init_0(var$6, 16, 2, jl_AbstractStringBuilder_toString(jl_StringBuilder_append0(var$7, $hasNormals)));
         cbgu_Array_add($shader, var$6);
         $hasNormals = $hasNormals + 1 | 0;
@@ -35176,7 +35171,7 @@ let cbggg_ImmediateModeRenderer20__init_ = ($this, $maxVertices, $hasNormals, $h
         $attribs = $this.$shaderUniformNames.data;
         $shader = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_($shader);
-        jl_AbstractStringBuilder_append($shader, $rt_s(845));
+        jl_AbstractStringBuilder_append($shader, $rt_s(846));
         $attribs[$i] = jl_AbstractStringBuilder_toString(jl_StringBuilder_append0($shader, $i));
         $i = $i + 1 | 0;
     }
@@ -35222,12 +35217,12 @@ let cgxgtbwa_AssetLoadImpl$6_onSuccess = ($this, $url, $result) => {
     var$4 = $result === null ? (-1) : $result.$data11.length;
     $data = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_($data);
-    jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append($data, $rt_s(227)), $ex), $rt_s(157)), $url), $rt_s(185)), var$4);
+    jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append($data, $rt_s(228)), $ex), $rt_s(157)), $url), $rt_s(185)), var$4);
     jl_AbstractStringBuilder_toString($data);
     $url = $this.$val$assetPath;
     $ex = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_($ex);
-    jl_StringBuilder_append(jl_StringBuilder_append($ex, $rt_s(846)), $url);
+    jl_StringBuilder_append(jl_StringBuilder_append($ex, $rt_s(847)), $url);
     jl_AbstractStringBuilder_toString($ex);
     $byteArray = cgxgtbwdt_TypedArrays_toByteArray($result.$data11);
     $url = $this.$val$fileHandle;
@@ -35246,8 +35241,8 @@ let cgxgtbwa_AssetLoadImpl$6_onSuccess = ($this, $url, $result) => {
             $ex = $this.$val$assetPath;
             var$4 = var$8.length;
             $data = jl_StringBuilder__init_();
-            jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append($data, $rt_s(847)), $ex), $rt_s(185)), var$4);
-            cgxgtbwa_AssetLoadImpl_log($url, $rt_s(848), jl_StringBuilder_toString($data));
+            jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append($data, $rt_s(848)), $ex), $rt_s(185)), var$4);
+            cgxgtbwa_AssetLoadImpl_log($url, $rt_s(849), jl_StringBuilder_toString($data));
             cgxgtbwf_FileDB$1_write(var$7, $byteArray);
             break a;
         } catch ($$e) {
@@ -35258,13 +35253,13 @@ let cgxgtbwa_AssetLoadImpl$6_onSuccess = ($this, $url, $result) => {
                 $data = $this.$val$assetPath;
                 var$10 = jl_String_valueOf($ex);
                 $url = jl_StringBuilder__init_();
-                jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append($url, $rt_s(849)), $data), $rt_s(176)), var$10);
-                cgxgtbwa_AssetLoadImpl_log(var$9, $rt_s(848), jl_StringBuilder_toString($url));
+                jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append($url, $rt_s(850)), $data), $rt_s(176)), var$10);
+                cgxgtbwa_AssetLoadImpl_log(var$9, $rt_s(849), jl_StringBuilder_toString($url));
                 var$11 = new cbgu_GdxRuntimeException;
                 var$9 = jl_String_valueOf($this.$val$fileHandle);
                 $url = jl_String_valueOf(cgxgtbw_WebFileHandle_type($this.$val$fileHandle));
                 $result = jl_StringBuilder__init_();
-                jl_StringBuilder_append4(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append($result, $rt_s(850)), var$9), $rt_s(764)), $url), 41);
+                jl_StringBuilder_append4(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append($result, $rt_s(851)), var$9), $rt_s(765)), $url), 41);
                 cbgu_GdxRuntimeException__init_1(var$11, jl_StringBuilder_toString($result), $ex);
                 $rt_throw(var$11);
             } else{
@@ -35273,7 +35268,7 @@ let cgxgtbwa_AssetLoadImpl$6_onSuccess = ($this, $url, $result) => {
                 $result = $this.$val$assetPath;
                 $ex = new jl_StringBuilder;
                 jl_AbstractStringBuilder__init_($ex);
-                jl_StringBuilder_append(jl_StringBuilder_append($ex, $rt_s(851)), $result);
+                jl_StringBuilder_append(jl_StringBuilder_append($ex, $rt_s(852)), $result);
                 jl_AbstractStringBuilder_toString($ex);
                 $rt_throw($url);
             }
@@ -35283,7 +35278,7 @@ let cgxgtbwa_AssetLoadImpl$6_onSuccess = ($this, $url, $result) => {
     $url = $this.$val$assetPath;
     $result = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_($result);
-    jl_StringBuilder_append(jl_StringBuilder_append($result, $rt_s(851)), $url);
+    jl_StringBuilder_append(jl_StringBuilder_append($result, $rt_s(852)), $url);
     jl_AbstractStringBuilder_toString($result);
     $url = $this.$val$listener1;
     if ($url !== null) {
@@ -35294,7 +35289,7 @@ let cgxgtbwa_AssetLoadImpl$6_onSuccess = ($this, $url, $result) => {
         $ex = $url.$assetLoader;
         $result = new cgxgtbw_WebPreloadApplicationListener$2;
         $result.$this$012 = $url;
-        cgxgtbwa_AssetLoadImpl_preloadManifest($ex, $rt_s(852), $rt_wrapArray(jl_String, [$rt_s(853), $rt_s(854), $rt_s(855), $rt_s(856), $rt_s(857), $rt_s(858), $rt_s(859), $rt_s(860), $rt_s(861), $rt_s(862), $rt_s(863), $rt_s(864), $rt_s(865), $rt_s(866), $rt_s(867)]), $result);
+        cgxgtbwa_AssetLoadImpl_preloadManifest($ex, $rt_s(853), $rt_wrapArray(jl_String, [$rt_s(854), $rt_s(855), $rt_s(856), $rt_s(857), $rt_s(858), $rt_s(859), $rt_s(860), $rt_s(861), $rt_s(862), $rt_s(863), $rt_s(864), $rt_s(865), $rt_s(866), $rt_s(867), $rt_s(868)]), $result);
     }
     cgxgtbwa_AssetLoadImpl_downloadMultiAssets($this.$this$0);
 };
@@ -35395,9 +35390,9 @@ cbggg_ShapeRenderer$ShapeType__init_ = (var_0, var_1, var_2) => {
 },
 cbggg_ShapeRenderer$ShapeType__clinit_ = () => {
     let var$1, var$2, var$3;
-    cbggg_ShapeRenderer$ShapeType_Point = cbggg_ShapeRenderer$ShapeType__init_($rt_s(868), 0, 0);
-    cbggg_ShapeRenderer$ShapeType_Line = cbggg_ShapeRenderer$ShapeType__init_($rt_s(869), 1, 1);
-    var$1 = cbggg_ShapeRenderer$ShapeType__init_($rt_s(870), 2, 4);
+    cbggg_ShapeRenderer$ShapeType_Point = cbggg_ShapeRenderer$ShapeType__init_($rt_s(869), 0, 0);
+    cbggg_ShapeRenderer$ShapeType_Line = cbggg_ShapeRenderer$ShapeType__init_($rt_s(870), 1, 1);
+    var$1 = cbggg_ShapeRenderer$ShapeType__init_($rt_s(871), 2, 4);
     cbggg_ShapeRenderer$ShapeType_Filled = var$1;
     var$2 = $rt_createArray(cbggg_ShapeRenderer$ShapeType, 3);
     var$3 = var$2.data;
@@ -35422,7 +35417,7 @@ let cgxgtbwa_AssetDownloadImpl$1_onFailure = ($this, $url) => {
         var$2 = jl_System_err();
         var$3 = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_(var$3);
-        jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(871)), $url);
+        jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(872)), $url);
         var$3 = jl_AbstractStringBuilder_toString(var$3);
         otcic_JsConsolePrintStream_println(var$2, var$3);
     }
@@ -35434,12 +35429,12 @@ let cgxgtbwa_AssetDownloadImpl$1_onFailure = ($this, $url) => {
         var$3 = var$2.$val$assetPath;
         var$4 = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_(var$4);
-        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(227)), var$3), $rt_s(157)), $url);
+        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(228)), var$3), $rt_s(157)), $url);
         jl_AbstractStringBuilder_toString(var$4);
         $url = var$2.$val$assetPath;
         var$3 = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_(var$3);
-        jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(872)), $url);
+        jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(873)), $url);
         jl_AbstractStringBuilder_toString(var$3);
         cgxgtbwa_AssetLoadImpl_downloadMultiAssets(var$2.$this$0);
     }
@@ -35450,13 +35445,13 @@ cgxgtbwa_AssetDownloadImpl$1_onSuccess = ($this, var$1, var$2) => {
     var$3 = var$2 === null ? 0 : 1;
     var$4 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$4);
-    jl_StringBuilder_append2(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(186)), var$1), $rt_s(873)), var$3);
+    jl_StringBuilder_append2(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(186)), var$1), $rt_s(874)), var$3);
     jl_AbstractStringBuilder_toString(var$4);
     if ($this.$this$09.$showLogs) {
         var$5 = jl_System_out();
         var$6 = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_(var$6);
-        jl_StringBuilder_append(jl_StringBuilder_append(var$6, $rt_s(874)), var$1);
+        jl_StringBuilder_append(jl_StringBuilder_append(var$6, $rt_s(875)), var$1);
         var$4 = jl_AbstractStringBuilder_toString(var$6);
         otcic_JsConsolePrintStream_println(var$5, var$4);
     }
@@ -35509,9 +35504,9 @@ cbggg_GlyphLayout$WrapState__init_ = (var_0, var_1) => {
 },
 cbggg_GlyphLayout$WrapState__clinit_ = () => {
     let var$1, var$2, var$3;
-    cbggg_GlyphLayout$WrapState_notWrapped = cbggg_GlyphLayout$WrapState__init_($rt_s(875), 0);
-    cbggg_GlyphLayout$WrapState_wrapped = cbggg_GlyphLayout$WrapState__init_($rt_s(876), 1);
-    var$1 = cbggg_GlyphLayout$WrapState__init_($rt_s(877), 2);
+    cbggg_GlyphLayout$WrapState_notWrapped = cbggg_GlyphLayout$WrapState__init_($rt_s(876), 0);
+    cbggg_GlyphLayout$WrapState_wrapped = cbggg_GlyphLayout$WrapState__init_($rt_s(877), 1);
+    var$1 = cbggg_GlyphLayout$WrapState__init_($rt_s(878), 2);
     cbggg_GlyphLayout$WrapState_lastWrapped = var$1;
     var$2 = $rt_createArray(cbggg_GlyphLayout$WrapState, 3);
     var$3 = var$2.data;
@@ -35537,41 +35532,41 @@ cbgg_Colors_reset = () => {
     }
     var$2 = cbgg_Colors_map;
     cbgg_Color_$callClinit();
-    cbgu_ObjectMap_put(var$2, $rt_s(878), cbgg_Color_CLEAR);
-    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(879), cbgg_Color_CLEAR_WHITE);
-    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(880), cbgg_Color_BLACK);
-    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(881), cbgg_Color_WHITE);
-    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(882), cbgg_Color_LIGHT_GRAY);
-    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(883), cbgg_Color_GRAY);
-    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(884), cbgg_Color_DARK_GRAY);
-    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(885), cbgg_Color_BLUE);
-    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(886), cbgg_Color_NAVY);
-    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(887), cbgg_Color_ROYAL);
-    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(888), cbgg_Color_SLATE);
-    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(889), cbgg_Color_SKY);
-    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(890), cbgg_Color_CYAN);
-    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(891), cbgg_Color_TEAL);
-    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(892), cbgg_Color_GREEN);
-    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(893), cbgg_Color_CHARTREUSE);
-    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(894), cbgg_Color_LIME);
-    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(895), cbgg_Color_FOREST);
-    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(896), cbgg_Color_OLIVE);
-    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(897), cbgg_Color_YELLOW);
-    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(898), cbgg_Color_GOLD);
-    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(899), cbgg_Color_GOLDENROD);
+    cbgu_ObjectMap_put(var$2, $rt_s(879), cbgg_Color_CLEAR);
+    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(880), cbgg_Color_CLEAR_WHITE);
+    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(881), cbgg_Color_BLACK);
+    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(882), cbgg_Color_WHITE);
+    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(883), cbgg_Color_LIGHT_GRAY);
+    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(884), cbgg_Color_GRAY);
+    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(885), cbgg_Color_DARK_GRAY);
+    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(886), cbgg_Color_BLUE);
+    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(887), cbgg_Color_NAVY);
+    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(888), cbgg_Color_ROYAL);
+    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(889), cbgg_Color_SLATE);
+    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(890), cbgg_Color_SKY);
+    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(891), cbgg_Color_CYAN);
+    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(892), cbgg_Color_TEAL);
+    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(893), cbgg_Color_GREEN);
+    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(894), cbgg_Color_CHARTREUSE);
+    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(895), cbgg_Color_LIME);
+    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(896), cbgg_Color_FOREST);
+    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(897), cbgg_Color_OLIVE);
+    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(898), cbgg_Color_YELLOW);
+    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(899), cbgg_Color_GOLD);
+    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(900), cbgg_Color_GOLDENROD);
     cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(125), cbgg_Color_ORANGE);
-    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(900), cbgg_Color_BROWN);
-    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(901), cbgg_Color_TAN);
-    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(902), cbgg_Color_FIREBRICK);
-    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(903), cbgg_Color_RED);
-    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(904), cbgg_Color_SCARLET);
-    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(905), cbgg_Color_CORAL);
-    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(906), cbgg_Color_SALMON);
-    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(907), cbgg_Color_PINK);
-    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(908), cbgg_Color_MAGENTA);
-    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(909), cbgg_Color_PURPLE);
-    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(910), cbgg_Color_VIOLET);
-    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(911), cbgg_Color_MAROON);
+    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(901), cbgg_Color_BROWN);
+    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(902), cbgg_Color_TAN);
+    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(903), cbgg_Color_FIREBRICK);
+    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(904), cbgg_Color_RED);
+    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(905), cbgg_Color_SCARLET);
+    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(906), cbgg_Color_CORAL);
+    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(907), cbgg_Color_SALMON);
+    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(908), cbgg_Color_PINK);
+    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(909), cbgg_Color_MAGENTA);
+    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(910), cbgg_Color_PURPLE);
+    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(911), cbgg_Color_VIOLET);
+    cbgu_ObjectMap_put(cbgg_Colors_map, $rt_s(912), cbgg_Color_MAROON);
 },
 cbgg_Colors__clinit_ = () => {
     cbgg_Colors_map = cbgu_ObjectMap__init_();
@@ -35723,7 +35718,7 @@ let cgxgtbwa_AssetDownloadImpl$loadBinaryInternally$lambda$_4_4_handleEvent$expo
     else if (var$4.readyState == 4) {
         var$1 = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_(var$1);
-        jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$1, $rt_s(912)), var$3), $rt_s(162)), var$5);
+        jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$1, $rt_s(913)), var$3), $rt_s(162)), var$5);
         jl_AbstractStringBuilder_toString(var$1);
     }
 },
@@ -35768,7 +35763,7 @@ let otja_XMLHttpRequest$onComplete$lambda$_23_0_handleEvent$exported$0 = (var$1,
         var$10 = var$4.status;
         var$1 = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_(var$1);
-        jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$1, $rt_s(186)), var$3), $rt_s(178)), var$9), $rt_s(913)), var$10), $rt_s(162)), var$5);
+        jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$1, $rt_s(186)), var$3), $rt_s(178)), var$9), $rt_s(914)), var$10), $rt_s(162)), var$5);
         jl_AbstractStringBuilder_toString(var$1);
         if (cgxgtbwa_AssetDownloadImpl_trySettle(var$2, var$6))
             cgxgtbwa_AssetDownloadImpl_handleTerminalStatus(var$2, var$7, var$3, var$8, var$5, var$4);
@@ -35790,7 +35785,7 @@ let cgxgtbwa_AssetDownloadImpl$setOnProgress$lambda$_8_0_handleEvent$exported$0 
     var$6 = var$5 <= 0 ? (-1.0) : var$4 / var$5;
     var$2 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$2);
-    var$3 = jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(186)), var$3), $rt_s(914)), var$4), $rt_s(915)), var$5), $rt_s(916));
+    var$3 = jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(186)), var$3), $rt_s(915)), var$4), $rt_s(916)), var$5), $rt_s(917));
     var$7 = var$3.$length1;
     jl_AbstractStringBuilder_insert2(var$3, var$7, var$6);
     jl_AbstractStringBuilder_toString(var$2);
@@ -35799,7 +35794,7 @@ let cgxgtbwa_AssetDownloadImpl$setOnProgress$lambda$_8_0_handleEvent$exported$0 
         var$2 = var$1.$val$url0;
         var$3 = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_(var$3);
-        jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(186)), var$2), $rt_s(914)), var$4), $rt_s(915)), var$5);
+        jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(186)), var$2), $rt_s(915)), var$4), $rt_s(916)), var$5);
         jl_AbstractStringBuilder_toString(var$3);
     }
 };
@@ -35843,7 +35838,7 @@ let cgxgtbwft_LocalDBStorage$removeFile$lambda$_3_0_handleEvent$exported$0 = var
     var$2 = jl_System_err();
     var$3 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$3);
-    jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(917)), var$1);
+    jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(918)), var$1);
     var$1 = jl_AbstractStringBuilder_toString(var$3);
     otcic_JsConsolePrintStream_println(var$2, var$1);
 },
@@ -35884,7 +35879,7 @@ let jnc_CharsetEncoder_onMalformedInput = ($this, $newAction) => {
         return $this;
     }
     var$2 = new jl_IllegalArgumentException;
-    jl_RuntimeException__init_(var$2, $rt_s(918));
+    jl_RuntimeException__init_(var$2, $rt_s(919));
     $rt_throw(var$2);
 },
 jnc_CharsetEncoder_onUnmappableCharacter = ($this, $newAction) => {
@@ -35894,7 +35889,7 @@ jnc_CharsetEncoder_onUnmappableCharacter = ($this, $newAction) => {
         return $this;
     }
     var$2 = new jl_IllegalArgumentException;
-    jl_RuntimeException__init_(var$2, $rt_s(918));
+    jl_RuntimeException__init_(var$2, $rt_s(919));
     $rt_throw(var$2);
 },
 jnc_CharsetEncoder_encode = ($this, $in, $out, $endOfInput) => {
@@ -36015,7 +36010,7 @@ let jnc_MalformedInputException_getMessage = $this => {
     var$1 = $this.$length5;
     var$2 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$2);
-    jl_StringBuilder_append0(jl_StringBuilder_append(var$2, $rt_s(919)), var$1);
+    jl_StringBuilder_append0(jl_StringBuilder_append(var$2, $rt_s(920)), var$1);
     return jl_AbstractStringBuilder_toString(var$2);
 };
 function jnc_UnmappableCharacterException() {
@@ -36027,7 +36022,7 @@ let jnc_UnmappableCharacterException_getMessage = $this => {
     var$1 = $this.$length4;
     var$2 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$2);
-    jl_StringBuilder_append0(jl_StringBuilder_append(var$2, $rt_s(920)), var$1);
+    jl_StringBuilder_append0(jl_StringBuilder_append(var$2, $rt_s(921)), var$1);
     return jl_AbstractStringBuilder_toString(var$2);
 },
 otji_JSWrapper$JSTransparentInt = $rt_classWithoutFields(),
@@ -36797,8 +36792,6 @@ cbgss_Actor$_clinit_$lambda$_109_3, 0, jl_Object, [cbgu_DefaultPool$PoolSupplier
 cgxgtbwu_WebNavigator, 0, jl_Object, [], 1, 0, 0, 0,
 cbgm_Vector3, 0, jl_Object, [ji_Serializable, cbgm_Vector], 1, 0, () => cbgm_Vector3_$callClinit(), 0,
 cgxgtbw_WebApplicationConfiguration, 0, jl_Object, [], 1, 0, 0, 0,
-cgxgtbwu_WebBaseUrlProvider, 0, jl_Object, [], 1537, 0, 0, 0,
-czct_WebLauncher$main$lambda$_1_0, 0, jl_Object, [cgxgtbwu_WebBaseUrlProvider], 1, 0, 0, ["$getBaseUrl", $rt_wrapFunction0(czct_WebLauncher$main$lambda$_1_0_getBaseUrl)],
 cbg_Application, 0, jl_Object, [], 1537, 0, 0, 0,
 cgxgtbw_WebApplication, "WebApplication", 6, jl_Object, [cbg_Application], 1, 0, () => cgxgtbw_WebApplication_$callClinit(), 0,
 cbg_ApplicationListener, 0, jl_Object, [], 1537, 0, 0, 0,
@@ -36809,10 +36802,11 @@ jl_String$_clinit_$lambda$_118_0, 0, jl_Object, [ju_Comparator], 1, 0, 0, 0,
 jl_Character, 0, jl_Object, [jl_Comparable], 1, 0, () => jl_Character_$callClinit(), 0,
 cbgu_IntArray, "IntArray", 14, jl_Object, [], 1, 0, 0, ["$hashCode", $rt_wrapFunction0(cbgu_IntArray_hashCode), "$equals", $rt_wrapFunction1(cbgu_IntArray_equals), "$toString", $rt_wrapFunction0(cbgu_IntArray_toString)],
 cbgu_ArraySupplier, 0, jl_Object, [], 1537, 0, () => cbgu_ArraySupplier_$callClinit(), 0,
-cgxgtbwu_WebDefaultBaseUrlProvider, 0, jl_Object, [cgxgtbwu_WebBaseUrlProvider], 1, 0, 0, ["$getBaseUrl", $rt_wrapFunction0(cgxgtbwu_WebDefaultBaseUrlProvider_getBaseUrl)],
-jur_RandomGenerator, 0, jl_Object, [], 1537, 0, 0, 0]);
-$rt_metadata([ju_Random, 0, jl_Object, [jur_RandomGenerator, ji_Serializable], 1, 0, 0, ["$setSeed", $rt_wrapFunction1(ju_Random_setSeed)],
-ju_Map, 0, jl_Object, [], 1537, 0, 0, 0,
+cgxgtbwu_WebBaseUrlProvider, 0, jl_Object, [], 1537, 0, 0, 0,
+cgxgtbwu_WebDefaultBaseUrlProvider, 0, jl_Object, [cgxgtbwu_WebBaseUrlProvider], 1, 0, 0, 0,
+jur_RandomGenerator, 0, jl_Object, [], 1537, 0, 0, 0,
+ju_Random, 0, jl_Object, [jur_RandomGenerator, ji_Serializable], 1, 0, 0, ["$setSeed", $rt_wrapFunction1(ju_Random_setSeed)]]);
+$rt_metadata([ju_Map, 0, jl_Object, [], 1537, 0, 0, 0,
 ju_AbstractMap, 0, jl_Object, [ju_Map], 1025, 0, 0, ["$put", $rt_wrapFunction2(ju_AbstractMap_put)],
 jl_Cloneable, 0, jl_Object, [], 1537, 0, 0, 0,
 ju_EnumMap, 0, ju_AbstractMap, [ji_Serializable, jl_Cloneable], 1, 0, 0, 0,
@@ -36860,9 +36854,9 @@ cbg_Graphics, 0, jl_Object, [], 1537, 0, 0, 0,
 cgxgtbw_WebGraphics, 0, jl_Object, [cbg_Graphics], 1025, 0, 0, 0,
 cbg_Input, 0, jl_Object, [], 1537, 0, 0, 0,
 cbg_AbstractInput, 0, jl_Object, [cbg_Input], 1025, 0, 0, 0,
-otjde_EventListener, 0, jl_Object, [otj_JSObject], 1537, 0, 0, 0]);
-$rt_metadata([cgxgtbw_WebInput, "WebInput", 6, cbg_AbstractInput, [otjde_EventListener], 1, 0, 0, 0,
-cbg_Files, 0, jl_Object, [], 1537, 0, 0, 0,
+otjde_EventListener, 0, jl_Object, [otj_JSObject], 1537, 0, 0, 0,
+cgxgtbw_WebInput, "WebInput", 6, cbg_AbstractInput, [otjde_EventListener], 1, 0, 0, 0]);
+$rt_metadata([cbg_Files, 0, jl_Object, [], 1537, 0, 0, 0,
 cgxgtbw_WebFiles, 0, jl_Object, [cbg_Files], 1, 0, 0, 0,
 cbg_Net, 0, jl_Object, [], 1537, 0, 0, 0,
 cgxgtbw_WebNet, 0, jl_Object, [cbg_Net], 1, 0, 0, 0,
@@ -36910,9 +36904,9 @@ ju_Hashtable$2, 0, jl_Object, [ju_Iterator], 0, 0, 0, 0,
 jl_IllegalStateException, "IllegalStateException", 33, jl_RuntimeException, [], 1, [0,0,0], 0, 0,
 otrfm_AbstractInMemoryVirtualFile, 0, jl_Object, [], 1025, 0, 0, 0,
 otrfm_InMemoryVirtualDirectory, 0, otrfm_AbstractInMemoryVirtualFile, [], 1, 0, 0, 0,
-ju_Map$Entry, 0, jl_Object, [], 1537, 0, 0, 0]);
-$rt_metadata([ju_MapEntry, 0, jl_Object, [ju_Map$Entry, jl_Cloneable], 0, 0, 0, 0,
-ju_Hashtable$Entry, 0, ju_MapEntry, [], 0, 0, 0, 0,
+ju_Map$Entry, 0, jl_Object, [], 1537, 0, 0, 0,
+ju_MapEntry, 0, jl_Object, [ju_Map$Entry, jl_Cloneable], 0, 0, 0, 0]);
+$rt_metadata([ju_Hashtable$Entry, 0, ju_MapEntry, [], 0, 0, 0, 0,
 ju_SequencedMap, 0, jl_Object, [ju_Map], 1537, 0, 0, 0,
 ju_LinkedHashMap, 0, ju_HashMap, [ju_SequencedMap], 1, 0, 0, ["$newElementArray", $rt_wrapFunction1(ju_LinkedHashMap_newElementArray), "$put", $rt_wrapFunction2(ju_LinkedHashMap_put)],
 otjc_JSObjects, 0, jl_Object, [], 17, 0, 0, 0,
@@ -36980,9 +36974,9 @@ ji_Closeable, 0, jl_Object, [jl_AutoCloseable], 1537, 0, 0, 0,
 ji_Flushable, 0, jl_Object, [], 1537, 0, 0, 0,
 ji_OutputStream, 0, jl_Object, [ji_Closeable, ji_Flushable], 1025, 0, 0, 0,
 ji_FilterOutputStream, 0, ji_OutputStream, [], 1, 0, 0, 0,
-ji_PrintStream, 0, ji_FilterOutputStream, [jl_Appendable], 1, 0, 0, 0]);
-$rt_metadata([otcic_JsConsolePrintStream, 0, ji_PrintStream, [], 1025, 0, 0, 0,
-otcic_JSStderrPrintStream, 0, otcic_JsConsolePrintStream, [], 1, 0, 0, ["$print", $rt_wrapFunction1(otcic_JSStderrPrintStream_print)],
+ji_PrintStream, 0, ji_FilterOutputStream, [jl_Appendable], 1, 0, 0, 0,
+otcic_JsConsolePrintStream, 0, ji_PrintStream, [], 1025, 0, 0, 0]);
+$rt_metadata([otcic_JSStderrPrintStream, 0, otcic_JsConsolePrintStream, [], 1, 0, 0, ["$print", $rt_wrapFunction1(otcic_JSStderrPrintStream_print)],
 cgxgtbw_WebGL20$CustomIntMap, 0, jl_Object, [otj_JSObject], 0, 0, 0, 0,
 cbggg_GLVersion$Type, 0, jl_Enum, [], 65553, 0, () => cbggg_GLVersion$Type_$callClinit(), 0,
 jl_Thread$UncaughtExceptionHandler, 0, jl_Object, [], 1537, 0, 0, 0,
@@ -37031,9 +37025,9 @@ jur_QuantifierSet, 0, jur_AbstractSet, [], 1024, 0, 0, ["$first1", $rt_wrapFunct
 jur_LeafQuantifierSet, "LeafQuantifierSet", 29, jur_QuantifierSet, [], 0, 0, 0, ["$matches", $rt_wrapFunction3(jur_LeafQuantifierSet_matches), "$getName", $rt_wrapFunction0(jur_LeafQuantifierSet_getName)],
 jur_CompositeQuantifierSet, "CompositeQuantifierSet", 29, jur_LeafQuantifierSet, [], 0, 0, 0, ["$matches", $rt_wrapFunction3(jur_CompositeQuantifierSet_matches), "$getName", $rt_wrapFunction0(jur_CompositeQuantifierSet_getName)],
 jur_GroupQuantifierSet, "GroupQuantifierSet", 29, jur_QuantifierSet, [], 0, 0, 0, ["$matches", $rt_wrapFunction3(jur_GroupQuantifierSet_matches), "$getName", $rt_wrapFunction0(jur_GroupQuantifierSet_getName)],
-jur_AltQuantifierSet, "AltQuantifierSet", 29, jur_LeafQuantifierSet, [], 0, 0, 0, ["$matches", $rt_wrapFunction3(jur_AltQuantifierSet_matches), "$setNext", $rt_wrapFunction1(jur_AltQuantifierSet_setNext)]]);
-$rt_metadata([jur_UnifiedQuantifierSet, "UnifiedQuantifierSet", 29, jur_LeafQuantifierSet, [], 0, 0, 0, ["$matches", $rt_wrapFunction3(jur_UnifiedQuantifierSet_matches), "$find1", $rt_wrapFunction3(jur_UnifiedQuantifierSet_find)],
-ju_Collections$13, 0, ju_AbstractMap, [], 0, 0, 0, 0,
+jur_AltQuantifierSet, "AltQuantifierSet", 29, jur_LeafQuantifierSet, [], 0, 0, 0, ["$matches", $rt_wrapFunction3(jur_AltQuantifierSet_matches), "$setNext", $rt_wrapFunction1(jur_AltQuantifierSet_setNext)],
+jur_UnifiedQuantifierSet, "UnifiedQuantifierSet", 29, jur_LeafQuantifierSet, [], 0, 0, 0, ["$matches", $rt_wrapFunction3(jur_UnifiedQuantifierSet_matches), "$find1", $rt_wrapFunction3(jur_UnifiedQuantifierSet_find)]]);
+$rt_metadata([ju_Collections$13, 0, ju_AbstractMap, [], 0, 0, 0, 0,
 jur_AbstractCharClass$PredefinedCharacterClasses, 0, jl_Object, [], 16, 0, () => jur_AbstractCharClass$PredefinedCharacterClasses_$callClinit(), 0,
 jur_AbstractCharClass$LazyCharClass, 0, jl_Object, [], 1024, 0, 0, 0,
 jur_Quantifier, "Quantifier", 29, jur_SpecialToken, [jl_Cloneable], 0, 0, 0, ["$toString", $rt_wrapFunction0(jur_Quantifier_toString)],
@@ -37081,9 +37075,9 @@ jur_DotSet, "DotSet", 29, jur_JointSet, [], 16, 0, 0, ["$matches", $rt_wrapFunct
 jur_UEOLSet, "UEOLSet", 29, jur_AbstractSet, [], 16, 0, 0, ["$matches", $rt_wrapFunction3(jur_UEOLSet_matches), "$hasConsumed", $rt_wrapFunction1(jur_UEOLSet_hasConsumed), "$getName", $rt_wrapFunction0(jur_UEOLSet_getName)],
 jur_UMultiLineEOLSet, "UMultiLineEOLSet", 29, jur_AbstractSet, [], 0, 0, 0, ["$matches", $rt_wrapFunction3(jur_UMultiLineEOLSet_matches), "$hasConsumed", $rt_wrapFunction1(jur_UMultiLineEOLSet_hasConsumed), "$getName", $rt_wrapFunction0(jur_UMultiLineEOLSet_getName)],
 jur_MultiLineEOLSet, "MultiLineEOLSet", 29, jur_AbstractSet, [], 0, 0, 0, ["$matches", $rt_wrapFunction3(jur_MultiLineEOLSet_matches), "$hasConsumed", $rt_wrapFunction1(jur_MultiLineEOLSet_hasConsumed), "$getName", $rt_wrapFunction0(jur_MultiLineEOLSet_getName)],
-jur_CIBackReferenceSet, "CIBackReferenceSet", 29, jur_JointSet, [], 0, 0, 0, ["$matches", $rt_wrapFunction3(jur_CIBackReferenceSet_matches), "$setNext", $rt_wrapFunction1(jur_CIBackReferenceSet_setNext), "$getName", $rt_wrapFunction0(jur_CIBackReferenceSet_getName), "$hasConsumed", $rt_wrapFunction1(jur_CIBackReferenceSet_hasConsumed)]]);
-$rt_metadata([jur_BackReferenceSet, "BackReferenceSet", 29, jur_CIBackReferenceSet, [], 0, 0, 0, ["$matches", $rt_wrapFunction3(jur_BackReferenceSet_matches), "$find1", $rt_wrapFunction3(jur_BackReferenceSet_find), "$findBack", $rt_wrapFunction4(jur_BackReferenceSet_findBack), "$first1", $rt_wrapFunction1(jur_BackReferenceSet_first), "$getName", $rt_wrapFunction0(jur_BackReferenceSet_getName)],
-jur_UCIBackReferenceSet, "UCIBackReferenceSet", 29, jur_CIBackReferenceSet, [], 0, 0, 0, ["$matches", $rt_wrapFunction3(jur_UCIBackReferenceSet_matches), "$getName", $rt_wrapFunction0(jur_UCIBackReferenceSet_getName)],
+jur_CIBackReferenceSet, "CIBackReferenceSet", 29, jur_JointSet, [], 0, 0, 0, ["$matches", $rt_wrapFunction3(jur_CIBackReferenceSet_matches), "$setNext", $rt_wrapFunction1(jur_CIBackReferenceSet_setNext), "$getName", $rt_wrapFunction0(jur_CIBackReferenceSet_getName), "$hasConsumed", $rt_wrapFunction1(jur_CIBackReferenceSet_hasConsumed)],
+jur_BackReferenceSet, "BackReferenceSet", 29, jur_CIBackReferenceSet, [], 0, 0, 0, ["$matches", $rt_wrapFunction3(jur_BackReferenceSet_matches), "$find1", $rt_wrapFunction3(jur_BackReferenceSet_find), "$findBack", $rt_wrapFunction4(jur_BackReferenceSet_findBack), "$first1", $rt_wrapFunction1(jur_BackReferenceSet_first), "$getName", $rt_wrapFunction0(jur_BackReferenceSet_getName)]]);
+$rt_metadata([jur_UCIBackReferenceSet, "UCIBackReferenceSet", 29, jur_CIBackReferenceSet, [], 0, 0, 0, ["$matches", $rt_wrapFunction3(jur_UCIBackReferenceSet_matches), "$getName", $rt_wrapFunction0(jur_UCIBackReferenceSet_getName)],
 jl_StringBuffer, 0, jl_AbstractStringBuilder, [jl_Appendable], 1, 0, 0, ["$insert2", $rt_wrapFunction4(jl_StringBuffer_insert0), "$append5", $rt_wrapFunction3(jl_StringBuffer_append0), "$ensureCapacity", $rt_wrapFunction1(jl_StringBuffer_ensureCapacity), "$insert1", $rt_wrapFunction2(jl_StringBuffer_insert1), "$insert", $rt_wrapFunction2(jl_StringBuffer_insert)],
 jur_SequenceSet, "SequenceSet", 29, jur_LeafSet, [], 0, 0, 0, ["$accepts", $rt_wrapFunction2(jur_SequenceSet_accepts), "$find1", $rt_wrapFunction3(jur_SequenceSet_find), "$findBack", $rt_wrapFunction4(jur_SequenceSet_findBack), "$getName", $rt_wrapFunction0(jur_SequenceSet_getName), "$first1", $rt_wrapFunction1(jur_SequenceSet_first)],
 jur_UCISequenceSet, "UCISequenceSet", 29, jur_LeafSet, [], 0, 0, 0, ["$accepts", $rt_wrapFunction2(jur_UCISequenceSet_accepts), "$getName", $rt_wrapFunction0(jur_UCISequenceSet_getName)],
@@ -37131,9 +37125,9 @@ jur_AbstractCharClass$LazyJavaJavaIdentifierStart, 0, jur_AbstractCharClass$Lazy
 jur_AbstractCharClass$LazyJavaLetter, 0, jur_AbstractCharClass$LazyCharClass, [], 0, 0, 0, ["$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyJavaLetter_computeValue)],
 jur_AbstractCharClass$LazyJavaLetterOrDigit, 0, jur_AbstractCharClass$LazyCharClass, [], 0, 0, 0, ["$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyJavaLetterOrDigit_computeValue)],
 jur_AbstractCharClass$LazyJavaSpaceChar, 0, jur_AbstractCharClass$LazyCharClass, [], 0, 0, 0, ["$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyJavaSpaceChar_computeValue)],
-jur_AbstractCharClass$LazyJavaTitleCase, 0, jur_AbstractCharClass$LazyCharClass, [], 0, 0, 0, ["$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyJavaTitleCase_computeValue)]]);
-$rt_metadata([jur_AbstractCharClass$LazyJavaUnicodeIdentifierPart, 0, jur_AbstractCharClass$LazyCharClass, [], 0, 0, 0, ["$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyJavaUnicodeIdentifierPart_computeValue)],
-jur_AbstractCharClass$LazyJavaUnicodeIdentifierStart, 0, jur_AbstractCharClass$LazyCharClass, [], 0, 0, 0, ["$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyJavaUnicodeIdentifierStart_computeValue)],
+jur_AbstractCharClass$LazyJavaTitleCase, 0, jur_AbstractCharClass$LazyCharClass, [], 0, 0, 0, ["$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyJavaTitleCase_computeValue)],
+jur_AbstractCharClass$LazyJavaUnicodeIdentifierPart, 0, jur_AbstractCharClass$LazyCharClass, [], 0, 0, 0, ["$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyJavaUnicodeIdentifierPart_computeValue)]]);
+$rt_metadata([jur_AbstractCharClass$LazyJavaUnicodeIdentifierStart, 0, jur_AbstractCharClass$LazyCharClass, [], 0, 0, 0, ["$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyJavaUnicodeIdentifierStart_computeValue)],
 jur_AbstractCharClass$LazyWord, 0, jur_AbstractCharClass$LazyCharClass, [], 0, 0, 0, ["$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyWord_computeValue)],
 jur_AbstractCharClass$LazyNonWord, 0, jur_AbstractCharClass$LazyWord, [], 0, 0, 0, ["$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyNonWord_computeValue)],
 jur_AbstractCharClass$LazyNonSpace, 0, jur_AbstractCharClass$LazySpace, [], 0, 0, 0, ["$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyNonSpace_computeValue)],
@@ -37181,9 +37175,9 @@ cgxgtbwa_AssetLoadImpl$downloadDroppedFile$lambda$_3_0, "AssetLoadImpl$downloadD
 cgxgtbwa_AssetLoadImpl$downloadDroppedFile$lambda$_3_1, "AssetLoadImpl$downloadDroppedFile$lambda$_3_1", 7, jl_Object, [otjf_JSMapping], 1, 0, 0, 0,
 otjf_JSSupplier, 0, jl_Object, [otj_JSObject], 1537, 0, 0, 0,
 cgxgtbwa_AssetLoadImpl$downloadDroppedFile$lambda$_3_2, "AssetLoadImpl$downloadDroppedFile$lambda$_3_2", 7, jl_Object, [otjf_JSSupplier], 1, 0, 0, 0,
-cgxgtbwdt_TypedArrays, 0, jl_Object, [], 1, 0, 0, 0]);
-$rt_metadata([cgxgtbw_WebWindowListener, 0, jl_Object, [], 1537, 0, 0, 0,
-otjc_JSPromise$Executor, 0, jl_Object, [otj_JSObject], 1537, 0, 0, 0,
+cgxgtbwdt_TypedArrays, 0, jl_Object, [], 1, 0, 0, 0,
+cgxgtbw_WebWindowListener, 0, jl_Object, [], 1537, 0, 0, 0]);
+$rt_metadata([otjc_JSPromise$Executor, 0, jl_Object, [otj_JSObject], 1537, 0, 0, 0,
 cgxgtbwa_AssetLoadImpl$getFile$lambda$_2_0, "AssetLoadImpl$getFile$lambda$_2_0", 7, jl_Object, [otjc_JSPromise$Executor], 1, 0, 0, 0,
 otjt_ArrayBufferView, 0, jl_Object, [otj_JSObject], 1025, 0, 0, 0,
 otjt_TypedArray, 0, otjt_ArrayBufferView, [], 1025, 0, 0, 0,
@@ -37231,9 +37225,9 @@ cbgg_Pixmap, 0, jl_Object, [cbgu_Disposable, cbggg_PixmapNativeInterface], 1, 0,
 cbgg_Pixmap$Format, "Pixmap$Format", 20, jl_Enum, [], 65553, 0, () => cbgg_Pixmap$Format_$callClinit(), 0,
 jl_AbstractStringBuilder$Constants, 0, jl_Object, [], 0, 0, () => jl_AbstractStringBuilder$Constants_$callClinit(), 0,
 otcit_FloatAnalyzer, 0, jl_Object, [], 17, 0, () => otcit_FloatAnalyzer_$callClinit(), 0,
-otcit_FloatAnalyzer$Result, 0, jl_Object, [], 1, 0, 0, 0]);
-$rt_metadata([otjde_EventTarget, 0, jl_Object, [otj_JSObject], 1537, 0, 0, 0,
-cgxgtbwd_FileReaderWrapper, 0, jl_Object, [otjde_EventTarget, otj_JSObject], 1025, 0, 0, 0,
+otcit_FloatAnalyzer$Result, 0, jl_Object, [], 1, 0, 0, 0,
+otjde_EventTarget, 0, jl_Object, [otj_JSObject], 1537, 0, 0, 0]);
+$rt_metadata([cgxgtbwd_FileReaderWrapper, 0, jl_Object, [otjde_EventTarget, otj_JSObject], 1025, 0, 0, 0,
 cgxgtbwa_AssetLoadImpl$4, "AssetLoadImpl$4", 7, jl_Object, [otjde_EventListener], 0, 0, 0, 0,
 cbgg_Mesh$VertexDataType, 0, jl_Enum, [], 65553, 0, () => cbgg_Mesh$VertexDataType_$callClinit(), 0,
 cbgg_Mesh, "Mesh", 20, jl_Object, [cbgu_Disposable], 1, 0, () => cbgg_Mesh_$callClinit(), 0,
@@ -37285,9 +37279,9 @@ jn_Buffer, 0, jl_Object, [], 1025, 0, 0, 0,
 jn_FloatBuffer, 0, jn_Buffer, [jl_Comparable], 1025, 0, 0, ["$limit", $rt_wrapFunction1(jn_FloatBuffer_limit), "$position", $rt_wrapFunction1(jn_FloatBuffer_position)],
 jn_ShortBuffer, 0, jn_Buffer, [jl_Comparable], 1025, 0, 0, 0,
 cgxgtbw_WebTool, 0, jl_Object, [], 1, 0, () => cgxgtbw_WebTool_$callClinit(), 0,
-jn_IntBuffer, 0, jn_Buffer, [jl_Comparable], 1025, 0, 0, 0]);
-$rt_metadata([cbgm_Plane, 0, jl_Object, [ji_Serializable], 1, 0, 0, 0,
-cbgf_FileHandle, 0, jl_Object, [], 1, 0, 0, 0,
+jn_IntBuffer, 0, jn_Buffer, [jl_Comparable], 1025, 0, 0, 0,
+cbgm_Plane, 0, jl_Object, [ji_Serializable], 1, 0, 0, 0]);
+$rt_metadata([cbgf_FileHandle, 0, jl_Object, [], 1, 0, 0, 0,
 cbgg_Texture$TextureWrap, 0, jl_Enum, [], 65553, 0, () => cbgg_Texture$TextureWrap_$callClinit(), 0,
 jn_ByteOrder, 0, jl_Object, [], 17, 0, () => jn_ByteOrder_$callClinit(), 0,
 jn_ByteBuffer, 0, jn_Buffer, [jl_Comparable], 1025, 0, 0, ["$toString", $rt_wrapFunction0(jn_ByteBuffer_toString), "$hashCode", $rt_wrapFunction0(jn_ByteBuffer_hashCode), "$equals", $rt_wrapFunction1(jn_ByteBuffer_equals), "$limit", $rt_wrapFunction1(jn_ByteBuffer_limit), "$position", $rt_wrapFunction1(jn_ByteBuffer_position)],
@@ -37336,9 +37330,9 @@ cbgu_FlushablePool, 0, cbgu_Pool, [], 1025, 0, 0, 0,
 cbggg_BitmapFontCache$1, 0, cbgu_FlushablePool, [], 0, 0, 0, 0,
 jnc_CodingErrorAction, 0, jl_Object, [], 1, 0, () => jnc_CodingErrorAction_$callClinit(), 0,
 jnc_CharsetDecoder, 0, jl_Object, [], 1025, 0, 0, 0,
-cbgg_TextureData$TextureDataType, 0, jl_Enum, [], 65553, 0, () => cbgg_TextureData$TextureDataType_$callClinit(), 0]);
-$rt_metadata([cbggg_MipMapGenerator, 0, jl_Object, [], 1, 0, () => cbggg_MipMapGenerator_$callClinit(), 0,
-jn_NativeBuffer, 0, jl_Object, [], 1537, 0, 0, 0,
+cbgg_TextureData$TextureDataType, 0, jl_Enum, [], 65553, 0, () => cbgg_TextureData$TextureDataType_$callClinit(), 0,
+cbggg_MipMapGenerator, 0, jl_Object, [], 1, 0, () => cbggg_MipMapGenerator_$callClinit(), 0]);
+$rt_metadata([jn_NativeBuffer, 0, jl_Object, [], 1537, 0, 0, 0,
 czcm_GameState$Snapshot, 0, jl_Object, [], 16, 0, 0, 0,
 cbg_Graphics$BufferFormat, 0, jl_Object, [], 1, 0, 0, 0,
 jn_CharBuffer, 0, jn_Buffer, [jl_Comparable, jl_Appendable, jl_CharSequence, jl_Readable], 1025, 0, 0, 0,
@@ -37386,9 +37380,9 @@ cbgm_Interpolation$8, 0, cbgm_Interpolation, [], 0, 0, 0, 0,
 cbgm_Interpolation$9, 0, cbgm_Interpolation, [], 0, 0, 0, 0,
 cbgm_Interpolation$10, 0, cbgm_Interpolation, [], 0, 0, 0, 0,
 cbgm_Interpolation$11, 0, cbgm_Interpolation, [], 0, 0, 0, 0,
-cbgm_Interpolation$Exp, 0, cbgm_Interpolation, [], 1, 0, 0, 0]);
-$rt_metadata([cbgm_Interpolation$ExpIn, 0, cbgm_Interpolation$Exp, [], 1, 0, 0, 0,
-cbgm_Interpolation$ExpOut, 0, cbgm_Interpolation$Exp, [], 1, 0, 0, 0,
+cbgm_Interpolation$Exp, 0, cbgm_Interpolation, [], 1, 0, 0, 0,
+cbgm_Interpolation$ExpIn, 0, cbgm_Interpolation$Exp, [], 1, 0, 0, 0]);
+$rt_metadata([cbgm_Interpolation$ExpOut, 0, cbgm_Interpolation$Exp, [], 1, 0, 0, 0,
 cbgm_Interpolation$12, 0, cbgm_Interpolation, [], 0, 0, 0, 0,
 cbgm_Interpolation$13, 0, cbgm_Interpolation, [], 0, 0, 0, 0,
 cbgm_Interpolation$14, 0, cbgm_Interpolation, [], 0, 0, 0, 0,
@@ -37436,9 +37430,9 @@ cgxgtbwa_AssetDownloadImpl$3, 0, jl_Object, [], 32768, 0, () => cgxgtbwa_AssetDo
 jnci_BufferedDecoder$Controller, 0, jl_Object, [], 1, 0, 0, 0,
 cbggg_GlyphLayout$WrapState, "GlyphLayout$WrapState", 22, jl_Enum, [], 65553, 0, () => cbggg_GlyphLayout$WrapState_$callClinit(), 0,
 cbgg_Colors, 0, jl_Object, [], 17, 0, () => cbgg_Colors_$callClinit(), 0,
-otjb_TimerHandler, 0, jl_Object, [otj_JSObject], 1537, 0, 0, 0]);
-$rt_metadata([cgxgtbwa_AssetDownloadImpl$loadBinary$lambda$_3_0, "AssetDownloadImpl$loadBinary$lambda$_3_0", 7, jl_Object, [otjb_TimerHandler], 1, 0, 0, 0,
-cbgu_Justify$1, 0, jl_Object, [], 32768, 0, () => cbgu_Justify$1_$callClinit(), 0,
+otjb_TimerHandler, 0, jl_Object, [otj_JSObject], 1537, 0, 0, 0,
+cgxgtbwa_AssetDownloadImpl$loadBinary$lambda$_3_0, "AssetDownloadImpl$loadBinary$lambda$_3_0", 7, jl_Object, [otjb_TimerHandler], 1, 0, 0, 0]);
+$rt_metadata([cbgu_Justify$1, 0, jl_Object, [], 32768, 0, () => cbgu_Justify$1_$callClinit(), 0,
 otja_XMLHttpRequest, 0, jl_Object, [otj_JSObject, otjde_EventTarget], 1, 0, 0, 0,
 cgxgtbwa_AssetDownloadImpl$loadBinaryInternally$lambda$_4_0, "AssetDownloadImpl$loadBinaryInternally$lambda$_4_0", 7, jl_Object, [otjde_EventListener], 1, 0, 0, 0,
 cgxgtbwa_AssetDownloadImpl$loadBinaryInternally$lambda$_4_1, "AssetDownloadImpl$loadBinaryInternally$lambda$_4_1", 7, jl_Object, [otjde_EventListener], 1, 0, 0, 0,
@@ -37494,26 +37488,26 @@ $rt_intArrayCls = $rt_arraycls($rt_intcls),
 $rt_longArrayCls = $rt_arraycls($rt_longcls),
 $rt_floatArrayCls = $rt_arraycls($rt_floatcls);
 $rt_stringPool(["Can\'t enter monitor from another thread synchronously", "touchDown", "touchUp", "touchDragged", "mouseMoved", "enter", "exit", "scrolled", "keyDown", "keyUp", "keyTyped", "Actor: ", "The event target cannot be null.", "[", ",", "]", "", "Image ", ": ", "|  ", "actor cannot be null.", "object cannot be null.", "objects cannot be null.", "width cannot be null.", "height cannot be null.", "none", "all", "table", "cell", "actor", "enabled", "disabled", "childrenOnly", "Android", "Mac", "Win", "Linux",
-"FreeBSD", "iPhone", "iPod", "iPad", "SpriteBatch.begin must be called before draw.", "keyboard", "scroll", "index can\'t be >= size: ", " >= ", "Array is empty.", "newSize must be >= 0: ", "[]", ", ", "key cannot be null.", "#iterator() cannot be used nested.", "capacity must be >= 0: ", "The required capacity is too large: ", "null", "interface ", "class ", "[L", "0", "String is null", "String is empty", "String contains invalid digits: ", "String contains digits out of radix ", "The value is too big for integer type",
-"The value is too big for int type: ", "Illegal radix: ", "false", "true", "app", "db/assets", "canvas", "high-performance", "startup-logo.png", "start + count must be <= size: ", " + ", " <= ", "end can\'t be >= size: ", "start can\'t be > end: ", " > ", "Infinity", "NaN", "Attempt to add pool with already existing class: ", ", register using PoolManager#addPool(", "::new)", "Attempt to get pooled object with unknown class: ", "Attempt to free pooled object with unknown class: ", "java.runtime.name", "userAgent",
-"os.name", "Windows", "OS X", "no OS", "showLogs=", "baseUrl=", ", maxMultiDownloadCount=", "windowListener=", "pagehide", "resize", "%cFatal Error: ", "%cException ", "gdx.wasm.js", "howler.js", "WEB_SCRIPT_PATH", "WEB_ASSET_PATH", "com/badlogic/gdx/utils/lsans-15.fnt", "com/badlogic/gdx/utils/lsans-15.png", "If no regions are specified, the font data must have an images path.", "The specified font must contain at least one texture page.", "background.png", "sprites/crate_", ".png", "Level ", "Shuffle", "Undo",
-"Tray Full!", "Level Complete!", "Retry", "Next", "scaleX cannot be 0.", "scaleY cannot be 0.", ".html", "index.html", "index-wasm.html", "index-debug.html", "APPLE", "ORANGE", "GRAPE", "PEAR", "PEACH", "LEMON", "(this Collection)", "object", "function", "string", "number", "undefined", "symbol", "bigint", "boolean", "INIT", "APP_LOOP", "Either src or dest is null", "java.version", "21", "TeaVM", "file.separator", "/", "path.separator", ":", "line.separator", "\n", "java.io.tmpdir", "/tmp", "java.vm.version",
+"FreeBSD", "iPhone", "iPod", "iPad", "SpriteBatch.begin must be called before draw.", "keyboard", "scroll", "loadFactor must be > 0 and < 1: ", "index can\'t be >= size: ", " >= ", "Array is empty.", "newSize must be >= 0: ", "[]", ", ", "key cannot be null.", "#iterator() cannot be used nested.", "capacity must be >= 0: ", "The required capacity is too large: ", "null", "interface ", "class ", "[L", "0", "String is null", "String is empty", "String contains invalid digits: ", "String contains digits out of radix ",
+"The value is too big for integer type", "The value is too big for int type: ", "Illegal radix: ", "false", "true", "app", "db/assets", "canvas", "high-performance", "startup-logo.png", "start + count must be <= size: ", " + ", " <= ", "end can\'t be >= size: ", "start can\'t be > end: ", " > ", "Infinity", "NaN", "Attempt to add pool with already existing class: ", ", register using PoolManager#addPool(", "::new)", "Attempt to get pooled object with unknown class: ", "Attempt to free pooled object with unknown class: ",
+"java.runtime.name", "userAgent", "os.name", "Windows", "OS X", "no OS", "showLogs=", ".html", "index.html", "index-wasm.html", "index-debug.html", "baseUrl=", ", maxMultiDownloadCount=", "pagehide", "resize", "%cFatal Error: ", "%cException ", "gdx.wasm.js", "howler.js", "WEB_SCRIPT_PATH", "WEB_ASSET_PATH", "com/badlogic/gdx/utils/lsans-15.fnt", "com/badlogic/gdx/utils/lsans-15.png", "If no regions are specified, the font data must have an images path.", "The specified font must contain at least one texture page.",
+"background.jpg", "sprites/crate_", ".png", "Level ", "Shuffle", "Undo", "Tray Full!", "Level Complete!", "Retry", "Next", "scaleX cannot be 0.", "scaleY cannot be 0.", "APPLE", "ORANGE", "GRAPE", "PEAR", "PEACH", "LEMON", "(this Collection)", "object", "function", "string", "number", "undefined", "symbol", "bigint", "boolean", "INIT", "APP_LOOP", "Either src or dest is null", "java.version", "21", "TeaVM", "file.separator", "/", "path.separator", ":", "line.separator", "\n", "java.io.tmpdir", "/tmp", "java.vm.version",
 "user.home", "async=", ", type=", ", url=", ", listener=", "Loading asset: ", "unsupported type=", "Unsupported asset type ", ", attempt=", "max attempts reached -> failure url=", "run sync loadBinaryInternally url=", "queue async dispatch via Window.setTimeout url=", "start async=", "error", "abort", "timeout", "readystatechange", "register progress listener for url=", "progress", "request.send url=", "loadBinaryInternally", "open/send threw url=", ", error=", "status=", ", readyState=", "retry transient status=",
-"notify failure terminal status=", "response is arraybuffer url=", "response is string url=", "Should never been thrown", "notify success url=", ", bytes=", "url=", ", prevAttempt=", ", nextAttempt=", ", async=", "notify final failure url=", "schedule retry url=", "before=", "result=", "assets/", "scripts/", "line=", "Invalid assets description. ", "1", "c", "l", "d", "path=", "Loading script: ", "script appended url=", "size=", "\\", "original=", ", fixed=", ", assetType=", ", fileType=", ", overwrite=", ", queueSize=",
-"found path=", ", index=", "not found path=", "skip already in queue path=", "skip already downloading path=", "skip existing path=", ", overwrite=false", "addAssetToQueue.added path=", "created directory path=", "directory path processed path=", "start maxMultiDownloadCount=", "iteration=", "dequeue path=", "downloadQueueAssets.beforeStart path=", "assetPath=", "load started assetPath=", "createAndStartDownload", "load threw assetPath=", "createAndStartDownload.catch path=", "skip duplicate in downloading path=",
-"skip queueEmpty=", ", downloadingFull=", "px", "mousedown", "mouseup", "mousemove", "wheel", "touchstart", "touchmove", "touchcancel", "touchend", "keydown", "keypress", "keyup", "CSS1Compat", "IndexedDB is not supported in this browser", "Type ", " is not supported", "hidden", "visible", "scaling cannot be null.", "Insert", "PageUp", "Period", "ControlRight", "ShiftLeft", "NumpadDivide", "Backquote", "Backslash", "Backspace", "NumpadMultiply", "MetaLeft", "ShiftRight", "NumLock", "Numpad0", "Numpad1", "Numpad2",
-"Numpad3", "Numpad4", "Numpad5", "Numpad6", "Numpad7", "Numpad8", "Numpad9", "NumpadAdd", "NumpadDecimal", "ControlLeft", "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "F12", "End", "Tab", "Home", "KeyA", "KeyB", "KeyC", "KeyD", "KeyE", "KeyF", "KeyG", "KeyH", "KeyI", "KeyJ", "KeyK", "KeyL", "KeyM", "KeyN", "KeyO", "KeyP", "KeyQ", "KeyR", "KeyS", "KeyT", "KeyU", "KeyV", "KeyW", "KeyX", "KeyY", "KeyZ", "CapsLock", "Comma", "Enter", "Equal", "Minus", "Pause", "Quote", "Slash", "Space", "ArrowRight",
-"AltLeft", "MetaRight", "PageDown", "ArrowUp", "ArrowDown", "ArrowLeft", "NumpadSubtract", "BracketRight", "Semicolon", "PrintScreen", "NumpadEnter", "BracketLeft", "Delete", "Digit0", "Digit1", "Digit2", "Digit3", "Digit4", "Digit5", "Digit6", "Digit7", "Digit8", "Digit9", "ScrollLock", "AltRight", "Escape", " REMOVE FOLDER: ", " REMOVE FILE: ", " Path: ", " Error: ", " CONTAINS FOLDER: ", " CONTAINS FILE: ", ".", "./", " GET FOLDER: ", " GET FILE: ", " Size: ", " PUT FILE: ", " Bytes: ", "Cannot put an empty folder name",
-" PUT FOLDER: ", "PUT FOLDER DB: ", "PUT FILE DB: ", "REMOVE FILE DB: ", "PRELOAD_LOADING_ASSETS", "PRELOAD_ASSETS", "IndexedDB Error opening database: ", "GLVersion", "OpenGL ES (\\d(\\.\\d){0,2})", "WebGL (\\d(\\.\\d){0,2})", "(\\d(\\.\\d){0,2})", "filesLength=", "totalDraggedFiles=", "candidate=", "rejected=", "accepted=", "name=", "Gdx script failed to load", "main", "glGetFloat not supported by WebGL backend", "GL error: ", "Invalid version string: ", "\\.", "Error parsing number: ", ", assuming: ", "libGDX GL",
-"Desktop", "HeadlessDesktop", "Applet", "WebGL", "iOS", "IndexedDB Error cursor", "OpenGL", "GLES", "NONE", "Patter is null", "fSet", "Name capturing group should start with letter", "Is", "In", "NonCapFSet", "AheadFSet", "BehindFSet", "AtomicFSet", "FinalSet", "<Empty set>", "JointSet", "NonCapJointSet", "PosLookaheadJointSet", "NegLookaheadJointSet", "PosBehindJointSet", "NegBehindJointSet", "<Quant>", "<GroupQuant>", "Lower", "Upper", "ASCII", "Alpha", "Digit", "Alnum", "Punct", "Graph", "Print", "Blank",
-"Cntrl", "XDigit", "javaLowerCase", "javaUpperCase", "javaWhitespace", "javaMirrored", "javaDefined", "javaDigit", "javaIdentifierIgnorable", "javaISOControl", "javaJavaIdentifierPart", "javaJavaIdentifierStart", "javaLetter", "javaLetterOrDigit", "javaSpaceChar", "javaTitleCase", "javaUnicodeIdentifierPart", "javaUnicodeIdentifierStart", "w", "W", "s", "S", "D", "BasicLatin", "Latin-1Supplement", "LatinExtended-A", "LatinExtended-B", "IPAExtensions", "SpacingModifierLetters", "CombiningDiacriticalMarks", "Greek",
-"Cyrillic", "CyrillicSupplement", "Armenian", "Hebrew", "Arabic", "Syriac", "ArabicSupplement", "Thaana", "Devanagari", "Bengali", "Gurmukhi", "Gujarati", "Oriya", "Tamil", "Telugu", "Kannada", "Malayalam", "Sinhala", "Thai", "Lao", "Tibetan", "Myanmar", "Georgian", "HangulJamo", "Ethiopic", "EthiopicSupplement", "Cherokee", "UnifiedCanadianAboriginalSyllabics", "Ogham", "Runic", "Tagalog", "Hanunoo", "Buhid", "Tagbanwa", "Khmer", "Mongolian", "Limbu", "TaiLe", "NewTaiLue", "KhmerSymbols", "Buginese", "PhoneticExtensions",
-"PhoneticExtensionsSupplement", "CombiningDiacriticalMarksSupplement", "LatinExtendedAdditional", "GreekExtended", "GeneralPunctuation", "SuperscriptsandSubscripts", "CurrencySymbols", "CombiningMarksforSymbols", "LetterlikeSymbols", "NumberForms", "Arrows", "MathematicalOperators", "MiscellaneousTechnical", "ControlPictures", "OpticalCharacterRecognition", "EnclosedAlphanumerics", "BoxDrawing", "BlockElements", "GeometricShapes", "MiscellaneousSymbols", "Dingbats", "MiscellaneousMathematicalSymbols-A", "SupplementalArrows-A",
-"BraillePatterns", "SupplementalArrows-B", "MiscellaneousMathematicalSymbols-B", "SupplementalMathematicalOperators", "MiscellaneousSymbolsandArrows", "Glagolitic", "Coptic", "GeorgianSupplement", "Tifinagh", "EthiopicExtended", "SupplementalPunctuation", "CJKRadicalsSupplement", "KangxiRadicals", "IdeographicDescriptionCharacters", "CJKSymbolsandPunctuation", "Hiragana", "Katakana", "Bopomofo", "HangulCompatibilityJamo", "Kanbun", "BopomofoExtended", "CJKStrokes", "KatakanaPhoneticExtensions", "EnclosedCJKLettersandMonths",
-"CJKCompatibility", "CJKUnifiedIdeographsExtensionA", "YijingHexagramSymbols", "CJKUnifiedIdeographs", "YiSyllables", "YiRadicals", "ModifierToneLetters", "SylotiNagri", "HangulSyllables", "HighSurrogates", "HighPrivateUseSurrogates", "LowSurrogates", "PrivateUseArea", "CJKCompatibilityIdeographs", "AlphabeticPresentationForms", "ArabicPresentationForms-A", "VariationSelectors", "VerticalForms", "CombiningHalfMarks", "CJKCompatibilityForms", "SmallFormVariants", "ArabicPresentationForms-B", "HalfwidthandFullwidthForms",
-"Specials", "Cn", "IsL", "Lu", "Ll", "Lt", "Lm", "Lo", "IsM", "Mn", "Me", "Mc", "N", "Nd", "Nl", "No", "IsZ", "Zs", "Zl", "Zp", "IsC", "Cc", "Cf", "Co", "Cs", "IsP", "Pd", "Ps", "Pe", "Pc", "Po", "IsS", "Sm", "Sc", "Sk", "So", "Pi", "Pf", "posFSet", " ", "^ ", "range:", "CompositeRangeSet:  <nonsurrogate> ", " <surrogate> ", "UCI range:", "decomposed Hangul syllable:", "UCI ", "CI ", "decomposed char:", "<DotAllQuant>", "<DotQuant>", "<SOL>", "WordBoundary", "PreviousMatch", "<EOL>", "EOI", "^", "DotAll", "<Unix MultiLine $>",
-"<MultiLine $>", "CI back reference: ", "back reference: ", "UCI back reference: ", "sequence: ", "UCI sequence: ", "CI sequence: ", "GL_EXT_texture_filter_anisotropic", "New data must have the same managed status as the old data", "GL_ARB_framebuffer_object", "GL_EXT_framebuffer_object", "com.badlogic.gdx.backends.lwjgl3.angle.Lwjgl3GLES20", "length=", "success", "failure reason=", "failure", "No support for buffer ", "Can\'t have more than 8191 sprites per batch: ", "a_position", "a_color", "a_texCoord0",
-"attribute vec4 a_position;\nattribute vec4 a_color;\nattribute vec2 a_texCoord0;\nuniform mat4 u_projTrans;\nvarying vec4 v_color;\nvarying vec2 v_texCoords;\n\nvoid main()\n{\n   v_color = a_color;\n   v_color.a = v_color.a * (255.0/254.0);\n   v_texCoords = a_texCoord0;\n   gl_Position =  u_projTrans * a_position;\n}\n", "#ifdef GL_ES\n#define LOWP lowp\nprecision mediump float;\n#else\n#define LOWP \n#endif\nvarying LOWP vec4 v_color;\nvarying vec2 v_texCoords;\nuniform sampler2D u_texture;\nvoid main()\n{\n  gl_FragColor = v_color * texture2D(u_texture, v_texCoords);\n}",
+"notify failure terminal status=", "response is arraybuffer url=", "response is string url=", "Should never been thrown", "notify success url=", ", bytes=", "url=", ", prevAttempt=", ", nextAttempt=", ", async=", "notify final failure url=", "schedule retry url=", "before=", "windowListener=", "result=", "assets/", "scripts/", "line=", "Invalid assets description. ", "1", "c", "l", "d", "path=", "Loading script: ", "script appended url=", "size=", "\\", "original=", ", fixed=", ", assetType=", ", fileType=",
+", overwrite=", ", queueSize=", "found path=", ", index=", "not found path=", "skip already in queue path=", "skip already downloading path=", "skip existing path=", ", overwrite=false", "addAssetToQueue.added path=", "created directory path=", "directory path processed path=", "start maxMultiDownloadCount=", "iteration=", "dequeue path=", "downloadQueueAssets.beforeStart path=", "assetPath=", "load started assetPath=", "createAndStartDownload", "load threw assetPath=", "createAndStartDownload.catch path=",
+"skip duplicate in downloading path=", "skip queueEmpty=", ", downloadingFull=", "px", "mousedown", "mouseup", "mousemove", "wheel", "touchstart", "touchmove", "touchcancel", "touchend", "keydown", "keypress", "keyup", "CSS1Compat", "IndexedDB is not supported in this browser", "Type ", " is not supported", "hidden", "visible", "scaling cannot be null.", "Insert", "PageUp", "Period", "ControlRight", "ShiftLeft", "NumpadDivide", "Backquote", "Backslash", "Backspace", "NumpadMultiply", "MetaLeft", "ShiftRight",
+"NumLock", "Numpad0", "Numpad1", "Numpad2", "Numpad3", "Numpad4", "Numpad5", "Numpad6", "Numpad7", "Numpad8", "Numpad9", "NumpadAdd", "NumpadDecimal", "ControlLeft", "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "F12", "End", "Tab", "Home", "KeyA", "KeyB", "KeyC", "KeyD", "KeyE", "KeyF", "KeyG", "KeyH", "KeyI", "KeyJ", "KeyK", "KeyL", "KeyM", "KeyN", "KeyO", "KeyP", "KeyQ", "KeyR", "KeyS", "KeyT", "KeyU", "KeyV", "KeyW", "KeyX", "KeyY", "KeyZ", "CapsLock", "Comma", "Enter", "Equal", "Minus",
+"Pause", "Quote", "Slash", "Space", "ArrowRight", "AltLeft", "MetaRight", "PageDown", "ArrowUp", "ArrowDown", "ArrowLeft", "NumpadSubtract", "BracketRight", "Semicolon", "PrintScreen", "NumpadEnter", "BracketLeft", "Delete", "Digit0", "Digit1", "Digit2", "Digit3", "Digit4", "Digit5", "Digit6", "Digit7", "Digit8", "Digit9", "ScrollLock", "AltRight", "Escape", " REMOVE FOLDER: ", " REMOVE FILE: ", " Path: ", " Error: ", " CONTAINS FOLDER: ", " CONTAINS FILE: ", ".", "./", " GET FOLDER: ", " GET FILE: ", " Size: ",
+" PUT FILE: ", " Bytes: ", "Cannot put an empty folder name", " PUT FOLDER: ", "PUT FOLDER DB: ", "PUT FILE DB: ", "REMOVE FILE DB: ", "PRELOAD_LOADING_ASSETS", "PRELOAD_ASSETS", "IndexedDB Error opening database: ", "GLVersion", "OpenGL ES (\\d(\\.\\d){0,2})", "WebGL (\\d(\\.\\d){0,2})", "(\\d(\\.\\d){0,2})", "filesLength=", "totalDraggedFiles=", "candidate=", "rejected=", "accepted=", "name=", "Gdx script failed to load", "main", "glGetFloat not supported by WebGL backend", "GL error: ", "Invalid version string: ",
+"\\.", "Error parsing number: ", ", assuming: ", "libGDX GL", "Desktop", "HeadlessDesktop", "Applet", "WebGL", "iOS", "IndexedDB Error cursor", "OpenGL", "GLES", "NONE", "Patter is null", "fSet", "Name capturing group should start with letter", "Is", "In", "NonCapFSet", "AheadFSet", "BehindFSet", "AtomicFSet", "FinalSet", "<Empty set>", "JointSet", "NonCapJointSet", "PosLookaheadJointSet", "NegLookaheadJointSet", "PosBehindJointSet", "NegBehindJointSet", "<Quant>", "<GroupQuant>", "Lower", "Upper", "ASCII",
+"Alpha", "Digit", "Alnum", "Punct", "Graph", "Print", "Blank", "Cntrl", "XDigit", "javaLowerCase", "javaUpperCase", "javaWhitespace", "javaMirrored", "javaDefined", "javaDigit", "javaIdentifierIgnorable", "javaISOControl", "javaJavaIdentifierPart", "javaJavaIdentifierStart", "javaLetter", "javaLetterOrDigit", "javaSpaceChar", "javaTitleCase", "javaUnicodeIdentifierPart", "javaUnicodeIdentifierStart", "w", "W", "s", "S", "D", "BasicLatin", "Latin-1Supplement", "LatinExtended-A", "LatinExtended-B", "IPAExtensions",
+"SpacingModifierLetters", "CombiningDiacriticalMarks", "Greek", "Cyrillic", "CyrillicSupplement", "Armenian", "Hebrew", "Arabic", "Syriac", "ArabicSupplement", "Thaana", "Devanagari", "Bengali", "Gurmukhi", "Gujarati", "Oriya", "Tamil", "Telugu", "Kannada", "Malayalam", "Sinhala", "Thai", "Lao", "Tibetan", "Myanmar", "Georgian", "HangulJamo", "Ethiopic", "EthiopicSupplement", "Cherokee", "UnifiedCanadianAboriginalSyllabics", "Ogham", "Runic", "Tagalog", "Hanunoo", "Buhid", "Tagbanwa", "Khmer", "Mongolian", "Limbu",
+"TaiLe", "NewTaiLue", "KhmerSymbols", "Buginese", "PhoneticExtensions", "PhoneticExtensionsSupplement", "CombiningDiacriticalMarksSupplement", "LatinExtendedAdditional", "GreekExtended", "GeneralPunctuation", "SuperscriptsandSubscripts", "CurrencySymbols", "CombiningMarksforSymbols", "LetterlikeSymbols", "NumberForms", "Arrows", "MathematicalOperators", "MiscellaneousTechnical", "ControlPictures", "OpticalCharacterRecognition", "EnclosedAlphanumerics", "BoxDrawing", "BlockElements", "GeometricShapes", "MiscellaneousSymbols",
+"Dingbats", "MiscellaneousMathematicalSymbols-A", "SupplementalArrows-A", "BraillePatterns", "SupplementalArrows-B", "MiscellaneousMathematicalSymbols-B", "SupplementalMathematicalOperators", "MiscellaneousSymbolsandArrows", "Glagolitic", "Coptic", "GeorgianSupplement", "Tifinagh", "EthiopicExtended", "SupplementalPunctuation", "CJKRadicalsSupplement", "KangxiRadicals", "IdeographicDescriptionCharacters", "CJKSymbolsandPunctuation", "Hiragana", "Katakana", "Bopomofo", "HangulCompatibilityJamo", "Kanbun", "BopomofoExtended",
+"CJKStrokes", "KatakanaPhoneticExtensions", "EnclosedCJKLettersandMonths", "CJKCompatibility", "CJKUnifiedIdeographsExtensionA", "YijingHexagramSymbols", "CJKUnifiedIdeographs", "YiSyllables", "YiRadicals", "ModifierToneLetters", "SylotiNagri", "HangulSyllables", "HighSurrogates", "HighPrivateUseSurrogates", "LowSurrogates", "PrivateUseArea", "CJKCompatibilityIdeographs", "AlphabeticPresentationForms", "ArabicPresentationForms-A", "VariationSelectors", "VerticalForms", "CombiningHalfMarks", "CJKCompatibilityForms",
+"SmallFormVariants", "ArabicPresentationForms-B", "HalfwidthandFullwidthForms", "Specials", "Cn", "IsL", "Lu", "Ll", "Lt", "Lm", "Lo", "IsM", "Mn", "Me", "Mc", "N", "Nd", "Nl", "No", "IsZ", "Zs", "Zl", "Zp", "IsC", "Cc", "Cf", "Co", "Cs", "IsP", "Pd", "Ps", "Pe", "Pc", "Po", "IsS", "Sm", "Sc", "Sk", "So", "Pi", "Pf", "posFSet", " ", "^ ", "range:", "CompositeRangeSet:  <nonsurrogate> ", " <surrogate> ", "UCI range:", "decomposed Hangul syllable:", "UCI ", "CI ", "decomposed char:", "<DotAllQuant>", "<DotQuant>",
+"<SOL>", "WordBoundary", "PreviousMatch", "<EOL>", "EOI", "^", "DotAll", "<Unix MultiLine $>", "<MultiLine $>", "CI back reference: ", "back reference: ", "UCI back reference: ", "sequence: ", "UCI sequence: ", "CI sequence: ", "GL_EXT_texture_filter_anisotropic", "New data must have the same managed status as the old data", "GL_ARB_framebuffer_object", "GL_EXT_framebuffer_object", "com.badlogic.gdx.backends.lwjgl3.angle.Lwjgl3GLES20", "length=", "success", "failure reason=", "failure", "No support for buffer ",
+"Can\'t have more than 8191 sprites per batch: ", "a_position", "a_color", "a_texCoord0", "attribute vec4 a_position;\nattribute vec4 a_color;\nattribute vec2 a_texCoord0;\nuniform mat4 u_projTrans;\nvarying vec4 v_color;\nvarying vec2 v_texCoords;\n\nvoid main()\n{\n   v_color = a_color;\n   v_color.a = v_color.a * (255.0/254.0);\n   v_texCoords = a_texCoord0;\n   gl_Position =  u_projTrans * a_position;\n}\n", "#ifdef GL_ES\n#define LOWP lowp\nprecision mediump float;\n#else\n#define LOWP \n#endif\nvarying LOWP vec4 v_color;\nvarying vec2 v_texCoords;\nuniform sampler2D u_texture;\nvoid main()\n{\n  gl_FragColor = v_color * texture2D(u_texture, v_texCoords);\n}",
 "Error compiling shader: ", "SpriteBatch.end must be called before begin.", "SpriteBatch.begin must be called before end.", "u_projTrans", "u_texture", "Nearest", "Linear", "MipMap", "MipMapNearestNearest", "MipMapLinearNearest", "MipMapNearestLinear", "MipMapLinearLinear", "Script download success: ", "Script download failed: ", "IndexedDB Error putting file: ", "texture cannot be null.", "File is null, it does not exist: ", "Error reading file: ", "Unknown Format: ", "Pixmap already disposed!", "unknown format: ",
 "Unknown Gdx2DPixmap Format: ", "Intensity", "LuminanceAlpha", "RGB565", "RGBA4444", "RGB888", "RGBA8888", "VertexArray", "VertexBufferObject", "VertexBufferObjectSubData", "VertexBufferObjectWithVAO", "Mesh attempting to access memory outside of the index buffer (count: ", ", offset: ", ", max: ", ")", "Already loaded.", "File is empty.", "padding=", "Invalid padding.", "Missing common header.", "Invalid common header.", "lineHeight=", "Missing: lineHeight", "base=", "Missing: base", "pages=", "Missing additional page definitions.",
 ".*id=(\\d+)", ".*file=\"?([^\"]+)\"?", "\\\\", "Missing: file", "Page IDs must be indices starting at 0: ", "Invalid page id: ", "kernings ", "metrics ", "char ", " =", "kerning ", "Error loading font file: ", "No glyphs found.", "additionalCapacity must be >= 0: ", "None", "SourceOver", "NearestNeighbour", "BiLinear", "This TextureData implementation does not upload data itself", "prepare() must not be called on a PixmapTextureData instance as it is already prepared.", "region cannot be null.", "All regions must be from the same texture.",
@@ -37522,7 +37516,7 @@ $rt_stringPool(["Can\'t enter monitor from another thread synchronously", "touch
 "CDE", "BADEF", "CEABA", "FDBAB", "CDEF", "ABCADF", "BCFEAB", "CFABFC", "FABCED", "ABCFDE", "�", "newAction must be non-null", "PLAYING", "WON", "FAILED", "Replacement preconditions do not hold", "UTF-8", "IGNORE", "REPLACE", "REPORT", "Pixmap", "Custom", "texture width and height must be square when using mipmapping.", "Binary", "b", "Directory", "begin must be called before end.", "index can\'t be > size: ", "bounces cannot be < 2 or > 5: ", "ParagraphBySpace", "ParagraphByGlyph", "WrappedLinesBySpace", "WrappedLinesByGlyph",
 "AllLinesBySpace", "AllLinesByGlyph", "attribute vec4 a_position;\n", "attribute vec4 a_color;\n", "attribute vec2 a_texCoord", ";\n", "uniform mat4 u_projModelView;\n", "varying vec4 v_col;\n", "varying vec2 v_tex", "void main() {\n   gl_Position = u_projModelView * a_position;\n", "   v_col = a_color;\n   v_col.a *= 255.0 / 254.0;\n", "   v_tex", " = ", "a_texCoord", "   gl_PointSize = 1.0;\n}\n", "#ifdef GL_ES\nprecision mediump float;\n#endif\n", "uniform sampler2D u_sampler", "void main() {\n   gl_FragColor = ",
 "v_col", " texture2D(u_sampler", ",  v_tex", ") *", ";\n}", "autoShapeType must be true to use this method.", "Call end() before beginning a new shape batch.", "begin must be called first.", "autoShapeType must be enabled.", "Must call begin(ShapeType.", ").", ") or begin(ShapeType.", "u_projModelView", "Logical", "Pixels", "offset + length must be <= size: ", "a_normal", "u_sampler", "createDownloadListener.onSuccess.afterUpdate path=", "writing file path=", "createDownloadListener.onSuccess", "write error path=",
-"Error writing file: ", "write stream closed path=", "generated", "i:b:/background.png:4690478:1", "i:b:/sprites/crate_apple.png:62375:1", "i:b:/sprites/crate_grape.png:67467:1", "i:b:/sprites/crate_lemon.png:59520:1", "i:b:/sprites/crate_orange.png:65302:1", "i:b:/sprites/crate_peach.png:63049:1", "i:b:/sprites/crate_pear.png:62803:1", "c:b:/com/badlogic/gdx/utils/lsans-15.fnt:17711:1", "c:b:/com/badlogic/gdx/utils/lsans-15.png:10270:1", "c:b:/com/badlogic/gdx/graphics/g3d/particles/particles.fragment.glsl:820:1",
+"Error writing file: ", "write stream closed path=", "generated", "i:b:/background.jpg:275163:1", "i:b:/sprites/crate_apple.png:62375:1", "i:b:/sprites/crate_grape.png:67467:1", "i:b:/sprites/crate_lemon.png:59520:1", "i:b:/sprites/crate_orange.png:65302:1", "i:b:/sprites/crate_peach.png:63049:1", "i:b:/sprites/crate_pear.png:62803:1", "c:b:/com/badlogic/gdx/utils/lsans-15.fnt:17711:1", "c:b:/com/badlogic/gdx/utils/lsans-15.png:10270:1", "c:b:/com/badlogic/gdx/graphics/g3d/particles/particles.fragment.glsl:820:1",
 "c:b:/com/badlogic/gdx/graphics/g3d/particles/particles.vertex.glsl:2886:1", "c:b:/com/badlogic/gdx/graphics/g3d/shaders/default.fragment.glsl:5874:1", "c:b:/com/badlogic/gdx/graphics/g3d/shaders/default.vertex.glsl:9096:1", "c:b:/com/badlogic/gdx/graphics/g3d/shaders/depth.fragment.glsl:869:1", "c:b:/com/badlogic/gdx/graphics/g3d/shaders/depth.vertex.glsl:2931:1", "Point", "Line", "Filled", "Asset download failed: ", "createDownloadListener.onFailure.afterUpdate path=", ", hasResult=", "Asset download success: ",
 "notWrapped", "wrapped", "lastWrapped", "CLEAR", "CLEAR_WHITE", "BLACK", "WHITE", "LIGHT_GRAY", "GRAY", "DARK_GRAY", "BLUE", "NAVY", "ROYAL", "SLATE", "SKY", "CYAN", "TEAL", "GREEN", "CHARTREUSE", "LIME", "FOREST", "OLIVE", "YELLOW", "GOLD", "GOLDENROD", "BROWN", "TAN", "FIREBRICK", "RED", "SCARLET", "CORAL", "SALMON", "PINK", "MAGENTA", "PURPLE", "VIOLET", "MAROON", "DONE ignored because already settled url=", ", status=", ", loaded=", ", total=", ", percent=", "IndexedDB Error removing file: ", "Action must be non-null",
 "Malformed input of length ", "Unmappable characters of length "]);
